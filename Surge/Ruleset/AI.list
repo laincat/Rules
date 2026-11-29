@@ -1,8 +1,8 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-11-24 15:35:04 (UTC+8)
+# 构建时间: 2026-11-29 08:25:33 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 742
+# 规则条数: 744
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
 .abacus.ai
@@ -44,6 +44,7 @@
 .apify.com
 .apis.google.com
 .apple-relay.fastly-edge.com
+.apps.mzstatic.com
 .arena.ai
 .arize.com
 .artbreeder.com
@@ -88,7 +89,6 @@
 .chat.com
 .chatbotclaude.com
 .chatgpt.com
-.chatgpt.livekit.cloud
 .chatgpt.site
 .checkout.com
 .chutes.ai
@@ -243,7 +243,6 @@
 .hf.co
 .hf.space
 .higgsfield.ai
-.host.livekit.cloud
 .huggingface.co
 .hume.ai
 .hyperbolic.ai
@@ -286,6 +285,7 @@
 .link.com
 .liquid.ai
 .litellm.ai
+.livekit.cloud
 .liveperson.net
 .llama.com
 .llamaindex.ai
@@ -473,7 +473,6 @@
 .tron-sg.bytelemon.com
 .trychroma.com
 .turbopuffer.com
-.turn.livekit.cloud
 .typesafe.ai
 .udio.com
 .v0.app
@@ -608,6 +607,9 @@ api.zeldoc.ai
 app-companion-430619.appspot.com
 app.adjust.com
 app.frogbot.ai
+apple-relay.apple.com
+apple-relay.cloudflare.com
+apple-relay.mask.apple-dns.net
 apps.canva-apps.com
 appsgenaiserver-pa.clients.google.com
 appsgenaiserver-pa.googleapis.com
