@@ -557,6 +557,30 @@
       "zh": "修复：在 Tailscale SystemPacketListener 中传递有效的 rAddrPort (#3535)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "feat: allow configuring XHTTP HTTP/2 stream receive window (#3331)",
+      "zh": "特性：允许配置 XHTTP 的 HTTP/2 流接收窗口 (#3331)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: forget in-flight dns lookups on ResetConnection (#3533)",
+      "zh": "修复：ResetConnection 时忘记取消正在进行的 DNS 查找 (#3533)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: reset hysteria defragger when FragCount does not match (#3537)",
+      "zh": "修复：当 FragCount 不匹配时重置 hysteria 碎片整理程序 (#3537)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: validate websocket upgrade and Hijacker before writing 101 (#3538)",
+      "zh": "修复：在写入 101 之前验证 WebSocket 升级和 Hijacker (#3538)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

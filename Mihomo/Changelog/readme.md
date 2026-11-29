@@ -6,16 +6,20 @@
 
 ## 本周概览
 
-- 新功能：1 条
-- 修复：4 条
+- 新功能：2 条
+- 修复：7 条
 - 维护：1 条
 
 ## 新功能
 
+- [7221485](https://github.com/MetaCubeX/mihomo/commit/72214858cf424211fbdae67dd75030609d4603dc) · 2026-11-29 · 允许配置 XHTTP 的 HTTP/2 流接收窗口 (#3331)
 - [c7af25c](https://github.com/MetaCubeX/mihomo/commit/c7af25cee0ef8f93b6922d9de4ba1b233ea0089c) · 2026-11-24 · 为 GOST 中继添加 WebSocket 支持 (#3507)
 
 ## 修复
 
+- [5807ee0](https://github.com/MetaCubeX/mihomo/commit/5807ee08fd27a35b73eb38957953fd83ed75abcd) · 2026-11-29 · ResetConnection 时忘记取消正在进行的 DNS 查找 (#3533)
+- [4ffa6ee](https://github.com/MetaCubeX/mihomo/commit/4ffa6eea4bcb49a4d9a08898bbded0dab703ee3b) · 2026-11-29 · 在写入 101 之前验证 WebSocket 升级和 Hijacker (#3538)
+- [ba0cfd0](https://github.com/MetaCubeX/mihomo/commit/ba0cfd094e1574c48113fb5c79a613fafe788014) · 2026-11-29 · 当 FragCount 不匹配时重置 hysteria 碎片整理程序 (#3537)
 - [87e0848](https://github.com/MetaCubeX/mihomo/commit/87e08489b701e919730594b0fa5300d2a9d1dc84) · 2026-11-27 · 在 Tailscale SystemPacketListener 中传递有效的 rAddrPort (#3535)
 - [53f61d4](https://github.com/MetaCubeX/mihomo/commit/53f61d42915be657600ef6b81611d0012e816ffe) · 2026-11-25 · 当系统时钟错误时，避免 xhttp 初始化恐慌 (#3521)
 - [dd74780](https://github.com/MetaCubeX/mihomo/commit/dd74780d4e1cea475b450715268d7c38d28dd014) · 2026-11-25 · 当 smux 选项无效时，关闭出站连接 (#3517)
