@@ -581,6 +581,12 @@
       "zh": "修复：在写入 101 之前验证 WebSocket 升级和 Hijacker (#3538)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: do not cache zero-byte closed connections in sniffer skipList (#3550)",
+      "zh": "修复：sniffer 的 skipList 中不再缓存零字节已关闭的连接 (#3550)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

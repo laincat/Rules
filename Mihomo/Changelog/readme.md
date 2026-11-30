@@ -7,7 +7,7 @@
 ## 本周概览
 
 - 新功能：2 条
-- 修复：7 条
+- 修复：8 条
 - 维护：1 条
 
 ## 新功能
@@ -17,6 +17,7 @@
 
 ## 修复
 
+- [faf5a5e](https://github.com/MetaCubeX/mihomo/commit/faf5a5e0a2d72a31bac4de4f50e4f2250312fd23) · 2026-11-30 · sniffer 的 skipList 中不再缓存零字节已关闭的连接 (#3550)
 - [5807ee0](https://github.com/MetaCubeX/mihomo/commit/5807ee08fd27a35b73eb38957953fd83ed75abcd) · 2026-11-29 · ResetConnection 时忘记取消正在进行的 DNS 查找 (#3533)
 - [4ffa6ee](https://github.com/MetaCubeX/mihomo/commit/4ffa6eea4bcb49a4d9a08898bbded0dab703ee3b) · 2026-11-29 · 在写入 101 之前验证 WebSocket 升级和 Hijacker (#3538)
 - [ba0cfd0](https://github.com/MetaCubeX/mihomo/commit/ba0cfd094e1574c48113fb5c79a613fafe788014) · 2026-11-29 · 当 FragCount 不匹配时重置 hysteria 碎片整理程序 (#3537)
