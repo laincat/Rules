@@ -52,6 +52,10 @@ FINAL,Proxy
 
 ## 红果模块与来源核对
 
+2026-11-30：正式版和 Diagnostic 同步新增 `ad.zijieapi.com`、`ads.zijieapi.com` 两条精确 REJECT，
+共 47 条。两域原为诊断候选，并见于 [qy-Ads-Rule](https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt)。
+原有规则顺序、正片与 API 例外、诊断脚本和 MITM 主机均不变。没有真机验证，不视为直播插播修复。
+
 2026-11-19：[`HongGuo.Diagnostic.sgmodule`](Advertising/HongGuo.Diagnostic.sgmodule)
 更新至 `2026.11.19.1`，保留正式版 45 条规则，临时追加 **28 个精确 MITM 主机**：
 在原 4 个 fqnovel 主机之外保留 7.4.3 IPA 报告里的 22 个候选，加入 7.4.5 主程序的
@@ -59,7 +63,7 @@ FINAL,Proxy
 直播候选与资源/消息按池独立采样；使用 Surge 原生脚本日志记录固定端点和待验证字段类型，附分池手动摘要。
 请短时间复现后导出日志并停用，最长两天手动结束；**没有解除广告 REJECT，直播插播尚未修复**。
 两模块不要同时启用，使用前阅读 [诊断条件、日志导出与回退说明](Advertising/readme.md)。
-2026-11-02 的 51→45 条等价精简保持不变，本次没有更改正式版。
+2026-11-02 的 51→45 条等价精简在这次诊断更新中保持不变。
 
 
 [`HongGuo.sgmodule`](Advertising/HongGuo.sgmodule) 可单独启用，无需 MITM 或证书。

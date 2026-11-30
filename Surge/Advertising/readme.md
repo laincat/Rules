@@ -1,6 +1,6 @@
 # 红果模块与广告 / 直播诊断
 
-日常使用 [HongGuo.sgmodule](HongGuo.sgmodule)：45 条原生域名规则，无需 JS、MITM 或证书。本次正式版字节不变，Diagnostic 中的 45 条规则及顺序也完全不变。**没有解除任何 REJECT，没有修复直播插播，也没有修改响应或阻断直播媒体。**
+日常使用 [HongGuo.sgmodule](HongGuo.sgmodule)：47 条原生域名规则，无需 JS、MITM 或证书。正式版和 Diagnostic 同步补上 `ad.zijieapi.com` 与 `ads.zijieapi.com` 两条精确拦截，保留原有 45 条及其顺序。**没有解除任何 REJECT，没有修复直播插播，也没有修改响应或阻断直播媒体。**
 
 临时测试使用 [HongGuo.Diagnostic.sgmodule](HongGuo.Diagnostic.sgmodule)，版本 `2026.11.19.1`。它在原 4 个 fqnovel 主机之外，保留 iOS 7.4.3 IPA 静态报告里的 22 个广告、直播、消息和资源候选，加入 7.4.5 主程序中的精确主机 api5-normal-sinfonlinea.fqnovel.com，再加入实际请求记录出现的 `webcast5-open-lf.douyin.com`，共 **28 个精确 MITM 主机**。没有扩大到整个 `amemv.com`、`douyin.com`、`zijieapi.com` 或其他通配域名。静态存在不代表手机实际请求。
 
@@ -99,7 +99,7 @@ lf9-webcastcdn-tos.douyinstatic.com
 
 相对路径与不同主机的组合只是诊断匹配候选，不是确认调用链。未知路径只产生固定 `other-on-approved-host` 类别，不读正文。匹配正则是具体实现边界。
 
-**保留拦截的影响：** 现有 `ads*-normal*` 等 REJECT 继续生效，没有广告响应可供结构采样。若 `pre-matching` 提前拒绝，连请求脚本也可能不执行。加到 MITM 不等于放行，也不保证每个主机都有日志。需要临时解除阻断时须单独明确确认，本模块没有做。
+**保留拦截的影响：** `ad.zijieapi.com`、`ads.zijieapi.com` 与 `ads*-normal*` 等 REJECT 继续生效，这些被拦请求没有广告响应可供结构采样。若 `pre-matching` 提前拒绝，连请求脚本也可能不执行。加到 MITM 不等于放行，也不保证每个主机都有日志。需要临时解除阻断时须单独明确确认，本模块没有做。
 
 ## 隐私、性能与计数边界
 

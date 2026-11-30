@@ -26,6 +26,15 @@ REMOVED = (
     ("DOMAIN-WILDCARD,v*-se-sjy-daily-reading-ad.qznovelvod.com,REJECT",
      "DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT"),
 )
+ADDED = (
+    ("DOMAIN", "ad.zijieapi.com", "REJECT"),
+    ("DOMAIN", "ads.zijieapi.com", "REJECT"),
+)
+ADDED_BLOCK = (
+    "# 补充精确广告主机（原仅作诊断候选）。\n"
+    "# 交叉参考：https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt\n"
+    + "\n".join(",".join(rule) for rule in ADDED) + "\n\n"
+)
 EXPECTED = {
     "v3-reading-video.qznovelvod.com": "DIRECT",
     "v3-reading-videocdn.qznovelvod.com": "DIRECT",
@@ -195,7 +204,8 @@ def original_text(candidate):
     """
     anchors = [wide for _, wide in REMOVED]
     anchors[1] = "DOMAIN,n98-v-readingvideo.qznovelvod.com,DIRECT"
-    text = candidate
+    assert candidate.count(ADDED_BLOCK) == 1
+    text = candidate.replace(ADDED_BLOCK, "", 1)
     # Reverse iteration preserves the order of removals sharing one anchor.
     for (removed, _), anchor in reversed(list(zip(REMOVED, anchors))):
         assert text.count(anchor + "\n") == 1
@@ -211,13 +221,26 @@ class HongGuoModuleTests(unittest.TestCase):
         cls.old = rules(cls.original)
         cls.new = rules(cls.main_text)
 
-    def test_baseline_and_only_six_removals_in_original_order(self):
+    def test_baseline_six_removals_and_two_exact_additions(self):
         original = self.original.encode("utf-8")
         blob = hashlib.sha1(b"blob " + str(len(original)).encode() + b"\0" + original).hexdigest()
         self.assertEqual(blob, SOURCE_BLOB)
         removed = {tuple(narrow.split(",")) for narrow, _ in REMOVED}
-        self.assertEqual((len(self.old), len(self.new), len(removed)), (51, 45, 6))
-        self.assertEqual(self.new, [r for r in self.old if r not in removed])
+        self.assertEqual((len(self.old), len(self.new), len(removed)), (51, 47, 6))
+        self.assertEqual(set(self.new) - set(self.old), set(ADDED))
+        self.assertEqual([r for r in self.new if r not in ADDED], [r for r in self.old if r not in removed])
+
+    def test_added_ad_hosts_are_exact(self):
+        for _, host, _ in ADDED:
+            with self.subTest(host=host):
+                self.assertIsNone(policy(self.old, host))
+                for exact in (host, host.upper(), host + "."):
+                    self.assertEqual(policy(self.new, exact), "REJECT")
+                for near in ("x." + host, "x" + host, host + ".example.org"):
+                    self.assertIsNone(policy(self.new, near))
+        for untouched in ("zijieapi.com", "api5-normal.zijieapi.com",
+                          "security-lq.snssdk.com", "webcast5-open-lf.douyin.com"):
+            self.assertIsNone(policy(self.new, untouched))
 
     def test_each_removed_rule_is_covered_earlier_with_same_policy(self):
         for narrow_line, wide_line in REMOVED:
