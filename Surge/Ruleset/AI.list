@@ -1,8 +1,8 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-11-29 08:25:33 (UTC+8)
+# 构建时间: 2026-12-01 05:11:32 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 744
+# 规则条数: 745
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
 .abacus.ai
@@ -507,6 +507,7 @@
 .zed.dev
 .zenrows.com
 7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 acctcdnmsftuswe2.azureedge.net
 acctcdnvzeuno.azureedge.net
 agentrouter.org

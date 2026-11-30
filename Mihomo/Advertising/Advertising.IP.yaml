@@ -1,13 +1,13 @@
 # 去广告 · ip
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-11-29 02:48:58 (UTC+8)
+# 构建时间: 2026-12-01 05:11:32 (UTC+8)
 # 上游来源: skk-shards + cats-mihomo + awa-surge
 # 规则条数: 778
 # 处置策略: REJECT
 # CIDR / ASN，会触发 DNS 解析，须放在 IP 类规则之后
 # 引用方式: behavior: classical  （payload 语法随 behavior 变，写错会静默失效）
 payload:
-  - DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+  - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
   - IP-ASN,1012,no-resolve
   - IP-ASN,14651,no-resolve
   - IP-ASN,18044,no-resolve

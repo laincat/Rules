@@ -1,8 +1,8 @@
 # 去广告 · non_ip
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-11-28 09:22:37 (UTC+8)
+# 构建时间: 2026-12-01 05:11:32 (UTC+8)
 # 上游来源: skk-shards + cats-mihomo + awa-surge
-# 规则条数: 785
+# 规则条数: 784
 # 处置策略: REJECT
 # 关键词/通配等非 IP 规则，不触发 DNS 解析
 # 引用方式: behavior: classical  （payload 语法随 behavior 变，写错会静默失效）
@@ -587,7 +587,6 @@ payload:
   - DOMAIN-SUFFIX,adincube.com
   - DOMAIN-SUFFIX,adtech.redventures.io
   - DOMAIN-SUFFIX,advertising.com
-  - DOMAIN-SUFFIX,amplitude.com
   - DOMAIN-SUFFIX,api.bz
   - DOMAIN-SUFFIX,august.tw
   - DOMAIN-SUFFIX,bgp.co
@@ -672,7 +671,7 @@ payload:
   - DOMAIN-SUFFIX,whatismyippro.com
   - DOMAIN-SUFFIX,whoisit.co
   - DOMAIN-SUFFIX,zon-networks.com
-  - DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+  - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
   - DOMAIN,aedns.weixin.qq.com
   - DOMAIN,api-js.mixpanel.com
   - DOMAIN,api.iterable.com
