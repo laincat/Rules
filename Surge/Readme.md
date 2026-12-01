@@ -53,7 +53,7 @@ FINAL,Proxy
 ## 红果模块与来源核对
 
 2026-11-30：正式版和 Diagnostic 同步新增 `ad.zijieapi.com`、`ads.zijieapi.com` 两条精确 REJECT，
-共 47 条。两域原为诊断候选，并见于 [qy-Ads-Rule](https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt)。
+另补 `dig.bdurl.net`、`dig.zjurl.cn` 和 `ad.pangle.cn` 三个精确域名，共 50 条。前述两个 zijieapi 主机原为诊断候选，并见于 [qy-Ads-Rule](https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt)。
 原有规则顺序、正片与 API 例外、诊断脚本和 MITM 主机均不变。没有真机验证，不视为直播插播修复。
 
 2026-11-19：[`HongGuo.Diagnostic.sgmodule`](Advertising/HongGuo.Diagnostic.sgmodule)

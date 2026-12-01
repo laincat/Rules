@@ -29,17 +29,24 @@ REMOVED = (
 ADDED = (
     ("DOMAIN", "ad.zijieapi.com", "REJECT"),
     ("DOMAIN", "ads.zijieapi.com", "REJECT"),
+    ("DOMAIN", "dig.bdurl.net", "REJECT"),
+    ("DOMAIN", "dig.zjurl.cn", "REJECT"),
+    ("DOMAIN", "ad.pangle.cn", "REJECT"),
 )
 ADDED_BLOCK = (
     "# 补充精确广告主机（原仅作诊断候选）。\n"
     "# 交叉参考：https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt\n"
-    + "\n".join(",".join(rule) for rule in ADDED) + "\n\n"
+    + "\n".join(",".join(rule) for rule in ADDED[:2]) + "\n"
+    + "# wukris1106/egern-hongguo-adblock：两个 TTNet HTTPDNS 入口及穿山甲广告主机。\n"
+    + "# HTTPDNS 拦截也作用于共用入口的其他 App，iOS 是否回退系统 DNS 需实测。\n"
+    + "\n".join(",".join(rule) for rule in ADDED[2:]) + "\n\n"
 )
 EXPECTED = {
     "v3-reading-video.qznovelvod.com": "DIRECT",
     "v3-reading-videocdn.qznovelvod.com": "DIRECT",
     "v1-reading-video-reading-ad.qznovelvod.com": "DIRECT",
     "n98-v-readingvideo.qznovelvod.com": "DIRECT",
+    "v5-ex-reading-ad.qznovelvod.com": "REJECT",
     "v6-reading-ad.qznovelvod.com": "REJECT",
     "v6-bd-daily-reading-ad.qznovelvod.com": "REJECT",
     "v6-se-daily-reading-ad.qznovelvod.com": "REJECT",
@@ -221,12 +228,12 @@ class HongGuoModuleTests(unittest.TestCase):
         cls.old = rules(cls.original)
         cls.new = rules(cls.main_text)
 
-    def test_baseline_six_removals_and_two_exact_additions(self):
+    def test_baseline_six_removals_and_exact_additions(self):
         original = self.original.encode("utf-8")
         blob = hashlib.sha1(b"blob " + str(len(original)).encode() + b"\0" + original).hexdigest()
         self.assertEqual(blob, SOURCE_BLOB)
         removed = {tuple(narrow.split(",")) for narrow, _ in REMOVED}
-        self.assertEqual((len(self.old), len(self.new), len(removed)), (51, 47, 6))
+        self.assertEqual((len(self.old), len(self.new), len(removed)), (51, 50, 6))
         self.assertEqual(set(self.new) - set(self.old), set(ADDED))
         self.assertEqual([r for r in self.new if r not in ADDED], [r for r in self.old if r not in removed])
 
@@ -259,7 +266,7 @@ class HongGuoModuleTests(unittest.TestCase):
             inclusion(("a?",), ("*",))
 
     def test_regressions_and_generated_host_differential(self):
-        self.assertEqual(len(EXPECTED), 37)
+        self.assertEqual(len(EXPECTED), 38)
         for host, expected in EXPECTED.items():
             with self.subTest(host=host):
                 self.assertEqual(policy(self.old, host), expected)

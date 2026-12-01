@@ -1,6 +1,6 @@
 # 红果模块与广告 / 直播诊断
 
-日常使用 [HongGuo.sgmodule](HongGuo.sgmodule)：47 条原生域名规则，无需 JS、MITM 或证书。正式版和 Diagnostic 同步补上 `ad.zijieapi.com` 与 `ads.zijieapi.com` 两条精确拦截，保留原有 45 条及其顺序。**没有解除任何 REJECT，没有修复直播插播，也没有修改响应或阻断直播媒体。**
+日常使用 [HongGuo.sgmodule](HongGuo.sgmodule)：50 条原生域名规则，无需 JS、MITM 或证书。正式版和 Diagnostic 均拦截 `ad.zijieapi.com`、`ads.zijieapi.com`、`ad.pangle.cn`，并拒绝 `dig.bdurl.net` 与 `dig.zjurl.cn` 两个 HTTPDNS 主机。后两条可能影响共用解析服务的其他应用；是否能使红果 iOS 改走系统 DNS 仍待实测。**没有解除任何 REJECT，没有修复直播插播，也没有修改响应或阻断直播媒体。**
 
 临时测试使用 [HongGuo.Diagnostic.sgmodule](HongGuo.Diagnostic.sgmodule)，版本 `2026.11.19.1`。它在原 4 个 fqnovel 主机之外，保留 iOS 7.4.3 IPA 静态报告里的 22 个广告、直播、消息和资源候选，加入 7.4.5 主程序中的精确主机 api5-normal-sinfonlinea.fqnovel.com，再加入实际请求记录出现的 `webcast5-open-lf.douyin.com`，共 **28 个精确 MITM 主机**。没有扩大到整个 `amemv.com`、`douyin.com`、`zijieapi.com` 或其他通配域名。静态存在不代表手机实际请求。
 

@@ -65,6 +65,11 @@ DOMAIN-WILDCARD,log*-applog.fqnovel.com,REJECT
 # 交叉参考：https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt
 DOMAIN,ad.zijieapi.com,REJECT
 DOMAIN,ads.zijieapi.com,REJECT
+# wukris1106/egern-hongguo-adblock：两个 TTNet HTTPDNS 入口及穿山甲广告主机。
+# HTTPDNS 拦截也作用于共用入口的其他 App，iOS 是否回退系统 DNS 需实测。
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,dig.zjurl.cn,REJECT
+DOMAIN,ad.pangle.cn,REJECT
 
 # 红果 / 番茄广告接口；只匹配 ads*-normal。
 DOMAIN-WILDCARD,ads*-normal.zijieapi.com,REJECT
