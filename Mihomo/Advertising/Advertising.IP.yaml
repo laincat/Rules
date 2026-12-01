@@ -1,8 +1,8 @@
 # 去广告 · ip
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-01 05:11:32 (UTC+8)
+# 构建时间: 2026-12-01 18:39:28 (UTC+8)
 # 上游来源: skk-shards + cats-mihomo + awa-surge
-# 规则条数: 778
+# 规则条数: 779
 # 处置策略: REJECT
 # CIDR / ASN，会触发 DNS 解析，须放在 IP 类规则之后
 # 引用方式: behavior: classical  （payload 语法随 behavior 变，写错会静默失效）
@@ -203,6 +203,7 @@ payload:
   - IP-CIDR,154.199.255.184/32,no-resolve
   - IP-CIDR,154.204.32.99/32,no-resolve
   - IP-CIDR,154.223.16.232/32,no-resolve
+  - IP-CIDR,154.7.80.158/32,no-resolve
   - IP-CIDR,156.233.32.123/32,no-resolve
   - IP-CIDR,156.245.23.49/32,no-resolve
   - IP-CIDR,157.90.183.248/32,no-resolve
