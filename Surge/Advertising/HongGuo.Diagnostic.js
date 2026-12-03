@@ -1,6 +1,6 @@
 // Read-only schema diagnostics: no values, credentials, network calls or response edits.
 (function () {
-  const version = "2026.11.19.1";
+  const version = "2026.12.03.1";
   const storeKey = "hongguo.diagnostic.state.v3";
   const dayMs = 86400000;
   // Control = named live API / search / player-detail candidates, not proof of navigation causality.
@@ -44,6 +44,10 @@
     else if (group === "live" && /^\/webcast\/im(?:\/|$)/.test(path)) category = "live-message-poll";
     else if (group === "fqnovel" && (path === "/novel/player/video_detail/v1/" || path === "/novel/player/multi_video_detail/v1/")) {
       category = "player-detail"; body = true;
+    } else if (group === "fqnovel" && path === "/novel/player/multi_video_detail/dynamic_data/v1/") {
+      category = "player-dynamic-data"; body = true;
+    } else if ((group === "ad" || group === "fqnovel") && /^\/reading\/commerceapi\/ad\/patch_plan\/v[0-9]+\/$/.test(path)) {
+      category = "ad-patch-plan"; body = true;
     } else if ((group === "ad" || group === "fqnovel") &&
       (/^\/api\/ad\/(?:v1(?:\/(?:recall_ads\/banner|byte_union\/recall_ads|inspire_send|dislike|report(?:\/feedback)?|inspire|banner|aggregate|live_cmm|patch|inspire_preload))?\/?|splash\/(?:novelapp|stock\/realtime)\/v15\/|union\/sdk\/get_ads\/)$/.test(path) ||
       path === "/openapi/ad/v1/live_cmm/" || (group === "fqnovel" && path === "/reading/playlet/shortbuy_api/get_aigc_to_live_card/v1/") ||
@@ -80,13 +84,15 @@
       endpoint = labels.get(path.replace(/^\/webcast/, "")) || "live-api";
     }
     // Never return a user-controlled raw path or query; all output labels are fixed.
-    const pool = category === "player-detail" || category === "live-api" || category === "live-search" ? "control" :
+    // Both episode comparison endpoints use the short control cooldown.
+    const pool = category === "player-dynamic-data" || category === "ad-patch-plan" || category === "player-detail" || category === "live-api" || category === "live-search" ? "control" :
       category === "ad-api" || group === "ad" ? "ad" : "background";
     return { host: m[2], category, endpoint, body, pool };
   }
 
   const targets = new Set([
     "enable_insert_ad", "disable_insert_ad", "insert_ad_rit_type",
+    "series_patch_ad_config", "enable_back_patch_ad", "short_video_patch_ads_list",
     "video_patch_ad_config", "ad_duration", "ad_repeat_info", "chapter_middle_ad_config"
   ]);
   // Field-name hypotheses only; not verified navigation controls. Never record their values.

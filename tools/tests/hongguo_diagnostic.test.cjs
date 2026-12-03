@@ -72,7 +72,7 @@ const body = JSON.stringify({ token: secret, data: {
 } });
 const first = run({ body });
 assert.equal(first.logs.length, 1);
-assert.equal(first.entry.version, "2026.11.19.1");
+assert.equal(first.entry.version, "2026.12.03.1");
 assert.equal(first.entry.utc, "2026-11-02T00:00:00.000Z");
 assert.equal(first.entry.host, "ad.zijieapi.com");
 assert.equal(first.entry.category, "ad-api");
@@ -203,6 +203,24 @@ const scriptPattern = phase => new RegExp(scriptLines.find(line => line.includes
 const requestPattern = scriptPattern("request"), responsePattern = scriptPattern("response");
 const mitm = moduleText.match(/^hostname = %APPEND% (.*)$/m)[1].split(", ");
 assert.equal(mitm.length, 28); assert.equal(new Set(mitm).size, 28);
+const comparisonHost = "https://api5-normal-sinfonlinea.fqnovel.com";
+const comparisonBody = JSON.stringify({ data: { series_patch_ad_config: {
+  enable_back_patch_ad: true, short_video_patch_ads_list: [secret]
+} } });
+for (const [path, label] of [
+  ["/reading/commerceapi/ad/patch_plan/v12/", "ad-patch-plan"],
+  ["/novel/player/multi_video_detail/dynamic_data/v1/", "player-dynamic-data"]
+]) {
+  const url = comparisonHost + path + "?token=" + secret;
+  assert(requestPattern.test(url) && responsePattern.test(url));
+  assert.equal(run({ url, requestPhase: true, forbidBody: true }).entry.endpoint, label);
+  const sample = run({ url, body: comparisonBody }).entry;
+  assert.equal(sample.endpoint, label);
+  assert.equal(sample.pool, "control");
+  assert.equal(sample.observedTargetFieldHitsInResponse, 3);
+  assert(!responsePattern.test(comparisonHost + path + "extra"));
+  assert(!responsePattern.test("https://unknown.example" + path));
+}
 const responseCases = [
   ["https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_detail/v1/", "player-detail"],
   ["https://api5-normal-sinfonlinea.fqnovel.com/reading/playlet/shortbuy_api/get_aigc_to_live_card/v1/", "ad-api"],

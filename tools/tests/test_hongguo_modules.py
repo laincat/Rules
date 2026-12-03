@@ -317,7 +317,7 @@ class HongGuoModuleTests(unittest.TestCase):
             settings = dict(parts)
             self.assertEqual(len(settings), len(parts))
             self.assertEqual(settings["timeout"], "2")
-            self.assertEqual(settings["script-path"], "https://raw.githubusercontent.com/laincat/Rules/main/Surge/Advertising/" + ("HongGuo.Diagnostic.Report.js" if settings["type"] == "generic" else "HongGuo.Diagnostic.js") + "?v=2026.11.19.1")
+            self.assertEqual(settings["script-path"], "https://raw.githubusercontent.com/laincat/Rules/main/Surge/Advertising/" + ("HongGuo.Diagnostic.Report.js" if settings["type"] == "generic" else "HongGuo.Diagnostic.js") + "?v=2026.12.03.1")
             scripts[settings["type"]] = settings
         self.assertEqual(set(scripts), {"http-request", "http-response", "generic"})
         self.assertEqual(scripts["http-request"]["requires-body"], "false")
