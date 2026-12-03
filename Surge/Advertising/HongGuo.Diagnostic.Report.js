@@ -1,7 +1,40 @@
 // Manual, local-only summary. Never echo raw persistent data or request information.
 (function () {
-  const version = "2026.12.03.2", dayMs = 86400000, maxTime = 8640000000000000;
+  const version = "2026.12.03.3", dayMs = 86400000, maxTime = 8640000000000000;
   const integer = (n, lo, hi) => Number.isSafeInteger(n) && n >= lo && n <= hi;
+  function albumSettings() {
+    const read = name => $persistentStore.read("hongguo.diagnostic.state.v3.albumSettings." + name);
+    const utc = at => {
+      if (!integer(at, 0, maxTime)) throw Error();
+      return new Date(at).toISOString();
+    };
+    const stamp = raw => {
+      if (raw === null) return null;
+      if (typeof raw !== "string" || !/^\d{1,16}$/.test(raw)) throw Error();
+      return utc(Number(raw));
+    };
+    const record = raw => {
+      if (typeof raw !== "string" || raw.length > 1024) throw Error();
+      return JSON.parse(raw);
+    };
+    try {
+      const lastRequestUtc = stamp(read("request")), lastResponseUtc = stamp(read("response"));
+      const parsed = read("parsed"), hit = read("lastHit");
+      const report = { lastRequestUtc, lastResponseUtc, lastParsed: null, lastFieldHit: null };
+      if (parsed !== null) {
+        const p = record(parsed);
+        if (!["field-found", "field-not-found", "scan-incomplete"].includes(p.result)) throw Error();
+        report.lastParsed = { utc: utc(p.at), result: p.result };
+      }
+      if (hit !== null) {
+        const h = record(hit);
+        if (typeof h.path !== "string" || !/^\$(?:\[\]|\.(?:data|settings|bda_readersdk_settings_ios|novel_ad_client|series_ad_config|enable_video_album_ad|\*)){0,16}\.enable_video_album_ad$/.test(h.path) ||
+          !["null", "array", "object", "string", "number", "boolean"].includes(h.type)) throw Error();
+        report.lastFieldHit = { utc: utc(h.at), path: h.path, type: h.type };
+      }
+      return report;
+    } catch (_) { return { status: "unavailable" }; }
+  }
   function summary(key, logLimit, sizeLimit, now) {
     try {
       const raw = $persistentStore.read(key);
@@ -34,6 +67,7 @@
     const now = Date.now();
     if (!integer(now, 0, maxTime)) return;
     console.log(JSON.stringify({ version, report: "hongguo-local-summary", generatedUtc: new Date(now).toISOString(),
+      "album-ad-settings": albumSettings(),
       requestMetadata: {
         control: summary("hongguo.diagnostic.state.v3.metadata.control", 96, 8192, now),
         ad: summary("hongguo.diagnostic.state.v3.metadata.ad", 48, 4096, now),

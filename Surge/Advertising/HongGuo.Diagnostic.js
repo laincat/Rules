@@ -1,6 +1,6 @@
 // Read-only schema diagnostics: no values, credentials, network calls or response edits.
 (function () {
-  const version = "2026.12.03.2";
+  const version = "2026.12.03.3";
   const storeKey = "hongguo.diagnostic.state.v3";
   const dayMs = 86400000;
   // Control = named live API / search / player-detail candidates, not proof of navigation causality.
@@ -267,6 +267,9 @@
     if (!requestPhase && !route.body) return;
     const now = Date.now();
     if (!integer(now, 0, maxTime)) return;
+    const settings = route.category === "settings";
+    const settingsKey = storeKey + ".albumSettings.";
+    if (settings) $persistentStore.write(String(now), settingsKey + (requestPhase ? "request" : "response"));
     if (requestPhase) { requestMetadata(route, now); return; }
     const config = schemaPools[route.pool], key = storeKey + ".schema." + route.pool, day = Math.floor(now / dayMs);
     if (!config) return;
@@ -279,7 +282,13 @@
     try { parsed = JSON.parse(body); }
     catch (_) { diagnosticSkip(route, now, "response", "json-parse-failed"); return; }
     if (parsed === null || typeof parsed !== "object") { diagnosticSkip(route, now, "response", "json-non-container"); return; }
-    const observed = inspect(parsed, route.category === "settings");
+    const observed = inspect(parsed, settings);
+    if (settings) {
+      const finding = observed.fields[0];
+      if (finding) $persistentStore.write(JSON.stringify({ at: now, path: finding.path, type: finding.shape.type }), settingsKey + "lastHit");
+      const result = finding ? "field-found" : observed.truncated ? "scan-incomplete" : "field-not-found";
+      $persistentStore.write(JSON.stringify({ at: now, result }), settingsKey + "parsed");
+    }
     if (day > state.day) { state.day = day; state.responses = 0; state.fieldHits = 0; state.logs = 0; }
     state.observedAt = now;
     state.responses = add(state.responses, 1);

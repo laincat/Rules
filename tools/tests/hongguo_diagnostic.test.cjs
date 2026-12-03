@@ -9,7 +9,7 @@ const endpoint = "https://api5-normal.fqnovel.com/novel/player/video_detail/v1/"
 const baseKey = "hongguo.diagnostic.state.v3";
 const key = baseKey + ".schema.ad";
 const adEndpoint = "https://ad.zijieapi.com/api/ad/v1/patch/";
-const allowedKeys = new Set(["metadata.control", "metadata.ad", "metadata.background", "schema.control", "schema.ad", "issues.control", "issues.ad", "issues.background"].map(k => baseKey + "." + k));
+const allowedKeys = new Set(["metadata.control", "metadata.ad", "metadata.background", "schema.control", "schema.ad", "issues.control", "issues.ad", "issues.background", "albumSettings.request", "albumSettings.response", "albumSettings.parsed", "albumSettings.lastHit"].map(k => baseKey + "." + k));
 const secret = "SENSITIVE_SENTINEL_do_not_log", scalarSecret = 987654321012345;
 const start = Date.UTC(2026, 10, 2), day = 86400000;
 let checks = 0;
@@ -72,7 +72,7 @@ const body = JSON.stringify({ token: secret, data: {
 } });
 const first = run({ body });
 assert.equal(first.logs.length, 1);
-assert.equal(first.entry.version, "2026.12.03.2");
+assert.equal(first.entry.version, "2026.12.03.3");
 assert.equal(first.entry.utc, "2026-11-02T00:00:00.000Z");
 assert.equal(first.entry.host, "ad.zijieapi.com");
 assert.equal(first.entry.category, "ad-api");
@@ -342,6 +342,22 @@ function report(store = {}, now = start) {
   checks++;
   return JSON.parse(logs[0]);
 }
+const albumStore = {};
+const albumSummary = () => report(albumStore)["album-ad-settings"];
+assert.equal(albumSummary().lastRequestUtc, null);
+run({ url: settingsUrl, requestPhase: true, store: albumStore });
+assert.equal(albumSummary().lastRequestUtc, new Date(start).toISOString());
+run({ url: settingsUrl, body: "{", store: albumStore });
+assert.equal(albumSummary().lastResponseUtc, new Date(start).toISOString());
+assert.equal(albumSummary().lastParsed, null);
+run({ url: settingsUrl, body: JSON.stringify({ [secret]: { enable_video_album_ad: false } }), store: albumStore });
+assert.equal(albumSummary().lastParsed.result, "field-found");
+assert.deepEqual(albumSummary().lastFieldHit, { utc: new Date(start).toISOString(), path: "$.*.enable_video_album_ad", type: "boolean" });
+run({ url: settingsUrl, body: "{}", store: albumStore, now: start + 1000 });
+assert.equal(albumSummary().lastParsed.result, "field-not-found");
+assert.equal(albumSummary().lastFieldHit.type, "boolean");
+albumStore[baseKey + ".albumSettings.lastHit"] = JSON.stringify({ at: start, path: secret, type: "boolean" });
+assert.equal(albumSummary().status, "unavailable");
 assert.equal(report().responseSchema.ad.status, "no-observations");
 assert.equal(report(first.store).responseSchema.ad.status, "current-utc-day");
 assert.equal(report(first.store, start - 1).responseSchema.ad.status, "clock-backwards");

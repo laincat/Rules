@@ -2,7 +2,7 @@
 
 日常使用 [HongGuo.sgmodule](HongGuo.sgmodule)：50 条原生域名规则，无需 JS、MITM 或证书。正式版和 Diagnostic 均拦截 `ad.zijieapi.com`、`ads.zijieapi.com`、`ad.pangle.cn`，并拒绝 `dig.bdurl.net` 与 `dig.zjurl.cn` 两个 HTTPDNS 主机。后两条可能影响共用解析服务的其他应用；是否能使红果 iOS 改走系统 DNS 仍待实测。诊断版仅为下述设置路径追加临时 DIRECT 例外。
 
-临时测试使用 [HongGuo.Diagnostic.sgmodule](HongGuo.Diagnostic.sgmodule)，版本 `2026.12.03.2`。它在原 4 个 fqnovel 主机之外，保留 iOS 7.4.3 IPA 静态报告里的 22 个广告、直播、消息和资源候选，加入 7.4.5 主程序中的精确主机 api5-normal-sinfonlinea.fqnovel.com，再加入实际请求记录出现的 `webcast5-open-lf.douyin.com`，并追加 `is.snssdk.com`，共 **29 个精确 MITM 主机**。没有扩大到整个 `amemv.com`、`douyin.com`、`zijieapi.com` 或其他通配域名。静态存在不代表手机实际请求。
+临时测试使用 [HongGuo.Diagnostic.sgmodule](HongGuo.Diagnostic.sgmodule)，版本 `2026.12.03.3`。它在原 4 个 fqnovel 主机之外，保留 iOS 7.4.3 IPA 静态报告里的 22 个广告、直播、消息和资源候选，加入 7.4.5 主程序中的精确主机 api5-normal-sinfonlinea.fqnovel.com，再加入实际请求记录出现的 `webcast5-open-lf.douyin.com`，并追加 `is.snssdk.com`，共 **29 个精确 MITM 主机**。没有扩大到整个 `amemv.com`、`douyin.com`、`zijieapi.com` 或其他通配域名。静态存在不代表手机实际请求。
 
 ## 安装、更新与回退
 
@@ -10,7 +10,7 @@
 - [Diagnostic 固定下载地址](https://github.com/laincat/Rules/releases/latest/download/HongGuo.Diagnostic.sgmodule)
 - [诊断脚本](HongGuo.Diagnostic.js) / [手动摘要脚本](HongGuo.Diagnostic.Report.js)
 
-1. 停用正式版，导入或更新 Diagnostic，再启用。二者不要同时启用。若已装旧诊断版，更新模块并刷新远程脚本；脚本 URL 已带本版查询标记以避免沿用旧缓存。确认模块脚本名显示“29主机”，并用日志里的 `version=2026.12.03.2` 核对实际运行版本。只刷新JS而不更新旧模块不会补上新主机。
+1. 停用正式版，导入或更新 Diagnostic，再启用。二者不要同时启用。若已装旧诊断版，更新模块并刷新远程脚本；脚本 URL 已带本版查询标记以避免沿用旧缓存。确认模块脚本名显示“29主机”，并用日志里的 `version=2026.12.03.3` 核对实际运行版本。只刷新JS而不更新旧模块不会补上新主机。
 2. 手机必须已有正确配置和信任的 Surge MITM 证书，并启用对应功能。模块仅使用 `hostname = %APPEND%`，不会开启全局 MITM、安装证书或更改 TLS 验证。**不要为了诊断关闭 TLS 验证。**
 3. 与其他模块同用时核对最终生效规则和脚本优先级；`Advertising.sgmodule` 的 `pre-matching` 仍可能提前拒绝。Surge 每个请求、每个响应分别只执行第一个匹配脚本；本诊断也可能抢先覆盖其他请求/响应脚本。不要盲目调序来覆盖其他脚本，先查冲突。
 4. 更新后立即短时间复现“开屏、原有广告触发场景、正片切进直播间”，记下手机本地时间、集数和操作，事件发生后及时导出日志并查看摘要剩余额度。不需要为了诊断点击广告、支付或发送聊天消息。若出现请求失败、播放异常或证书固定问题，立即停用 Diagnostic，恢复正式版。
@@ -92,7 +92,7 @@ lf9-webcastcdn-tos.douyinstatic.com
 
 正文候选范围：
 
-- 冷启动设置测试：仅观察 `https://is.snssdk.com/service/settings/v3/`，日志标签 `album-ad-settings`。响应只保留 `enable_video_album_ad` 的路径和类型，未知层级记作 `*`。未命中、超限、缓存及证书固定均不能证明该开关不存在。
+- 冷启动后运行手动摘要，查看 `album-ad-settings` 中的最近请求、响应、解析及字段命中时间。`lastFieldHit` 保留最近一次命中的脱敏路径与类型，可能早于本次启动。冷启动设置测试：仅观察 `https://is.snssdk.com/service/settings/v3/`，日志标签 `album-ad-settings`。响应只保留 `enable_video_album_ad` 的路径和类型，未知层级记作 `*`。未命中、超限、缓存及证书固定均不能证明该开关不存在。
 - 自动切集与手动选集对照时，记录两个操作的本地时间。`player-dynamic-data` 标记 5 个 fqnovel 主机的 `/novel/player/multi_video_detail/dynamic_data/v1/`，`ad-patch-plan` 标记这些主机及已列广告主机的 `/reading/commerceapi/ad/patch_plan/v数字/`。两类记录使用 control 采样预算，摘要中的 control 包含贴片计划。响应可识别 `series_patch_ad_config`、`enable_back_patch_ad`、`short_video_patch_ads_list` 的结构；样本不包含字段值。缓存、去重或已有 REJECT 都可能导致没有第二条记录。
 - 5 个 fqnovel 主机同时观察 `/novel/player/multi_video_detail/v1/`、`/reading/playlet/shortbuy_api/get_aigc_to_live_card/v1/` 和原有的 `/novel/player/video_detail/v1/`。
 - 广告主机及 5 个 fqnovel 主机同时观察 `/openapi/ad/v1/live_cmm/` 和原有的 `/api/ad/v1` 与明确广告子路径（banner、inspire、patch、inspire_preload、inspire_send、aggregate、live_cmm、召回、反馈/举报）；`/api/ad/splash/novelapp/v15/`、`/api/ad/splash/stock/realtime/v15/`、`/api/ad/union/sdk/get_ads/`、`/api/incentive/marketing/done`、`/reading/reader/bonus/ad_reward/v数字/`、`/reading/commerceapi/ad/delivery_plan/v数字/`。
