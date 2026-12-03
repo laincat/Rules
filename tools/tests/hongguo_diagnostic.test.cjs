@@ -60,6 +60,11 @@ function run(options = {}) {
       assert(!saved.includes(raw), "Persistent state must contain only counters, times and structure hashes");
   }
   checks++;
+  const settingsPrefix = "[HongGuo] album-ad-settings ";
+  for (let i = 0; i < logs.length; i++) {
+    if (logs[i].startsWith(settingsPrefix)) logs[i] = logs[i].slice(settingsPrefix.length);
+    else assert.notEqual(JSON.parse(logs[i]).endpoint, "album-ad-settings");
+  }
   const events = logs.filter(line => JSON.parse(line).result !== "diagnostic-skip");
   const issues = logs.filter(line => JSON.parse(line).result === "diagnostic-skip").map(JSON.parse);
   return { logs: events, issues, writes, store, bodyReads, entry: events.length ? JSON.parse(events[0]) : null };
@@ -72,7 +77,7 @@ const body = JSON.stringify({ token: secret, data: {
 } });
 const first = run({ body });
 assert.equal(first.logs.length, 1);
-assert.equal(first.entry.version, "2026.12.03.3");
+assert.equal(first.entry.version, "2026.12.03.4");
 assert.equal(first.entry.utc, "2026-11-02T00:00:00.000Z");
 assert.equal(first.entry.host, "ad.zijieapi.com");
 assert.equal(first.entry.category, "ad-api");
@@ -210,6 +215,13 @@ const settingsSample = run({ url: settingsUrl, body: JSON.stringify({data: { [se
   bda_readersdk_settings_ios: { novel_ad_client: { series_ad_config: {enable_video_album_ad: true} } },
   enable_insert_ad: secret
 } } }) }).entry;
+const repeatStore = {};
+for (let i = 0; i < 100; i++) {
+  assert.equal(run({url: settingsUrl, store: repeatStore, requestPhase: true, forbidBody: true}).entry.result, "observed-request");
+  assert.equal(run({url: settingsUrl, store: repeatStore, body: '{"enable_video_album_ad":false}'}).entry.result, "field-found");
+}
+assert.equal(run({url: settingsUrl, throwWrite: true}).entry.result, "field-not-found");
+assert.equal(run({url: settingsUrl, body: "{"}).entry.result, "json-parse-failed");
 assert.equal(settingsSample.fields.length, 1);
 assert.equal(settingsSample.fields[0].path, "$.data.*.bda_readersdk_settings_ios.novel_ad_client.series_ad_config.enable_video_album_ad");
 assert.deepEqual(settingsSample.fields[0].shape, {type: "boolean"});
