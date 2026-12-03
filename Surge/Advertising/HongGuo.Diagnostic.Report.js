@@ -1,10 +1,8 @@
 // Manual, local-only summary. Never echo raw persistent data or request information.
 (function () {
-  const version = "2026.12.03.4", dayMs = 86400000, maxTime = 8640000000000000;
+  const version = "2026.12.03.5", dayMs = 86400000, maxTime = 8640000000000000;
   const integer = (n, lo, hi) => Number.isSafeInteger(n) && n >= lo && n <= hi;
-  function albumSettings() {
-    const read = name => $persistentStore.read("hongguo.diagnostic.state.v3.albumSettings." + name);
-    const utc = at => {
+  const utc = at => {
       if (!integer(at, 0, maxTime)) throw Error();
       return new Date(at).toISOString();
     };
@@ -13,6 +11,12 @@
       if (typeof raw !== "string" || !/^\d{1,16}$/.test(raw)) throw Error();
       return utc(Number(raw));
     };
+  function preloadSummary() {
+    try { return { lastRequestUtc: stamp($persistentStore.read("hongguo.diagnostic.state.v3.adPreload.request")) }; }
+    catch (_) { return { status: "unavailable" }; }
+  }
+  function albumSettings() {
+    const read = name => $persistentStore.read("hongguo.diagnostic.state.v3.albumSettings." + name);
     const record = raw => {
       if (typeof raw !== "string" || raw.length > 1024) throw Error();
       return JSON.parse(raw);
@@ -67,6 +71,7 @@
     const now = Date.now();
     if (!integer(now, 0, maxTime)) return;
     console.log(JSON.stringify({ version, report: "hongguo-local-summary", generatedUtc: new Date(now).toISOString(),
+      "ad-preload-v3": preloadSummary(),
       "album-ad-settings": albumSettings(),
       requestMetadata: {
         control: summary("hongguo.diagnostic.state.v3.metadata.control", 96, 8192, now),

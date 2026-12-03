@@ -1,6 +1,6 @@
 // Read-only schema diagnostics: no values, credentials, network calls or response edits.
 (function () {
-  const version = "2026.12.03.4";
+  const version = "2026.12.03.5";
   const storeKey = "hongguo.diagnostic.state.v3";
   const dayMs = 86400000;
   // Control = named live API / search / player-detail candidates, not proof of navigation causality.
@@ -18,6 +18,7 @@
   // Exact IPA candidates plus the original API hosts and one user-observed QUIC hostname.
   // Host observation does not establish HTTPS response availability or endpoint behavior.
   const hostGroups = {
+    preload: ["ib.snssdk.com"],
     settings: ["is.snssdk.com"],
     fqnovel: ["api3-normal.fqnovel.com", "api5-normal.fqnovel.com", "api3-normal-lq.fqnovel.com", "api5-normal-lq.fqnovel.com", "api5-normal-sinfonlinea.fqnovel.com"],
     ad: ["ad.zijieapi.com", "ads.zijieapi.com", "ads3-normal.zijieapi.com", "ads5-normal.zijieapi.com",
@@ -39,6 +40,10 @@
     if (!m || !hostGroup.has(m[2])) return null;
     const group = hostGroup.get(m[2]), path = m[3];
     if (m[1] === "wss" && group !== "websocket") return null;
+    if (group === "preload") {
+      if (path !== "/api/ad/preload_ad/v3/") return null;
+      return { host: m[2], category: "preload", endpoint: "ad-preload-v3", body: false };
+    }
     if (group === "settings") {
       if (path !== "/service/settings/v3/") return null;
       return { host: m[2], category: "settings", endpoint: "album-ad-settings", body: true, pool: "control" };
@@ -296,6 +301,12 @@
     if (!requestPhase && !route.body) return;
     const now = Date.now();
     if (!integer(now, 0, maxTime)) return;
+    if (route.category === "preload") {
+      console.log("[HongGuo] ad-preload-v3 " + JSON.stringify({ version, utc: new Date(now).toISOString(),
+        phase: "request", endpoint: route.endpoint, host: route.host, result: "observed-request" }));
+      $persistentStore.write(String(now), storeKey + ".adPreload.request");
+      return;
+    }
     if (route.category === "settings") { albumSettings(now, requestPhase); return; }
     if (requestPhase) { requestMetadata(route, now); return; }
     const config = schemaPools[route.pool], key = storeKey + ".schema." + route.pool, day = Math.floor(now / dayMs);

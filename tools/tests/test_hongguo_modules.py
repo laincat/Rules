@@ -304,14 +304,14 @@ class HongGuoModuleTests(unittest.TestCase):
         self.assertTrue(value.startswith("%APPEND% "))
         hosts = [h.strip() for h in value.removeprefix("%APPEND%").split(",")]
         expected_hosts = {f"api{n}-normal{suffix}.fqnovel.com" for n in (3, 5) for suffix in ("", "-lq")}
-        expected_hosts.update({"api5-normal-sinfonlinea.fqnovel.com", "is.snssdk.com"})
+        expected_hosts.update({"api5-normal-sinfonlinea.fqnovel.com", "is.snssdk.com", "ib.snssdk.com"})
         expected_hosts |= {"ad.zijieapi.com", "ads.zijieapi.com", "ads3-normal.zijieapi.com", "ads5-normal.zijieapi.com"}
         expected_hosts |= {f"ads{n}-normal-{region}.zijieapi.com" for n in (3, 5) for region in ("lf", "hl", "lq")}
         expected_hosts |= {"webcast.amemv.com", "webcast-open.amemv.com", "webcast-open.douyin.com", "webcast5-open-lf.douyin.com", "search.amemv.com"}
         expected_hosts |= {"webcast100-ws-open.douyin.com", "webcast100-ws-c.amemv.com"}
         expected_hosts |= {"lf-webcast-gr-sourcecdn.bytegecko.com", "lf-webcast-sourcecdn-tos.bytegecko.com"}
         expected_hosts |= {f"lf{n}-webcastcdn-tos.douyinstatic.com" for n in (1, 3, 6, 9)}
-        self.assertEqual(len(hosts), 29)
+        self.assertEqual(len(hosts), 30)
         self.assertEqual(set(hosts), expected_hosts)
         self.assertEqual(len(diagnostic["Script"]), 3)
         scripts = {}
@@ -320,7 +320,7 @@ class HongGuoModuleTests(unittest.TestCase):
             settings = dict(parts)
             self.assertEqual(len(settings), len(parts))
             self.assertEqual(settings["timeout"], "2")
-            self.assertEqual(settings["script-path"], "https://raw.githubusercontent.com/laincat/Rules/main/Surge/Advertising/" + ("HongGuo.Diagnostic.Report.js" if settings["type"] == "generic" else "HongGuo.Diagnostic.js") + "?v=2026.12.03.4")
+            self.assertEqual(settings["script-path"], "https://raw.githubusercontent.com/laincat/Rules/main/Surge/Advertising/" + ("HongGuo.Diagnostic.Report.js" if settings["type"] == "generic" else "HongGuo.Diagnostic.js") + "?v=2026.12.03.5")
             scripts[settings["type"]] = settings
         self.assertEqual(set(scripts), {"http-request", "http-response", "generic"})
         self.assertEqual(scripts["http-request"]["requires-body"], "false")
@@ -329,7 +329,7 @@ class HongGuoModuleTests(unittest.TestCase):
         self.assertEqual(scripts["http-response"]["max-size"], "262144")
         request, response = [re.compile(scripts[k]["pattern"]) for k in ("http-request", "http-response")]
         for host in expected_hosts:
-            self.assertEqual(bool(request.search("https://" + host + "/unknown?private=synthetic")), host != "is.snssdk.com")
+            self.assertEqual(bool(request.search("https://" + host + "/unknown?private=synthetic")), host not in {"is.snssdk.com", "ib.snssdk.com"})
             self.assertIsNone(request.search("https://" + host + ".evil.example/"))
             self.assertIsNone(response.search("https://" + host + "/webcast/im/fetch/"))
         for url in ("https://webcast5-open-lf.douyin.com/webcast/room/enter/", "https://webcast.amemv.com/webcast/feed/", "https://ad.zijieapi.com/api/ad/v1/",

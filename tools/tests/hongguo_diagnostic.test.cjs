@@ -9,7 +9,7 @@ const endpoint = "https://api5-normal.fqnovel.com/novel/player/video_detail/v1/"
 const baseKey = "hongguo.diagnostic.state.v3";
 const key = baseKey + ".schema.ad";
 const adEndpoint = "https://ad.zijieapi.com/api/ad/v1/patch/";
-const allowedKeys = new Set(["metadata.control", "metadata.ad", "metadata.background", "schema.control", "schema.ad", "issues.control", "issues.ad", "issues.background", "albumSettings.request", "albumSettings.response", "albumSettings.parsed", "albumSettings.lastHit"].map(k => baseKey + "." + k));
+const allowedKeys = new Set(["metadata.control", "metadata.ad", "metadata.background", "schema.control", "schema.ad", "issues.control", "issues.ad", "issues.background", "albumSettings.request", "albumSettings.response", "albumSettings.parsed", "albumSettings.lastHit", "adPreload.request"].map(k => baseKey + "." + k));
 const secret = "SENSITIVE_SENTINEL_do_not_log", scalarSecret = 987654321012345;
 const start = Date.UTC(2026, 10, 2), day = 86400000;
 let checks = 0;
@@ -62,7 +62,8 @@ function run(options = {}) {
   checks++;
   const settingsPrefix = "[HongGuo] album-ad-settings ";
   for (let i = 0; i < logs.length; i++) {
-    if (logs[i].startsWith(settingsPrefix)) logs[i] = logs[i].slice(settingsPrefix.length);
+    if (logs[i].startsWith("[HongGuo] ad-preload-v3 ")) logs[i] = logs[i].slice("[HongGuo] ad-preload-v3 ".length);
+    else if (logs[i].startsWith(settingsPrefix)) logs[i] = logs[i].slice(settingsPrefix.length);
     else assert.notEqual(JSON.parse(logs[i]).endpoint, "album-ad-settings");
   }
   const events = logs.filter(line => JSON.parse(line).result !== "diagnostic-skip");
@@ -77,7 +78,7 @@ const body = JSON.stringify({ token: secret, data: {
 } });
 const first = run({ body });
 assert.equal(first.logs.length, 1);
-assert.equal(first.entry.version, "2026.12.03.4");
+assert.equal(first.entry.version, "2026.12.03.5");
 assert.equal(first.entry.utc, "2026-11-02T00:00:00.000Z");
 assert.equal(first.entry.host, "ad.zijieapi.com");
 assert.equal(first.entry.category, "ad-api");
@@ -207,7 +208,7 @@ const scriptLines = moduleText.split("\n").filter(line => /^红果诊断-.* = ty
 const scriptPattern = phase => new RegExp(scriptLines.find(line => line.includes(`type=http-${phase},`)).match(/,pattern=(.*?),script-path=/)[1]);
 const requestPattern = scriptPattern("request"), responsePattern = scriptPattern("response");
 const mitm = moduleText.match(/^hostname = %APPEND% (.*)$/m)[1].split(", ");
-assert.equal(mitm.length, 29); assert.equal(new Set(mitm).size, 29);
+assert.equal(mitm.length, 30); assert.equal(new Set(mitm).size, 30);
 const settingsUrl = "https://is.snssdk.com/service/settings/v3/?device=" + secret;
 assert(requestPattern.test(settingsUrl) && responsePattern.test(settingsUrl));
 assert.equal(run({url: settingsUrl, requestPhase: true, forbidBody: true}).entry.endpoint, "album-ad-settings");
@@ -295,8 +296,9 @@ for (const [url, category] of noBodyCases) {
 }
 for (const host of mitm) {
   const url = `https://${host}/${secret}?private=${secret}`;
-  assert.equal(requestPattern.test(url), host !== "is.snssdk.com");
-  assert.equal(run({ url, requestPhase: true, forbidBody: true }).logs.length, host === "is.snssdk.com" ? 0 : 1);
+  const exactOnly = ["is.snssdk.com", "ib.snssdk.com"].includes(host);
+  assert.equal(requestPattern.test(url), !exactOnly);
+  assert.equal(run({ url, requestPhase: true, forbidBody: true }).logs.length, exactOnly ? 0 : 1);
   for (const badUrl of [`https://${host}.evil.example/`, `https://user:password@${host}/`, `http://${host}/`]) {
     assert(!requestPattern.test(badUrl));
     assert.equal(run({ url: badUrl, requestPhase: true, forbidBody: true }).logs.length, 0);
@@ -353,6 +355,16 @@ function report(store = {}, now = start) {
   assert.deepEqual(done, ["{}"]); assert.equal(logs.length, 1); assert(!logs[0].includes(secret));
   checks++;
   return JSON.parse(logs[0]);
+}
+const preloadStore = {};
+const preloadUrl = "https://ib.snssdk.com/api/ad/preload_ad/v3/?token=" + secret;
+assert(requestPattern.test(preloadUrl) && !responsePattern.test(preloadUrl));
+for (let i = 0; i < 2; i++) assert.equal(run({url: preloadUrl, requestPhase: true, forbidBody: true, store: preloadStore}).entry.endpoint, "ad-preload-v3");
+assert.equal(report(preloadStore)["ad-preload-v3"].lastRequestUtc, new Date(start).toISOString());
+assert.equal(run({url: preloadUrl, forbidBody: true}).entry, null);
+for (const bad of [preloadUrl.replace("/v3/", "/v2/"), preloadUrl.replace("/v3/", "/v3/other/"), preloadUrl.replace("ib.snssdk.com", "ib.snssdk.com.example")]) {
+  assert(!requestPattern.test(bad));
+  assert.equal(run({url: bad, requestPhase: true, forbidBody: true}).entry, null);
 }
 const albumStore = {};
 const albumSummary = () => report(albumStore)["album-ad-settings"];
