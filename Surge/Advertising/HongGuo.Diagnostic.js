@@ -1,6 +1,6 @@
 // Read-only schema diagnostics: no values, credentials, network calls or response edits.
 (function () {
-  const version = "2026.12.03.1";
+  const version = "2026.12.03.2";
   const storeKey = "hongguo.diagnostic.state.v3";
   const dayMs = 86400000;
   // Control = named live API / search / player-detail candidates, not proof of navigation causality.
@@ -18,6 +18,7 @@
   // Exact IPA candidates plus the original API hosts and one user-observed QUIC hostname.
   // Host observation does not establish HTTPS response availability or endpoint behavior.
   const hostGroups = {
+    settings: ["is.snssdk.com"],
     fqnovel: ["api3-normal.fqnovel.com", "api5-normal.fqnovel.com", "api3-normal-lq.fqnovel.com", "api5-normal-lq.fqnovel.com", "api5-normal-sinfonlinea.fqnovel.com"],
     ad: ["ad.zijieapi.com", "ads.zijieapi.com", "ads3-normal.zijieapi.com", "ads5-normal.zijieapi.com",
       "ads3-normal-lf.zijieapi.com", "ads3-normal-hl.zijieapi.com", "ads3-normal-lq.zijieapi.com",
@@ -38,6 +39,10 @@
     if (!m || !hostGroup.has(m[2])) return null;
     const group = hostGroup.get(m[2]), path = m[3];
     if (m[1] === "wss" && group !== "websocket") return null;
+    if (group === "settings") {
+      if (path !== "/service/settings/v3/") return null;
+      return { host: m[2], category: "settings", endpoint: "album-ad-settings", body: true, pool: "control" };
+    }
     let category = "other-on-approved-host", body = false;
     if (group === "asset") category = "live-asset";
     else if (group === "websocket") category = "live-message-handshake-candidate";
@@ -138,7 +143,9 @@
     return result;
   }
 
-  function inspect(parsed) {
+  const settingsField = "enable_video_album_ad";
+  const settingsAncestors = new Set(["data", "settings", "bda_readersdk_settings_ios", "novel_ad_client", "series_ad_config", settingsField]);
+  function inspect(parsed, settingsOnly) {
     const stack = [{ value: parsed, path: "$", depth: 0 }], found = new Map();
     let visited = 0, fieldHits = 0, navigationFieldHits = 0, truncated = false;
     while (stack.length && visited < limit.nodes) {
@@ -149,12 +156,14 @@
       const keys = array ? Object.keys(node.value) : Object.keys(node.value).sort();
       if (keys.length > limit.children) truncated = true;
       for (const key of keys.slice(0, limit.children)) {
-        const value = node.value[key], path = node.path + (array ? "[]" : "." + label(key));
-        if (!array && targets.has(key)) {
+        const value = node.value[key];
+        const segment = settingsOnly ? (settingsAncestors.has(key) ? key : "*") : label(key);
+        const path = node.path + (array ? "[]" : "." + segment);
+        if (!array && (settingsOnly ? key === settingsField : targets.has(key))) {
           fieldHits = add(fieldHits, 1);
           const navigation = navigationTargets.has(key);
           if (navigation) navigationFieldHits = add(navigationFieldHits, 1);
-          const finding = { path, field: key, shape: navigation ? { type: type(value) } : shape(value) };
+          const finding = { path, field: key, shape: navigation || settingsOnly ? { type: type(value) } : shape(value) };
           if (navigation) finding.candidate = "unverified-live-navigation";
           const signature = JSON.stringify(finding);
           if (found.has(signature)) found.get(signature).hits = add(found.get(signature).hits, 1);
@@ -270,7 +279,7 @@
     try { parsed = JSON.parse(body); }
     catch (_) { diagnosticSkip(route, now, "response", "json-parse-failed"); return; }
     if (parsed === null || typeof parsed !== "object") { diagnosticSkip(route, now, "response", "json-non-container"); return; }
-    const observed = inspect(parsed);
+    const observed = inspect(parsed, route.category === "settings");
     if (day > state.day) { state.day = day; state.responses = 0; state.fieldHits = 0; state.logs = 0; }
     state.observedAt = now;
     state.responses = add(state.responses, 1);

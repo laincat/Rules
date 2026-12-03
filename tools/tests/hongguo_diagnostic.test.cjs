@@ -72,7 +72,7 @@ const body = JSON.stringify({ token: secret, data: {
 } });
 const first = run({ body });
 assert.equal(first.logs.length, 1);
-assert.equal(first.entry.version, "2026.12.03.1");
+assert.equal(first.entry.version, "2026.12.03.2");
 assert.equal(first.entry.utc, "2026-11-02T00:00:00.000Z");
 assert.equal(first.entry.host, "ad.zijieapi.com");
 assert.equal(first.entry.category, "ad-api");
@@ -202,7 +202,21 @@ const scriptLines = moduleText.split("\n").filter(line => /^红果诊断-.* = ty
 const scriptPattern = phase => new RegExp(scriptLines.find(line => line.includes(`type=http-${phase},`)).match(/,pattern=(.*?),script-path=/)[1]);
 const requestPattern = scriptPattern("request"), responsePattern = scriptPattern("response");
 const mitm = moduleText.match(/^hostname = %APPEND% (.*)$/m)[1].split(", ");
-assert.equal(mitm.length, 28); assert.equal(new Set(mitm).size, 28);
+assert.equal(mitm.length, 29); assert.equal(new Set(mitm).size, 29);
+const settingsUrl = "https://is.snssdk.com/service/settings/v3/?device=" + secret;
+assert(requestPattern.test(settingsUrl) && responsePattern.test(settingsUrl));
+assert.equal(run({url: settingsUrl, requestPhase: true, forbidBody: true}).entry.endpoint, "album-ad-settings");
+const settingsSample = run({ url: settingsUrl, body: JSON.stringify({data: { [secret]: {
+  bda_readersdk_settings_ios: { novel_ad_client: { series_ad_config: {enable_video_album_ad: true} } },
+  enable_insert_ad: secret
+} } }) }).entry;
+assert.equal(settingsSample.fields.length, 1);
+assert.equal(settingsSample.fields[0].path, "$.data.*.bda_readersdk_settings_ios.novel_ad_client.series_ad_config.enable_video_album_ad");
+assert.deepEqual(settingsSample.fields[0].shape, {type: "boolean"});
+for (const bad of [settingsUrl.replace("/v3/", "/v2/"), settingsUrl.replace("is.snssdk", "i.snssdk"), settingsUrl.replace("/v3/", "/v3/other/")]) {
+  assert(!requestPattern.test(bad) && !responsePattern.test(bad));
+  assert.equal(run({url: bad, forbidBody: true}).logs.length, 0);
+}
 const comparisonHost = "https://api5-normal-sinfonlinea.fqnovel.com";
 const comparisonBody = JSON.stringify({ data: { series_patch_ad_config: {
   enable_back_patch_ad: true, short_video_patch_ads_list: [secret]
@@ -269,8 +283,8 @@ for (const [url, category] of noBodyCases) {
 }
 for (const host of mitm) {
   const url = `https://${host}/${secret}?private=${secret}`;
-  assert(requestPattern.test(url));
-  assert.equal(run({ url, requestPhase: true, forbidBody: true }).logs.length, 1);
+  assert.equal(requestPattern.test(url), host !== "is.snssdk.com");
+  assert.equal(run({ url, requestPhase: true, forbidBody: true }).logs.length, host === "is.snssdk.com" ? 0 : 1);
   for (const badUrl of [`https://${host}.evil.example/`, `https://user:password@${host}/`, `http://${host}/`]) {
     assert(!requestPattern.test(badUrl));
     assert.equal(run({ url: badUrl, requestPhase: true, forbidBody: true }).logs.length, 0);
