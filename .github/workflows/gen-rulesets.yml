@@ -23,6 +23,7 @@ on:
       - "tools/tests/**"
       - "tools/gen_diff.py"
       - "tools/release_snapshot.py"
+      - "tools/release_table.py"
       - "tools/gen_diff_chart.py"
       - ".github/workflows/gen-rulesets.yml"
       # 手工维护的规则文件与模块也要触发重新发布：发布步骤按 `git ls-files`
@@ -335,69 +336,26 @@ jobs:
               uploads+=("release-assets/$extra")
             fi
           done
-          if [ "${#uploads[@]}" -eq 0 ]; then
-            echo "全部附件内容未变，跳过"
-            exit 0
+          if [ "${#uploads[@]}" -gt 0 ]; then
+            SHA=$(git rev-parse HEAD)
+            git tag -f "$TAG" "$SHA"
+            git push -f origin "refs/tags/$TAG"
+            if [ "$exists" = "true" ]; then
+              # Upload the snapshot marker last.
+              for asset in "${uploads[@]}"; do
+                [ "${asset##*/}" = snapshot-manifest.json ] && continue
+                gh release upload "$TAG" "$asset" --clobber
+              done
+              gh release upload "$TAG" release-assets/snapshot-manifest.json --clobber
+            else
+              gh release create "$TAG" release-assets/* --title "最新规则集（滚动更新）" --notes "" --latest
+            fi
           fi
-
-          # 发行版说明用的文件清单（路径 + 附件名）
-          : > release-files.txt
-          for f in "${FILES[@]}"; do printf '%s|\n' "$f" >> release-files.txt; done
-
-          SHA=$(git rev-parse HEAD)
-          git tag -f "$TAG" "$SHA"
-          git push -f origin "refs/tags/$TAG"
-
-          # 发行版说明 = 固定说明 + 本次差异报告正文。
-          # --notes-file 读文件、不经过 shell 转义，多行 markdown 原样保留。
-          {
-            echo "本 Release 的 tag 固定为 \`latest\`，**每个规则文件都是独立附件**，"
-            echo "可直接用下面的固定地址引用（文件名即仓库里的文件名）："
-            echo
-            echo '```'
-            echo "https://github.com/laincat/Rules/releases/latest/download/Advertising.sgmodule"
-            echo "https://github.com/laincat/Rules/releases/latest/download/Advertising.Reject.list"
-            echo "https://github.com/laincat/Rules/releases/latest/download/Advertising.RejectExtra.list"
-            echo "https://github.com/laincat/Rules/releases/latest/download/Advertising.Drop.list"
-            echo "https://github.com/laincat/Rules/releases/latest/download/Advertising.NonIP.list"
-            echo "https://github.com/laincat/Rules/releases/latest/download/Advertising.NoDrop.list"
-            echo "https://github.com/laincat/Rules/releases/latest/download/Advertising.IP.list"
-            echo '```'
-            echo
-            echo '| 文件 | 说明 |'
-            echo '|---|---|'
-            while IFS='|' read -r f desc; do
-              [ -n "$f" ] || continue
-              echo "| [\`${f##*/}\`](https://github.com/laincat/Rules/releases/latest/download/${f##*/}) | \`$f\` |"
-            done < release-files.txt
-            echo
-            echo "整包（可选，非主要引用方式）：\`modules.tar.gz\`（Surge 模块）、"
-            echo "\`rulesets.tar.gz\`（规则集，压缩包内保留 \`Surge/\` / \`Mihomo/\` 目录）。"
-            echo
-            echo "内容变化的附件才会被覆盖；未变化的保留原附件。"
-            echo
-            echo "---"
-            echo
-            cat source-status.md
-            echo
-            cat DIFF.md
-          } > release-notes.md
-
-          if [ "$exists" = "true" ]; then
-            # Commit marker is always last, after all data uploads succeed.
-            for asset in "${uploads[@]}"; do
-              [ "${asset##*/}" = snapshot-manifest.json ] && continue
-              gh release upload "$TAG" "$asset" --clobber
-            done
-            gh release upload "$TAG" release-assets/snapshot-manifest.json --clobber
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > "$RUNNER_TEMP/release-after.json"
+          python tools/release_table.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/release-after.json" "${FILES[@]}" > release-notes.md
+          current_notes=$(jq -r '.body // ""' "$RUNNER_TEMP/release-after.json" | tr -d '\r')
+          if [ "$current_notes" != "$(<release-notes.md)" ]; then
             gh release edit "$TAG" --notes-file release-notes.md
-            echo "已滚动覆盖 release（tag $TAG -> ${SHA:0:7}），更新附件 ${#uploads[@]} 个"
-          else
-            gh release create "$TAG" release-assets/* \
-              --title "最新规则集（滚动更新）" \
-              --notes-file release-notes.md \
-              --latest
-            echo "已创建 release：$TAG"
           fi
 
       - name: 小结
