@@ -1,8 +1,8 @@
 # 去广告 · non_ip
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-01 05:11:32 (UTC+8)
+# 构建时间: 2026-12-05 00:51:55 (UTC+8)
 # 上游来源: skk-shards + cats-surge-conf + awa-surge
-# 规则条数: 784
+# 规则条数: 782
 # 处置策略: REJECT
 # 关键词/通配等非 IP 规则，不触发 DNS 解析
 DOMAIN-KEYWORD,-ad.a.yximgs.com
@@ -650,7 +650,6 @@ DOMAIN-SUFFIX,notifysrv.com
 DOMAIN-SUFFIX,omtrdc.net
 DOMAIN-SUFFIX,openx.net
 DOMAIN-SUFFIX,optmd.com
-DOMAIN-SUFFIX,p2ptun.qq.com
 DOMAIN-SUFFIX,pgi.com
 DOMAIN-SUFFIX,proxy-review.com
 DOMAIN-SUFFIX,proxyway.com
@@ -732,7 +731,6 @@ DOMAIN,js.iterable.com
 DOMAIN,resolver.mi.xiaomi.com
 DOMAIN,serveraddr.service.kugou.com
 DOMAIN,stun.smartgslb.com
-DOMAIN,tp2p.kg.qq.com
 DOMAIN,ttnet-dig.feishu.cn
 DOMAIN,ttnet-dig.larksuite.com
 DOMAIN,ttnet-doh.feishu.cn

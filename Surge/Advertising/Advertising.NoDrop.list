@@ -1,8 +1,8 @@
 # 去广告 · non_ip_nodrop
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-01 05:11:32 (UTC+8)
+# 构建时间: 2026-12-05 00:51:55 (UTC+8)
 # 上游来源: skk-shards + cats-surge-conf + awa-surge
-# 规则条数: 45
+# 规则条数: 51
 # 处置策略: REJECT-NO-DROP
 # 需拒绝但保留 RST/drop 语义的条目
 DOMAIN-KEYWORD,-p2p-v2.pull.yximgs.com
@@ -21,28 +21,34 @@ DOMAIN-SUFFIX,gjfzpt.cn
 DOMAIN-SUFFIX,ietheivaicai.com
 DOMAIN-SUFFIX,kuiniuca.com
 DOMAIN-SUFFIX,mcdn.bilivideo.cn
+DOMAIN-SUFFIX,mcdn.bilivideo.com
 DOMAIN-SUFFIX,mountaintoys.cn
 DOMAIN-SUFFIX,nexusedgeio.com
 DOMAIN-SUFFIX,onethingpcs.com
 DOMAIN-SUFFIX,p2cdn.com
 DOMAIN-SUFFIX,p2p.huya.com
 DOMAIN-SUFFIX,p2p.qq.com
+DOMAIN-SUFFIX,p2p.tracker.tv.sohu.com
 DOMAIN-SUFFIX,p2perrorlog.douyucdn.cn
 DOMAIN-SUFFIX,p2plog.douyucdn.cn
 DOMAIN-SUFFIX,p2ptun.qq.com
 DOMAIN-SUFFIX,p2pupdate.gamedl.qq.com
 DOMAIN-SUFFIX,p2pupgrade.gamedl.qq.com
+DOMAIN-SUFFIX,p2pvod-ws.douyucdn.cn
 DOMAIN-SUFFIX,pcdn.yximgs.com
 DOMAIN-SUFFIX,pkoplink.com
 DOMAIN-SUFFIX,ppio.cloud
 DOMAIN-SUFFIX,saxysec.com
+DOMAIN-SUFFIX,stun.qqlive.qq.com
 DOMAIN-SUFFIX,szbdyd.com
 DOMAIN-SUFFIX,tianwenca.com
+DOMAIN-SUFFIX,tp2p.kg.qq.com
 DOMAIN-SUFFIX,uhabo.com
 DOMAIN-SUFFIX,xycdn.com
 DOMAIN-SUFFIX,yfcdn.net
 DOMAIN-SUFFIX,yfcloud.com
 DOMAIN-SUFFIX,yfp2p.net
+DOMAIN-SUFFIX,yirujs.com
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,livewebbs2pcdn.msstatic.com
 DOMAIN,qn-cdnfile1pcdn.msstatic.com
