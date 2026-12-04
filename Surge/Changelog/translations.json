@@ -4457,6 +4457,12 @@
       "zh": "现在，通过 DIRECT 的纯别名（例如 `On = direct`）传输的流量，在流量统计（如 iOS 主屏幕用量卡片）中将被计为 DIRECT 流量。此前，此类流量被计为代理流量。请求列表仍会显示别名名称。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Known Issue: Surge May Stop Unexpectedly on iOS 27.3 Beta 1 On iOS 27.3 beta 1, a problem in the system’s Network Extension framework can cause Surge to stop unexpectedly. The problem is in iOS itself, and we are waiting for Apple to fix it in a future update.…",
+      "zh": "已知问题：Surge 在 iOS 27.3 Beta 1 上可能会意外停止 在 iOS 27.3 beta 1 上，系统“网络扩展”框架中的一个问题是 Surge 意外停止。该问题出在 iOS 本身，我们正在等待 Apple 在将来的更新中修复此问题。…",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
