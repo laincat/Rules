@@ -587,6 +587,12 @@
       "zh": "修复：sniffer 的 skipList 中不再缓存零字节已关闭的连接 (#3550)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: apply ech-opts in tuic outbound dial (#3564)",
+      "zh": "修复：在 tuic 出站拨号中应用 ech-opts (#3564)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
