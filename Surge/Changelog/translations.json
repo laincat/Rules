@@ -4550,7 +4550,7 @@
     },
     {
       "en": "VLESS proxies with REALITY can now verify the server's ML-DSA-65 handshake signature with the new `reality-mldsa65-verify` parameter. When it is set, a missing or mismatched signature fails the connection. Share links map `pqv` to it, and the Mac and iOS proxy editors offer it as ML-DSA-65 Public Key.",
-      "zh": "现在，使用 REALITY 的 VLESS 代理可以通过新的 `reality-mldsa65-verify` 参数验证服务器的 ML-DSA-65 握手签名。当该参数被启用时，缺少或匹配的签名将导致连接失败。分享链接将 `pqv` 映射到它，而 Mac 和 iOS 代理编辑器则将其作为 ML-DSA-65 公钥提供。",
+      "zh": "现在，使用 REALITY 的 VLESS 代理可以通过新的 `reality-mldsa65-verify` 参数验证服务器的 ML-DSA-65 握手签名。设置该参数后，如果服务器未提供签名，或签名验证失败，连接将失败。分享链接将 `pqv` 映射到它，而 Mac 和 iOS 代理编辑器则将其作为 ML-DSA-65 公钥提供。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
     }
