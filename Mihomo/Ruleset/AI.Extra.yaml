@@ -1,8 +1,8 @@
 # AI 服务（国外）（补充：非域名类型）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-05 15:24:42 (UTC+8)
+# 构建时间: 2026-12-06 11:49:37 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 618
+# 规则条数: 625
 # 引用方式: behavior: classical  （payload 语法随 behavior 变，写错会静默失效）
 payload:
   - DOMAIN-KEYWORD,anthropic
@@ -59,6 +59,8 @@ payload:
   - IP-CIDR,134.138.49.230/32,no-resolve
   - IP-CIDR,134.138.49.233/32,no-resolve
   - IP-CIDR,134.138.50.120/31,no-resolve
+  - IP-CIDR,134.138.50.163/32,no-resolve
+  - IP-CIDR,134.138.50.173/32,no-resolve
   - IP-CIDR,134.138.50.190/32,no-resolve
   - IP-CIDR,134.138.50.236/32,no-resolve
   - IP-CIDR,134.138.50.85/32,no-resolve
@@ -87,9 +89,13 @@ payload:
   - IP-CIDR,158.158.7.114/32,no-resolve
   - IP-CIDR,158.158.7.57/32,no-resolve
   - IP-CIDR,158.158.72.151/32,no-resolve
+  - IP-CIDR,158.158.72.175/32,no-resolve
+  - IP-CIDR,158.158.72.202/32,no-resolve
   - IP-CIDR,158.158.96.28/32,no-resolve
   - IP-CIDR,158.158.98.53/32,no-resolve
   - IP-CIDR,160.79.104.0/21,no-resolve
+  - IP-CIDR,172.128.34.220/31,no-resolve
+  - IP-CIDR,172.128.34.224/31,no-resolve
   - IP-CIDR,172.132.24.11/32,no-resolve
   - IP-CIDR,172.166.108.88/32,no-resolve
   - IP-CIDR,172.167.99.101/32,no-resolve
@@ -497,6 +503,7 @@ payload:
   - IP-CIDR,52.180.153.90/32,no-resolve
   - IP-CIDR,52.182.134.239/32,no-resolve
   - IP-CIDR,52.187.232.160/32,no-resolve
+  - IP-CIDR,52.188.105.61/32,no-resolve
   - IP-CIDR,52.188.151.95/32,no-resolve
   - IP-CIDR,52.188.65.158/32,no-resolve
   - IP-CIDR,52.190.199.20/32,no-resolve
