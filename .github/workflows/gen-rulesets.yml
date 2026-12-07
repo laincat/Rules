@@ -9,6 +9,9 @@ on:
   schedule:
     # 每小时一次，在第 7 分钟运行（避开整点，GitHub cron 整点会丢槽）
     - cron: "7 * * * *"
+  # 上游数据源变化时由 Cloudflare Worker 触发；cron 仍作兜底。
+  repository_dispatch:
+    types: [upstream-release]
   workflow_dispatch:
   push:
     branches: [main]
