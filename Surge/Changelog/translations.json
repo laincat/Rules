@@ -4769,6 +4769,66 @@
       "zh": "现在，当所有已包含的文件都是本地可写文件时，将自身行与 `#!include` 混合的 [Proxy] 和 [Proxy Group] 部分仍可保持可编辑状态。编辑后的条目将保存回其原始文件，新条目将添加到主配置文件中，而注释则仍保留在其各自的文件中。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Cards hidden from the stopped Home screen (What's New, Explore Surge and Surge on Other Devices) can now be brought back from Customize Home, under Hidden While Stopped.",
+      "zh": "现在，可以从“自定义主屏幕”下的“暂停时隐藏”中，重新显示已暂停的主屏幕上被隐藏的面板（“新增内容”、“探索 Surge”和“在其他设备上使用 Surge”）。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Dropbox sync no longer stops after a failure. It retries, and it syncs again when the network connection comes back.",
+      "zh": "Dropbox 同步在失败后将不再中断。它会重试，并在网络连接恢复后再次同步。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed Dropbox syncs started in the background timing out and showing up as Dropbox errors. Those syncs now wait until Surge returns to the foreground.",
+      "zh": "修复了后台启动的 Dropbox 同步因超时而显示为 Dropbox 错误的问题。现在，这些同步会等待 Surge 返回前台后再继续。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed a crash when a Ponte connection failed while it was being established.",
+      "zh": "修复了在建立 Ponte 连接失败时发生的崩溃问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed a rule set matching nothing after a rule that uses its file was changed from DOMAIN-SET to RULE-SET, or the other way around, even after restarting or updating the set. The rule set is now indexed again for its new type, which also repairs rule sets already affected.",
+      "zh": "修复了当某个规则集的文件类型从 DOMAIN-SET 更改为 RULE-SET（或反之）后，即使重启或更新该规则集，其匹配规则仍无法生效的问题。现在，该规则集会根据其新类型重新建立索引，这也会修复已受影响的规则集。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed files uploaded or removed while the iCloud account was changing being dropped, so that the next sync could treat a file as deleted in iCloud.",
+      "zh": "修复了在 iCloud 帐户切换期间上传或移除的文件被遗漏的问题，以便下次同步时可将该文件视为已在 iCloud 中删除。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed menus opened over another app's full screen Space being invisible on macOS 26/27. Clicking the menu bar icon, or the Policy and Rule Type pop-up buttons in Add Rule for Current Webpage over a full screen browser, appeared to do nothing while the main window was open. The fix covers every menu, including submenus and pop-up buttons.",
+      "zh": "修复了在 macOS 26/27 上，当菜单在另一个应用的全屏 Space 上方打开时菜单不可见的问题。当主窗口处于打开状态时，点击菜单栏图标，或在针对全屏浏览器的“为当前网页添加规则”界面中点击“策略”和“规则类型”弹出式按钮，似乎都毫无反应。此修复涵盖了所有菜单，包括子菜单和弹出式按钮。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed policy group icons from the built-in icon set staying blank when the icon cache could not be written, typically when the device was low on storage. Surge also no longer repeats the icon loading work every two seconds in that case.",
+      "zh": "修复了当图标缓存无法写入时（通常是由于设备存储空间不足），来自内置图标集的策略组图标保持空白的问题。在此情况下，Surge 也不再每两秒重复执行一次图标加载工作。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed saving a profile moving a comment, and every comment after it, to the end of its section. This could happen after turning a [General] option off and on in the same edit, with a key written twice, or around a removed option such as `loglevel`. Comments, section headings and blank lines now stay with their settings.",
+      "zh": "修复了将评论及其后的所有评论移动到其所在部分末尾时保存配置文件的问题。这种情况可能发生在同一编辑操作中关闭并重新开启某个 [General] 选项、某个键被写入两次，或涉及已被移除的选项（如 `loglevel`）时。现在，评论、部分标题和空行将保留其原有的设置。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "VoiceOver now announces the menu bar item as Surge, together with what the icon shows, such as the outbound mode or the network speeds. VO-Space acts as a left click and VO-Shift-M opens the menu. Top Clients entries are now announced with the name of the process or device instead of \"Process\".",
+      "zh": "VoiceOver 现在会将菜单栏项目报读为 Surge，同时也会报读图标显示的内容，例如出站模式或网络速度。VO-Space 可执行左键单击操作，VO-Shift-M 可打开菜单。现在，“Top Clients”条目将报读进程或设备的名称，而非“Process”。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
