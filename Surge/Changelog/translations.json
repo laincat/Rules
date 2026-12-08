@@ -4553,6 +4553,222 @@
       "zh": "现在，使用 REALITY 的 VLESS 代理可以通过新的 `reality-mldsa65-verify` 参数验证服务器的 ML-DSA-65 握手签名。设置该参数后，如果服务器未提供签名，或签名验证失败，连接将失败。分享链接将 `pqv` 映射到它，而 Mac 和 iOS 代理编辑器则将其作为 ML-DSA-65 公钥提供。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "A policy group tile's menu now has Show All Policies, which opens a window that lists every policy of the group as tiles, including the policies of an external group (`policy-path`), which never appeared on the Proxy page. In the window you can filter by name, test all the policies shown, and open Diagnostics for a proxy. It stays responsive with thousands of policies. Opening Proxy Diagnostics from a tile now selects that policy.",
+      "zh": "现在，策略组磁贴的菜单中新增了“显示所有策略”选项，点击后会打开一个窗口，以磁贴形式列出该策略组的所有策略，包括之前从未在“代理”页面显示过的外部策略组（`policy-path`）中的策略。在该窗口中，您可以按名称进行筛选、测试所有显示的策略，并为某个代理打开“诊断”功能。即使策略数量多达数千个，窗口依然保持响应。现在，从磁贴打开“代理诊断”时，将自动选中该策略。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Copy Proxy Line, in a proxy's right-click menu on Mac and its touch-and-hold menu in the iOS policy group list, copies the proxy's profile line with its credentials. Surge can import that line as a share link, or you can paste it into another profile's [Proxy] section. It is offered only for proxies in your own profile, not a managed or enterprise one. It is not offered for WireGuard, Tailscale, external program and Ponte device proxies, or for proxies that use a keystore item.",
+      "zh": "在 Mac 上，通过代理的右键单击菜单，或在 iOS 策略组列表中通过“轻点并长按”菜单，Copy Proxy Line 功能可复制代理的配置文件行及其凭据。Surge 可将该行作为共享链接导入，或者您也可以将其粘贴到另一个配置文件的 [Proxy] 部分。此功能仅对属于您个人配置文件的代理提供，不适用于受管理或企业配置文件。对于 WireGuard、Tailscale、外部程序和 Ponte 设备代理，以及使用 keystore 项目的代理，均不提供此功能。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Editing a RULE-SET rule with a URL now offers View Rules, and a DOMAIN-SET rule offers View Domains, showing the downloaded copy in a searchable, read-only view.",
+      "zh": "现在，编辑 RULE-SET 规则时，若规则包含 URL，则会提供“查看规则”选项；若规则包含 DOMAIN-SET，则会提供“查看域名”选项，以可搜索的只读视图显示已下载的副本。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed Proxy Diagnostics keeping the previous proxies after an external group refreshed its subscription.",
+      "zh": "修复了外部策略组刷新其订阅后，代理诊断仍保留先前代理的问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed a closed port on a Tailscale or WireGuard peer being reported as \"Proxy encountered a fatal error: Connection refused\", with a notification and the policy marked as failed, even though the tunnel was working. The request still fails at once.",
+      "zh": "修复了 Tailscale 或 WireGuard 对等端上的一个已关闭端口被报告为“代理遇到致命错误：连接被拒绝”的问题，此时会显示通知且策略组被标记为失败，即使隧道仍在正常工作。该请求仍会立即失败。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed a deleted row briefly reappearing while swiping to delete in Version History.",
+      "zh": "修复了在“版本历史记录”中滑动删除时，已删除的行会短暂重新出现的问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed apps such as Infuse skipping the local network under VIF Lockdown, because macOS reported the loopback interface as the current network. Networks without IPv6 also no longer get IPv6 guard routes.",
+      "zh": "修复了 Infuse 等应用在 VIF 锁定模式下跳过本地网络的问题，因为 macOS 曾将回环接口报告为当前网络。没有 IPv6 的网络也不再会获得 IPv6 保护路由。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed cancelling a profile download leaving its window on screen. Updating a linked profile without a `#!MANAGED-CONFIG` line now explains why it cannot be updated instead of failing silently.",
+      "zh": "修复了取消配置文件下载后其窗口仍留在屏幕上的问题。现在，当更新一个没有 `#!MANAGED-CONFIG` 行的链接配置文件时，系统会解释无法更新的原因，而不再是静默失败。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed testing this device's own DEVICE policy failing with \"Can't start Ponte to self device\". It now counts as reachable, so url-test and fallback groups no longer treat it as down.",
+      "zh": "修复了测试此设备自身的 DEVICE 策略时出现“无法启动 Ponte 到自身设备”的错误。现在该设备被视为可达，因此 url-test 和 fallback 策略组不再将其视为宕机。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed the What's New window keeping light-mode text colors in Dark Mode.",
+      "zh": "修复了“新增内容”窗口在“深色模式”下仍保留浅色模式文本颜色的问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed the external controller, HTTP API and Wi-Fi Access refusing connections from the LAN after Surge suspended for a Surge Gateway network.",
+      "zh": "修复了在 Surge 因 Surge Gateway 网络而暂停后，外部控制器、HTTP API 和 Wi-Fi 接入拒绝来自局域网的连接的问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed the latency test dropping the query string from a `test-url` or `proxy-test-url` and decoding percent-escapes in its path. The Host header now also includes a port written in the URL, and IPv6 addresses are put in brackets.",
+      "zh": "修复了延迟测试会从 `test-url` 或 `proxy-test-url` 中遗漏查询字符串，以及对其路径中的百分号转义进行解码的问题。现在，Host 标头也包含 URL 中写入的端口，IPv6 地址则被置于方括号中。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed the policy group cards waiting about a second before paging after a card's menu closed, and a page sliding under a card's menu.",
+      "zh": "修复了在卡片菜单关闭后，策略组卡片在翻页前会等待约一秒的问题，以及页面滑入卡片菜单下方的问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed the proxy editor bringing up the system \"Save Password?\" prompt. The proxy password field now shows plain text.",
+      "zh": "修复了代理编辑器弹出系统“保存密码？”提示的问题。现在代理密码字段以纯文本形式显示。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Full details: [https://nssurge.com/blog/post-quantum-cryptography/](https://nssurge.com/blog/post-quantum-cryptography/)",
+      "zh": "完整详情：[https://nssurge.com/blog/post-quantum-cryptography/](https://nssurge.com/blog/post-quantum-cryptography/)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Generated MitM CA certificates use RSA-2048 again. Imported ECDSA CAs are still supported.",
+      "zh": "生成的 MitM CA 证书再次使用 RSA-2048。已导入的 ECDSA CA 仍受支持。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "How the recent elliptic curve cryptography (ECC) disclosures affect Surge.",
+      "zh": "近期的椭圆曲线密码学 (ECC) 披露信息对 Surge 的影响。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Idle QUIC connections forwarded through the virtual network interface are now kept for 180 seconds instead of 60. This fixes stalls when an app such as one using Apple's QUIC stack resumes a quiet connection to a server that routes by address and port.",
+      "zh": "现在，通过虚拟网络接口转发的空闲 QUIC 连接将保留 180 秒，而非 60 秒。此更改解决了当某个使用 Apple QUIC 栈的应用程序恢复与一个按地址和端口路由的服务器的静默连接时出现的卡顿问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "In Global Proxy mode, the Outbound Mode widget now shows the policy Global Proxy uses and updates when it changes.",
+      "zh": "在全局代理模式下，出站模式小部件现在会显示全局代理使用的策略组，并在策略组变更时进行更新。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Local DNS Mapping settings can now map a domain to a DNS script, chosen from the profile's dns scripts, matching Surge iOS. Fixed editing an existing script mapping failing with an invalid value error.",
+      "zh": "本地 DNS 映射设置现在可以将域名映射到从配置文件的 DNS 脚本中选择的 DNS 脚本，与 Surge iOS 保持一致。修复了编辑现有脚本映射时因无效值而失败的问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Recent Requests has a new Policy Group filter that shows only requests routed through the selected policy group.",
+      "zh": "Recent Requests 新增了一项策略组筛选器，仅显示通过所选策略组路由的请求。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Recent disclosures point to weaknesses in widely deployed 256-bit elliptic curves such as P-256 and Curve25519. ECC is used only for key exchange and signatures during the handshake, so the symmetric encryption that protects your data afterwards is not affected.",
+      "zh": "近期的披露信息显示，广泛部署的 256 位椭圆曲线（如 P-256 和 Curve25519）存在弱点。ECC 仅在握手期间用于密钥交换和签名，因此之后保护您数据的对称加密不受影响。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "SSH: The latest beta builds prefer the hybrid post-quantum key exchange mlkem768x25519-sha256, which requires OpenSSH 9.9 or later on the server.",
+      "zh": "SSH：最新的 beta 构建版本优先采用混合后量子密钥交换协议 mlkem768x25519-sha256，这要求服务器端使用 OpenSSH 9.9 或更高版本。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Snell, Shadowsocks, and Surge Ponte: Not affected. These protocols derive their keys from a pre-shared key or password and rely only on symmetric encryption.",
+      "zh": "Snell、Shadowsocks 和 Surge Ponte：不受影响。这些协议从其预共享密钥或密码派生密钥，并且仅依赖对称加密。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Surge Dashboard's request search now also matches the policy a rule targeted, so searching for a policy group's name finds its requests.",
+      "zh": "Surge 仪表板的请求搜索现在也能匹配规则集的目标策略，因此搜索策略组的名称即可找到其请求。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "TLS and QUIC: Surge uses the hybrid post-quantum key exchange X25519MLKEM768 by default. TLS has used it since Surge Mac 6.5.0 and Surge iOS 5.18.0, and QUIC since Surge Mac 6.11.0 and Surge iOS 6.0.1. The hybrid key exchange takes effect when the server also supports it, so keep your proxy server software up to date.",
+      "zh": "TLS 和 QUIC：Surge 默认使用混合后量子密钥交换协议 X25519MLKEM768。自 Surge Mac 6.5.0 和 Surge iOS 5.18.0 版本起，TLS 已开始使用该协议；自 Surge Mac 6.11.0 和 Surge iOS 6.0.1 版本起，QUIC 也开始使用该协议。混合密钥交换仅在服务器也支持时才会生效，因此请确保您的代理服务器软件保持最新。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "The DNS cache detail page now shows the region, with its flag, and the network (AS number and organization) of each resolved address.",
+      "zh": "DNS 缓存详细信息页面现在会显示每个解析地址的区域（及其旗帜）以及网络（AS 编号和组织）。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "The External Resource list's right-click menu adds View Content, which opens the file in a read-only, searchable window, and Reveal in Finder. Remote resources also offer Copy URL. Local resources now have a menu too.",
+      "zh": "外部资源列表的右键菜单新增了“查看内容”选项，该选项可在只读且可搜索的窗口中打开文件，以及“在 Finder 中显示”选项。远程资源还新增了“复制 URL”选项。现在本地资源也拥有自己的菜单。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "TrustTunnel proxies have a new `client-random-prefix` parameter, written as `client-random-prefix=<hex>[/<mask>]`, for servers that admit clients by a client random prefix. The TLS client random starts with that prefix in every bit the mask sets, over both HTTP/2 and HTTP/3. TrustTunnel share links with a client random prefix now import instead of being rejected. It cannot be combined with `client-random-auth-key`; when a share link has both, the auth key is kept. The Mac and iOS proxy editors offer the field, and sanitized profiles mask the prefix.",
+      "zh": "TrustTunnel 代理新增了一个 `client-random-prefix` 参数（写作 `client-random-prefix=<hex>[/<mask>]`），用于通过客户端随机前缀来接纳客户端的服务器。在 HTTP/2 和 HTTP/3 协议下，TLS 客户端随机数在掩码设定的每一位上都以该前缀开头。现在，带有客户端随机前缀的 TrustTunnel 共享链接会被导入，而不再是遭到拒绝。此参数无法与 `client-random-auth-key` 结合使用；当共享链接同时包含两者时，将保留认证密钥。Mac 和 iOS 代理编辑器均提供了该字段，而经过清理的配置文件会对该前缀进行掩码处理。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Updating a linked profile without a `#!MANAGED-CONFIG` line now explains why it cannot be updated instead of showing an empty message.",
+      "zh": "现在，在没有 `#!MANAGED-CONFIG` 行的情况下更新已链接的配置文件时，会说明无法更新的原因，而不再显示空消息。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Users who updated now see a What's New card on the Home screen while Surge is stopped. It replaces the Explore Surge card, and each item opens a detail page. New installations keep Explore Surge. You can hide the card from its menu.",
+      "zh": "现在，已更新的用户在 Surge 停止时会看到主屏幕上的“新功能”卡片。该卡片取代了“探索 Surge”卡片，每个项目都会打开一个详情页面。新安装的用户仍会保留“探索 Surge”卡片。您可以通过其菜单隐藏该卡片。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "VoiceOver can now reach each module's More button, so you can update, edit or delete a module with VoiceOver on iOS 26.",
+      "zh": "现在，VoiceOver 可以访问每个策略组的“更多”按钮，因此您可以在 iOS 26 上使用 VoiceOver 更新、编辑或删除策略组。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "When Surge is set up in a second user account on the same Mac, the activation window now explains how to export the license credential from the first account and offers an Import Credential… button.",
+      "zh": "当 Surge 在同一个 Mac 上的第二个用户帐户中设置时，激活窗口现在会说明如何从第一个帐户导出许可证凭据，并提供一个“导入凭据…”按钮。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "When the DHCP server fails to start because another DHCP server, most often Internet Sharing, holds port 67, the alert now says so and where to turn it off.",
+      "zh": "当 DHCP 服务器因另一个 DHCP 服务器（通常是“共享网络”）占用了 67 端口而无法启动时，警报现在会明确说明此情况，并告知用户在哪里将其关闭。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "When the cached copy of an `#!include` URL is missing, a reload now downloads the linked profile again and applies it without a full restart that turned off Enhanced Mode and the system proxy. With auto-reload on, a deleted cache is downloaded again right away.",
+      "zh": "当 `#!include` URL 的缓存副本丢失时，重新加载现在会再次下载链接的配置文件，并应用该配置文件，而不会导致完全重启（完全重启会禁用增强模式和系统代理）。在自动重新加载开启的情况下，已删除的缓存会立即被重新下载。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "[Proxy] and [Proxy Group] sections that mix their own lines with `#!include` now stay editable when every included file is local and writable. An edited entry is saved back to the file it came from, new entries go to the main profile, and comments stay with their own file.",
+      "zh": "现在，当所有已包含的文件都是本地可写文件时，将自身行与 `#!include` 混合的 [Proxy] 和 [Proxy Group] 部分仍可保持可编辑状态。编辑后的条目将保存回其原始文件，新条目将添加到主配置文件中，而注释则仍保留在其各自的文件中。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

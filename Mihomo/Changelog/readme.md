@@ -6,12 +6,11 @@
 
 ## 本周概览
 
-- 修复：2 条
+- 修复：1 条
 
 ## 修复
 
 - [8800161](https://github.com/MetaCubeX/mihomo/commit/8800161758a6203680a83c4ed96c96b17e48576a) · 2026-12-04 · 在 tuic 出站拨号中应用 ech-opts (#3564)
-- [faf5a5e](https://github.com/MetaCubeX/mihomo/commit/faf5a5e0a2d72a31bac4de4f50e4f2250312fd23) · 2026-11-30 · sniffer 的 skipList 中不再缓存零字节已关闭的连接 (#3550)
 
 ---
 
