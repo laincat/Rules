@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 MODULES = ROOT / "Surge/Advertising"
-SCRIPT_VERSION = "2026.12.03.5"
+SCRIPT_VERSION = "2026.12.08.1"
 EXPECTED = {
     # 正片 / 图片 / API 例外
     "v3-reading-video.qznovelvod.com": "DIRECT",
@@ -276,6 +276,8 @@ class HongGuoModuleTests(unittest.TestCase):
         exception = r"URL-REGEX,^https://is\.snssdk\.com/service/settings/v3/(?:\?[^#]*)?$,DIRECT"
         original = main["Rule"].copy()
         original.insert(original.index("DOMAIN,is.snssdk.com,REJECT"), exception)
+        idx = original.index("DOMAIN-SUFFIX,hongguoapp.com,REJECT")
+        original[idx:idx] = ["DOMAIN-SUFFIX,hongguoapp.com,DIRECT", "DOMAIN-SUFFIX,hongguosdk.com,DIRECT"]
         self.assertEqual(diagnostic["Rule"], original)
         for content in (self.main_text, text):
             for field in ("name", "desc", "homepage"):
@@ -294,7 +296,8 @@ class HongGuoModuleTests(unittest.TestCase):
         expected_hosts |= {"webcast100-ws-open.douyin.com", "webcast100-ws-c.amemv.com"}
         expected_hosts |= {"lf-webcast-gr-sourcecdn.bytegecko.com", "lf-webcast-sourcecdn-tos.bytegecko.com"}
         expected_hosts |= {f"lf{n}-webcastcdn-tos.douyinstatic.com" for n in (1, 3, 6, 9)}
-        self.assertEqual(len(hosts), 30)
+        expected_hosts |= {"hongguoduanju.com", "hongguoapp.com", "hongguosdk.com"}
+        self.assertEqual(len(hosts), 33)
         self.assertEqual(set(hosts), expected_hosts)
         self.assertEqual(len(diagnostic["Script"]), 3)
         scripts = {}

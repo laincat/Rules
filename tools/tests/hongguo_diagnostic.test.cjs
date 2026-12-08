@@ -78,7 +78,7 @@ const body = JSON.stringify({ token: secret, data: {
 } });
 const first = run({ body });
 assert.equal(first.logs.length, 1);
-assert.equal(first.entry.version, "2026.12.03.5");
+assert.equal(first.entry.version, "2026.12.08.1");
 assert.equal(first.entry.utc, "2026-11-02T00:00:00.000Z");
 assert.equal(first.entry.host, "ad.zijieapi.com");
 assert.equal(first.entry.category, "ad-api");
@@ -208,7 +208,7 @@ const scriptLines = moduleText.split("\n").filter(line => /^红果诊断-.* = ty
 const scriptPattern = phase => new RegExp(scriptLines.find(line => line.includes(`type=http-${phase},`)).match(/,pattern=(.*?),script-path=/)[1]);
 const requestPattern = scriptPattern("request"), responsePattern = scriptPattern("response");
 const mitm = moduleText.match(/^hostname = %APPEND% (.*)$/m)[1].split(", ");
-assert.equal(mitm.length, 30); assert.equal(new Set(mitm).size, 30);
+assert.equal(mitm.length, 33); assert.equal(new Set(mitm).size, 33);
 const settingsUrl = "https://is.snssdk.com/service/settings/v3/?device=" + secret;
 assert(requestPattern.test(settingsUrl) && responsePattern.test(settingsUrl));
 assert.equal(run({url: settingsUrl, requestPhase: true, forbidBody: true}).entry.endpoint, "album-ad-settings");

@@ -1,6 +1,6 @@
 // Read-only schema diagnostics: no values, credentials, network calls or response edits.
 (function () {
-  const version = "2026.12.03.5";
+  const version = "2026.12.08.1";
   const storeKey = "hongguo.diagnostic.state.v3";
   const dayMs = 86400000;
   // Control = named live API / search / player-detail candidates, not proof of navigation causality.
@@ -26,6 +26,7 @@
       "ads5-normal-lf.zijieapi.com", "ads5-normal-hl.zijieapi.com", "ads5-normal-lq.zijieapi.com"],
     live: ["webcast.amemv.com", "webcast-open.amemv.com", "webcast-open.douyin.com", "webcast5-open-lf.douyin.com"],
     search: ["search.amemv.com"],
+    app: ["hongguoduanju.com", "hongguoapp.com", "hongguosdk.com"],
     websocket: ["webcast100-ws-open.douyin.com", "webcast100-ws-c.amemv.com"],
     asset: ["lf-webcast-gr-sourcecdn.bytegecko.com", "lf-webcast-sourcecdn-tos.bytegecko.com",
       "lf1-webcastcdn-tos.douyinstatic.com", "lf3-webcastcdn-tos.douyinstatic.com",
@@ -48,6 +49,8 @@
       if (path !== "/service/settings/v3/") return null;
       return { host: m[2], category: "settings", endpoint: "album-ad-settings", body: true, pool: "control" };
     }
+    // 红果自身业务域：只记请求，不看路径与正文，避免把它们误判成广告或播放接口。
+    if (group === "app") return { host: m[2], category: "app-api", endpoint: "app-domain", body: false, pool: "background" };
     let category = "other-on-approved-host", body = false;
     if (group === "asset") category = "live-asset";
     else if (group === "websocket") category = "live-message-handshake-candidate";

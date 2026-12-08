@@ -52,6 +52,10 @@ FINAL,Proxy
 
 ## 红果模块与来源核对
 
+2026-12-08（诊断扩充）：`HongGuo.Diagnostic.sgmodule` 的 MITM 从 30 个主机扩到 33 个，
+加入红果自身的 `hongguoduanju.com`、`hongguoapp.com`、`hongguosdk.com`；后两个在诊断版里
+临时改为 DIRECT 才能看到请求，正文仍不读取。正式版规则不变。
+
 2026-12-08：正式版和 Diagnostic 参考 [许舟「红果短剧去广告」v1.4.1](https://son.zhiaon.top/m/hongguo.sgmodule)
 扩充到 86 条，补入红果自身广告域、广告调度 TNC、伪广告 CDN 与更多广告视频子域；
 仍保持纯域名、无 MITM，不引入会连带影响抖音直播的 `webcast*-open*` 与整域 DIRECT。
