@@ -52,8 +52,13 @@ FINAL,Proxy
 
 ## 红果模块与来源核对
 
+2026-12-08：正式版和 Diagnostic 参考 [许舟「红果短剧去广告」v1.4.1](https://son.zhiaon.top/m/hongguo.sgmodule)
+扩充到 86 条，补入红果自身广告域、广告调度 TNC、伪广告 CDN 与更多广告视频子域；
+仍保持纯域名、无 MITM，不引入会连带影响抖音直播的 `webcast*-open*` 与整域 DIRECT。
+取舍理由见 [Advertising/readme.md](Advertising/readme.md)。
+
 2026-11-30：正式版和 Diagnostic 同步新增 `ad.zijieapi.com`、`ads.zijieapi.com` 两条精确 REJECT，
-另补 `dig.bdurl.net`、`dig.zjurl.cn` 和 `ad.pangle.cn` 三个精确域名，共 50 条。前述两个 zijieapi 主机原为诊断候选，并见于 [qy-Ads-Rule](https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt)。
+另补 `dig.bdurl.net`、`dig.zjurl.cn` 和 `ad.pangle.cn` 三个精确域名，当时共 50 条。前述两个 zijieapi 主机原为诊断候选，并见于 [qy-Ads-Rule](https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt)。
 原有规则顺序、正片与 API 例外、诊断脚本和 MITM 主机均不变。没有真机验证，不视为直播插播修复。
 
 2026-11-19：[`HongGuo.Diagnostic.sgmodule`](Advertising/HongGuo.Diagnostic.sgmodule)

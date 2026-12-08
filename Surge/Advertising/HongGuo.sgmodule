@@ -1,5 +1,5 @@
 #!name = 红果短剧・红果漫剧去广告
-#!desc = 拦截穿山甲广告、播放前贴片、开屏、埋点上报与部分电商推广；保留正片、漫画图片、登录与评论。改写自 bluee1111/egern-hongguo-adblock 与 k6nfmm7dbr-commits/hongguo-lite，纯域名规则，无需 MITM。
+#!desc = 拦截穿山甲广告、播放前贴片、开屏、广告调度与埋点上报，并保留正片、图片、登录与评论。纯域名规则，无需 MITM 或证书。参考许舟「红果短剧去广告」v1.4.1 补充了广告调度、伪广告 CDN 与更细的广告视频子域。
 #!author = Laincat（Surge 整理）
 #!homepage = https://github.com/laincat/Rules
 #!category = Laincat
@@ -8,90 +8,146 @@
 # https://github.com/bluee1111/egern-hongguo-adblock/blob/main/hongguo-adblock.yaml（MIT）
 # https://github.com/k6nfmm7dbr-commits/hongguo-lite（MIT）
 # 交叉参考（未整份导入）：
+# https://son.zhiaon.top/m/hongguo.sgmodule（许舟，v1.4.1；仓库 zhiaon/Modules 未声明许可证，仅采纳域名事实）
 # https://github.com/QingRex/LoonKissSurge/blob/main/Surge/番茄小说去广告.sgmodule
 # https://github.com/doovvip/sublink-worker2/blob/main/surge-modules/HongGuo-Surge-Native.sgmodule
 # https://github.com/zqzess/rule_for_quantumultX/blob/master/Surge/Module/FanQieNovel.sgmodule
 # https://github.com/gitlawyercan/fanqienovel-adguardhome-rules/blob/main/fanqienovel.txt
-# 核对日期：2026-10-28；来源取舍详见 ../Readme.md「红果模块与来源核对」。
+# 核对日期：2026-12-08；来源取舍详见 ../Readme.md「红果模块与来源核对」。
 #
 # 可单独使用；与 Advertising.sgmodule 同用时，将本模块列在其后。
 # Advertising 的 pre-matching 优先于本模块 DIRECT，仅调整顺序不能覆盖它。
 # 规则可能影响共用域名的其他应用，也可能影响广告奖励或解锁。
 # 启用后检查播放、切集、封面、登录和评论；异常时停用并查看请求记录。
+#
+# 与参考模块的取舍：
+# · 不引入 [MITM]、[Map Local] 与 [Host]：红果业务 API 走 TTNet/Cronet，只信任系统根证书，
+#   强行解密会让 App 打不开或一直转圈；本模块因此保持「纯域名、可随时停用」。
+# · 不引入 webcast*-open*.douyin.com 一族：它同时作用于抖音直播的带货卡片与信令，
+#   会连带影响抖音直播；确需时请单独评估后再加。
+# · 不引入参考里的整域 DIRECT（douyinvod / douyinpic / bytegecko 等）：本仓库已有
+#   单独的抖音相关分流，重复放行会抢在其他去广告模块之前。
 
 [Rule]
-# 必要例外：正片、图片和 API 优先于广告拦截。
+# ============ ① 必要例外：正片、图片与 API 优先于广告拦截 ============
 DOMAIN-SUFFIX,fqnovelvod.com,DIRECT
 DOMAIN-WILDCARD,v*-reading-video*.qznovelvod.com,DIRECT
 DOMAIN,n98-v-readingvideo.qznovelvod.com,DIRECT
+# 正片签名走 -novel-sign；只有广告签名是 -ad-sign。
+DOMAIN-WILDCARD,*-novel-sign.byteimg.com,DIRECT
 # 漫剧 / 小说封面。
 DOMAIN-WILDCARD,p*-novel*.byteimg.com,DIRECT
 # 抖音商城图片与正片缩略图。
 DOMAIN,p3-ad-sign.byteimg.com,DIRECT
 DOMAIN,p3-tt.byteimg.com,DIRECT
+DOMAIN-SUFFIX,hongguoduanju.com,DIRECT
 # 核心 API 与静态资源。
 DOMAIN-WILDCARD,api*-normal.fqnovel.com,DIRECT
 DOMAIN-WILDCARD,api*-normal-lq.fqnovel.com,DIRECT
 DOMAIN-WILDCARD,frontier*-toutiao-lq.fqnovel.com,DIRECT
 DOMAIN-WILDCARD,lf*-reading.fqnovelstatic.com,DIRECT
 
-# 穿山甲广告请求与素材。
+# ============ ② 广告视频 / 广告素材（必须在正片 DIRECT 之前）============
+# 剧集之间的贴片、插屏广告视频：正片是 v*-reading-video，广告是 v*-reading-ad。
+DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT
+DOMAIN-WILDCARD,v*-bd-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN-WILDCARD,v*-se-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN-WILDCARD,v*-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
+# 广告图片签名与广告素材平台（实测一次拉数 MB）。
+DOMAIN-WILDCARD,p*-ad-sign.byteimg.com,REJECT
+DOMAIN-WILDCARD,p*-developer-sign.bytemaimg.com,REJECT
+DOMAIN-WILDCARD,p*-mgsdk-sign.byteimg.com,REJECT
+DOMAIN-WILDCARD,p*-luckycat*.byteimg.com,REJECT
+
+# 其余正片 / 听书 CDN 兜底，必须放在广告视频拦截之后。
+DOMAIN-SUFFIX,qznovelvod.com,DIRECT
+
+# ============ ③ 穿山甲 / Pangle 广告 SDK ============
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
-# 将上游 pangolin 关键词收窄到 DSP 域名。
 DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-dsp-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pangle.io,REJECT
-DOMAIN-WILDCARD,api-access.pangolin-sdk-toutiao*.com,REJECT
-DOMAIN-WILDCARD,log-api.pangolin-sdk-toutiao*.com,REJECT
+DOMAIN-SUFFIX,ad.pangle.cn,REJECT
+DOMAIN-SUFFIX,ad.pangolin.cn,REJECT
+DOMAIN-SUFFIX,i18n-pglstatp.com,REJECT
+# 关键词兜底：广告位请求都在 ad-union-sdk 路径下，pangolin / pglstatp 只出现在广告 SDK 域。
+DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-KEYWORD,pglstatp-toutiao,REJECT
+DOMAIN-KEYWORD,ad-union-sdk,REJECT
 
-# 埋点 / 上报；如影响功能可注释本组。
-DOMAIN,mon.toutiaocloud.net,REJECT
-DOMAIN,mon.toutiaocloud.com,REJECT
-DOMAIN,i.snssdk.com,REJECT
-DOMAIN,i-lq.snssdk.com,REJECT
-DOMAIN,is.snssdk.com,REJECT
-DOMAIN,is-lq.snssdk.com,REJECT
-DOMAIN-WILDCARD,mon*-misc-lq.fqnovel.com,REJECT
-DOMAIN-WILDCARD,mon*-misc.fqnovel.com,REJECT
-DOMAIN-WILDCARD,rtlog*-applog-lq.fqnovel.com,REJECT
-# 收窄上游关键词，覆盖 log3 / log5。
-DOMAIN-WILDCARD,log*-applog.fqnovel.com,REJECT
+# ============ ④ 红果自身广告域（App 专属，不影响正片 CDN）============
+DOMAIN-SUFFIX,hongguoapp.com,REJECT
+DOMAIN-SUFFIX,hongguosdk.com,REJECT
+DOMAIN-KEYWORD,hongguo.ad,REJECT
 
-# 补充精确广告主机（原仅作诊断候选）。
-# 交叉参考：https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt
+# ============ ⑤ 字节广告投放 / 小游戏广告位 ============
 DOMAIN,ad.zijieapi.com,REJECT
 DOMAIN,ads.zijieapi.com,REJECT
-# wukris1106/egern-hongguo-adblock：两个 TTNet HTTPDNS 入口及穿山甲广告主机。
-# HTTPDNS 拦截也作用于共用入口的其他 App，iOS 是否回退系统 DNS 需实测。
-DOMAIN,dig.bdurl.net,REJECT
-DOMAIN,dig.zjurl.cn,REJECT
-DOMAIN,ad.pangle.cn,REJECT
-
-# 红果 / 番茄广告接口；只匹配 ads*-normal。
+DOMAIN,ad.toutiao.com,REJECT
+DOMAIN-KEYWORD,live-player-log.zijieapi.com,REJECT
+# 只匹配带 be-pack 字样的子域，不碰 api* / mon* 业务域。
+DOMAIN-KEYWORD,be-pack,REJECT
 DOMAIN-WILDCARD,ads*-normal.zijieapi.com,REJECT
 DOMAIN-WILDCARD,ads*-normal-*.zijieapi.com,REJECT
-DOMAIN-WILDCARD,p*-ad-sign.byteimg.com,REJECT
-DOMAIN-WILDCARD,p*-developer-sign.bytemaimg.com,REJECT
-# 电商推广。
+DOMAIN-WILDCARD,minigame*-normal.zijieapi.com,REJECT
+DOMAIN-WILDCARD,minigame*-normal-*.zijieapi.com,REJECT
+
+# ============ ⑥ 广告位调度 TNC（决定这个位置放哪条广告）============
+DOMAIN-WILDCARD,tnc*-alisc*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,tnc*-aliec*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,tnc*-bjlgy*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,tnc*-alisc*.snssdk.com,REJECT
+DOMAIN-WILDCARD,tnc*-aliec*.snssdk.com,REJECT
+DOMAIN-WILDCARD,tnc*-bjlgy*.bytedance.com,REJECT
+# 主配置的 TikTok 规则集会先命中 tnc.snssdk.com，字面写一条才能拦住。
+DOMAIN,tnc.snssdk.com,REJECT
+
+# ============ ⑦ 广告弹窗 / 落地页 / 激励视频 ============
+DOMAIN-SUFFIX,praisewindow.ugsdk.cn,REJECT
+DOMAIN,praisewindow-sinfonlinea.ugsdk.cn,REJECT
+DOMAIN,zlink.ugsdk.cn,REJECT
+DOMAIN-SUFFIX,chengzijianzhan.com,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
+DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
+DOMAIN,l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com,REJECT
+
+# ============ ⑧ 电商推广 ============
 DOMAIN-WILDCARD,ecom*-normal-lq.ecombdapi.com,REJECT
 DOMAIN-WILDCARD,ec*-core-lq.ecombdapi.com,REJECT
 DOMAIN-WILDCARD,isaas*-normal-lq.ecombdapi.com,REJECT
 
-# 播放前 / 剧集间广告视频。
-DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT
+# ============ ⑨ 随机子域广告 CDN（伪装域名，实抓确认）============
+DOMAIN-SUFFIX,comfylink.com,REJECT
+DOMAIN-SUFFIX,ndcpp.com,REJECT
+DOMAIN-SUFFIX,ydycdn.com,REJECT
+DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
+DOMAIN-SUFFIX,wuchuyun.com,REJECT
+DOMAIN-SUFFIX,xinqiucc.com,REJECT
+DOMAIN-SUFFIX,jomoxc.com,REJECT
+DOMAIN-SUFFIX,wmzfylgdsz.com,REJECT
 
-# 其余正片 / 听书 CDN 兜底，必须放在广告视频拦截之后。
-DOMAIN-SUFFIX,qznovelvod.com,DIRECT
+# ============ ⑩ 埋点 / 上报（不影响播放；金币异常时先注释本段）============
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
+DOMAIN,mon.zijieapi.com,REJECT
+DOMAIN,applog.zijieapi.com,REJECT
+DOMAIN,i.snssdk.com,REJECT
+DOMAIN,i-lq.snssdk.com,REJECT
+DOMAIN,is.snssdk.com,REJECT
+DOMAIN,is-lq.snssdk.com,REJECT
+DOMAIN-WILDCARD,mon*-misc*.fqnovel.com,REJECT
+DOMAIN-WILDCARD,log*-misc*.fqnovel.com,REJECT
+# 覆盖 log3 / log5 / rtlog 等上报前缀。
+DOMAIN-WILDCARD,log*-applog*.fqnovel.com,REJECT
+DOMAIN-WILDCARD,rtlog*-applog*.fqnovel.com,REJECT
 
-# 广告弹窗、小游戏与落地页。
-DOMAIN-SUFFIX,praisewindow.ugsdk.cn,REJECT
-DOMAIN,praisewindow-sinfonlinea.ugsdk.cn,REJECT
-DOMAIN,zlink.ugsdk.cn,REJECT
-DOMAIN-WILDCARD,minigame*-normal.zijieapi.com,REJECT
-DOMAIN-WILDCARD,minigame*-normal-*.zijieapi.com,REJECT
-DOMAIN-SUFFIX,chengzijianzhan.com,REJECT
-
+# ============ ⑪ 补充精确广告主机 ============
+# 交叉参考：https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt
+# wukris1106/egern-hongguo-adblock：两个 TTNet HTTPDNS 入口。
+# HTTPDNS 拦截也作用于共用入口的其他 App，iOS 是否回退系统 DNS 需实测。
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,dig.zjurl.cn,REJECT

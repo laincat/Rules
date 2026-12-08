@@ -2,7 +2,6 @@
 from collections import deque
 from pathlib import Path
 import fnmatch
-import hashlib
 import itertools
 import re
 import shutil
@@ -11,57 +10,34 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 MODULES = ROOT / "Surge/Advertising"
-SOURCE_BLOB = "04ee3209cabae4c9f05ac34b7df289aa1cdd56eb"
-REMOVED = (
-    ("DOMAIN-WILDCARD,v*-reading-videocdn*.qznovelvod.com,DIRECT",
-     "DOMAIN-WILDCARD,v*-reading-video*.qznovelvod.com,DIRECT"),
-    ("DOMAIN-WILDCARD,*-fq-tts.fqnovelvod.com,DIRECT",
-     "DOMAIN-SUFFIX,fqnovelvod.com,DIRECT"),
-    ("DOMAIN-WILDCARD,ads*-normal-lq.zijieapi.com,REJECT",
-     "DOMAIN-WILDCARD,ads*-normal-*.zijieapi.com,REJECT"),
-    ("DOMAIN-WILDCARD,v*-bd-daily-reading-ad.qznovelvod.com,REJECT",
-     "DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT"),
-    ("DOMAIN-WILDCARD,v*-se-daily-reading-ad.qznovelvod.com,REJECT",
-     "DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT"),
-    ("DOMAIN-WILDCARD,v*-se-sjy-daily-reading-ad.qznovelvod.com,REJECT",
-     "DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT"),
-)
-ADDED = (
-    ("DOMAIN", "ad.zijieapi.com", "REJECT"),
-    ("DOMAIN", "ads.zijieapi.com", "REJECT"),
-    ("DOMAIN", "dig.bdurl.net", "REJECT"),
-    ("DOMAIN", "dig.zjurl.cn", "REJECT"),
-    ("DOMAIN", "ad.pangle.cn", "REJECT"),
-)
-ADDED_BLOCK = (
-    "# 补充精确广告主机（原仅作诊断候选）。\n"
-    "# 交叉参考：https://github.com/rssvcn/qy-Ads-Rule/blob/main/black.txt\n"
-    + "\n".join(",".join(rule) for rule in ADDED[:2]) + "\n"
-    + "# wukris1106/egern-hongguo-adblock：两个 TTNet HTTPDNS 入口及穿山甲广告主机。\n"
-    + "# HTTPDNS 拦截也作用于共用入口的其他 App，iOS 是否回退系统 DNS 需实测。\n"
-    + "\n".join(",".join(rule) for rule in ADDED[2:]) + "\n\n"
-)
+SCRIPT_VERSION = "2026.12.03.5"
 EXPECTED = {
+    # 正片 / 图片 / API 例外
     "v3-reading-video.qznovelvod.com": "DIRECT",
     "v3-reading-videocdn.qznovelvod.com": "DIRECT",
     "v1-reading-video-reading-ad.qznovelvod.com": "DIRECT",
     "n98-v-readingvideo.qznovelvod.com": "DIRECT",
-    "v5-ex-reading-ad.qznovelvod.com": "REJECT",
-    "v6-reading-ad.qznovelvod.com": "REJECT",
-    "v6-bd-daily-reading-ad.qznovelvod.com": "REJECT",
-    "v6-se-daily-reading-ad.qznovelvod.com": "REJECT",
-    "v6-se-sjy-daily-reading-ad.qznovelvod.com": "REJECT",
     "v6-normal.qznovelvod.com": "DIRECT",
     "qznovelvod.com": "DIRECT",
     "voice-fq-tts.fqnovelvod.com": "DIRECT",
     "fqnovelvod.com": "DIRECT",
     "p3-ad-sign.byteimg.com": "DIRECT",
-    "p6-ad-sign.byteimg.com": "REJECT",
     "p3-tt.byteimg.com": "DIRECT",
     "p6-novel.byteimg.com": "DIRECT",
+    "p6-novel-sign.byteimg.com": "DIRECT",
     "api5-normal.fqnovel.com": "DIRECT",
     "api3-normal-lq.fqnovel.com": "DIRECT",
     "api5-normal-sinfonlinea.fqnovel.com": None,
+    # 广告视频 / 广告素材
+    "v5-ex-reading-ad.qznovelvod.com": "REJECT",
+    "v6-reading-ad.qznovelvod.com": "REJECT",
+    "v6-bd-daily-reading-ad.qznovelvod.com": "REJECT",
+    "v6-se-daily-reading-ad.qznovelvod.com": "REJECT",
+    "v6-se-sjy-daily-reading-ad.qznovelvod.com": "REJECT",
+    "p6-ad-sign.byteimg.com": "REJECT",
+    "p6-mgsdk-sign.byteimg.com": "REJECT",
+    "p6-luckycat-misc.byteimg.com": "REJECT",
+    # 穿山甲与联盟广告
     "ads5-normal.zijieapi.com": "REJECT",
     "ads3-normal-lq.zijieapi.com": "REJECT",
     "ads3-normal-lf.zijieapi.com": "REJECT",
@@ -69,16 +45,43 @@ EXPECTED = {
     "ads3-normality.zijieapi.com": None,
     "api-access.pangolin-sdk-toutiao2.com": "REJECT",
     "log-api.pangolin-sdk-toutiao-extra.com": "REJECT",
-    "pangolin-sdk-toutiao2.com": None,
-    "business.pangolin-sdk-toutiao2.com": None,
+    "pangolin-sdk-toutiao2.com": "REJECT",
+    "business.pangolin-sdk-toutiao2.com": "REJECT",
+    "ad.pangolin.cn": "REJECT",
+    # 红果自身广告域与广告调度
+    "hongguoapp.com": "REJECT",
+    "hk.hongguosdk.com": "REJECT",
+    "hongguo.ad": "REJECT",
+    "hongguoduanju.com": "DIRECT",
+    "tnc.snssdk.com": "REJECT",
+    "tnc3-alisc1.zijieapi.com": "REJECT",
+    # 弹窗 / 落地页 / 伪广告 CDN
     "praisewindow-sinfonlinea.ugsdk.cn": "REJECT",
     "praisewindow.ugsdk.cn": "REJECT",
     "praisewindow-other.ugsdk.cn": None,
-    "reading-tracking.fqnovel.com": None,
-    "rtlog3-applog.fqnovel.com": None,
+    "activity-ag.awemeughun.com": "REJECT",
+    "sf3-ttcdn-tos.pstatp.com": "REJECT",
+    "comfylink.com": "REJECT",
+    "ad.toutiao.com": "REJECT",
+    # 埋点
+    "mon.toutiaocloud.net": "REJECT",
+    "mon.zijieapi.com": "REJECT",
+    "applog.zijieapi.com": "REJECT",
+    "log3-applog.fqnovel.com": "REJECT",
+    "rtlog3-applog.fqnovel.com": "REJECT",
     "rtlog5-applog-lq.fqnovel.com": "REJECT",
+    "mon3-misc.fqnovel.com": "REJECT",
+    "reading-tracking.fqnovel.com": None,
     "isaas.ecombdapi.com": None,
+    "dig.bdurl.net": "REJECT",
+    # 有意不拦：共用域与直播域，避免影响其他字节应用
     "webcast.amemv.com": None,
+    "webcast-open.douyin.com": None,
+    "douyinvod.com": None,
+    "byteimg.com": None,
+    "zijieapi.com": None,
+    "amemv.com": None,
+    "api5-normal.zijieapi.com": None,
     "example.com": None,
 }
 
@@ -106,7 +109,7 @@ def rules(text):
     result = []
     for line in sections(text)["Rule"]:
         kind, pattern, policy_name = line.split(",")
-        if kind not in {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-WILDCARD"}:
+        if kind not in {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-WILDCARD", "DOMAIN-KEYWORD"}:
             raise ValueError("unsupported model rule: " + kind)
         result.append((kind, pattern, policy_name))
     return result
@@ -119,6 +122,8 @@ def matches(rule, host):
         return host == pattern
     if kind == "DOMAIN-SUFFIX":
         return host == pattern or host.endswith("." + pattern)
+    if kind == "DOMAIN-KEYWORD":
+        return pattern in host
     return fnmatch.fnmatchcase(host, pattern)
 
 
@@ -191,6 +196,8 @@ def hosts_for(rule):
         return [pattern, "x." + pattern, pattern + ".other.example"]
     if kind == "DOMAIN-SUFFIX":
         return [pattern, "x." + pattern, "a.b." + pattern, pattern + ".other.example", "evil" + pattern]
+    if kind == "DOMAIN-KEYWORD":
+        return [pattern, "x." + pattern, pattern + ".example", "x" + pattern + "y.example"]
     pieces = pattern.split("*")
     words = ["", "0", "3", "5", "12", "x", "-lq", "-lf", "x.y",
              "-reading-video", "-reading-videocdn", "-se-sjy-daily"]
@@ -203,60 +210,45 @@ def hosts_for(rule):
     return out
 
 
-def original_text(candidate):
-    """Reconstruct the pinned prior text only in memory; no legacy module is shipped.
-
-    The Git blob assertion below prevents a changed candidate from inventing a
-    different baseline. These six lines are test inputs, never deployable output.
-    """
-    anchors = [wide for _, wide in REMOVED]
-    anchors[1] = "DOMAIN,n98-v-readingvideo.qznovelvod.com,DIRECT"
-    assert candidate.count(ADDED_BLOCK) == 1
-    text = candidate.replace(ADDED_BLOCK, "", 1)
-    # Reverse iteration preserves the order of removals sharing one anchor.
-    for (removed, _), anchor in reversed(list(zip(REMOVED, anchors))):
-        assert text.count(anchor + "\n") == 1
-        text = text.replace(anchor + "\n", anchor + "\n" + removed + "\n")
-    return text
-
-
 class HongGuoModuleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.main_text = (MODULES / "HongGuo.sgmodule").read_text(encoding="utf-8")
-        cls.original = original_text(cls.main_text)
-        cls.old = rules(cls.original)
-        cls.new = rules(cls.main_text)
+        cls.main = rules(cls.main_text)
 
-    def test_baseline_six_removals_and_exact_additions(self):
-        original = self.original.encode("utf-8")
-        blob = hashlib.sha1(b"blob " + str(len(original)).encode() + b"\0" + original).hexdigest()
-        self.assertEqual(blob, SOURCE_BLOB)
-        removed = {tuple(narrow.split(",")) for narrow, _ in REMOVED}
-        self.assertEqual((len(self.old), len(self.new), len(removed)), (51, 50, 6))
-        self.assertEqual(set(self.new) - set(self.old), set(ADDED))
-        self.assertEqual([r for r in self.new if r not in ADDED], [r for r in self.old if r not in removed])
+    def test_rule_inventory_is_flat_and_unique(self):
+        self.assertEqual(len(self.main), 86)
+        self.assertEqual(len({(k, p) for k, p, _ in self.main}), len(self.main))
+        for kind, pattern, name in self.main:
+            with self.subTest(rule=(kind, pattern)):
+                self.assertIn(name, {"DIRECT", "REJECT"})
+                self.assertFalse(pattern.startswith(".") or pattern.endswith("."), pattern)
+                if kind == "DOMAIN":
+                    self.assertNotIn("*", pattern)
+        self.assertEqual(sum(1 for r in self.main if r[2] == "DIRECT"), 13)
 
-    def test_added_ad_hosts_are_exact(self):
-        for _, host, _ in ADDED:
+    def test_policy_regressions(self):
+        for host, expected in EXPECTED.items():
             with self.subTest(host=host):
-                self.assertIsNone(policy(self.old, host))
-                for exact in (host, host.upper(), host + "."):
-                    self.assertEqual(policy(self.new, exact), "REJECT")
-                for near in ("x." + host, "x" + host, host + ".example.org"):
-                    self.assertIsNone(policy(self.new, near))
-        for untouched in ("zijieapi.com", "api5-normal.zijieapi.com",
-                          "security-lq.snssdk.com", "webcast5-open-lf.douyin.com"):
-            self.assertIsNone(policy(self.new, untouched))
+                self.assertEqual(policy(self.main, host), expected)
+        self.assertGreater(len(EXPECTED), 60)
 
-    def test_each_removed_rule_is_covered_earlier_with_same_policy(self):
-        for narrow_line, wide_line in REMOVED:
-            with self.subTest(rule=narrow_line):
-                narrow, wide = tuple(narrow_line.split(",")), tuple(wide_line.split(","))
-                self.assertLess(self.old.index(wide), self.old.index(narrow))
-                self.assertEqual(wide[2], narrow[2])
-                self.assertIn(wide, self.new)
-                self.assertTrue(inclusion(globs(narrow), globs(wide)))
+    def test_ad_video_and_exception_ordering(self):
+        order = {(k, p): i for i, (k, p, _) in enumerate(self.main)}
+        cdn = order[("DOMAIN-SUFFIX", "qznovelvod.com")]
+        for rule in self.main:
+            if rule[1].endswith(".qznovelvod.com") and rule[2] == "REJECT":
+                self.assertLess(order[(rule[0], rule[1])], cdn, rule[1])
+        novel_sign = order[("DOMAIN-WILDCARD", "*-novel-sign.byteimg.com")]
+        for rule in self.main:
+            if rule[1].endswith("ad-sign.byteimg.com") and rule[2] == "REJECT":
+                self.assertLess(novel_sign, order[(rule[0], rule[1])], rule[1])
+
+    def test_no_broad_shared_domain_rules(self):
+        for host in ("byteimg.com", "fqnovelpic.com", "douyinvod.com", "douyinpic.com",
+                     "douyinstatic.com", "bytegecko.com", "amemv.com", "webcast-open.douyin.com"):
+            with self.subTest(host=host):
+                self.assertIsNone(policy(self.main, host))
 
     def test_inclusion_proof_rejects_counterexamples(self):
         self.assertTrue(inclusion(("a*",), ("*",)))
@@ -265,26 +257,16 @@ class HongGuoModuleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inclusion(("a?",), ("*",))
 
-    def test_regressions_and_generated_host_differential(self):
-        self.assertEqual(len(EXPECTED), 38)
-        for host, expected in EXPECTED.items():
-            with self.subTest(host=host):
-                self.assertEqual(policy(self.old, host), expected)
-                self.assertEqual(policy(self.new, host), expected)
+    def test_generated_hosts_model_is_consistent(self):
         hosts = set(EXPECTED)
-        for rule in self.old:
+        for rule in self.main:
             hosts.update(hosts_for(rule))
         self.assertGreater(len(hosts), 3000)
         for host in sorted(hosts):
-            self.assertEqual(policy(self.old, host), policy(self.new, host), host)
-
-    def test_regressions_detect_unsafe_mutations(self):
-        no_exception = [r for r in self.new if r != ("DOMAIN", "p3-ad-sign.byteimg.com", "DIRECT")]
-        self.assertNotEqual(policy(no_exception, "p3-ad-sign.byteimg.com"), EXPECTED["p3-ad-sign.byteimg.com"])
-        broad_qz = [("DOMAIN-SUFFIX", "qznovelvod.com", "DIRECT")] + self.new
-        self.assertNotEqual(policy(broad_qz, "v6-reading-ad.qznovelvod.com"), "REJECT")
-        broad_pangolin = [("DOMAIN-WILDCARD", "*pangolin-sdk-toutiao*.com", "REJECT")] + self.new
-        self.assertIsNotNone(policy(broad_pangolin, "business.pangolin-sdk-toutiao2.com"))
+            value = policy(self.main, host)
+            self.assertIn(value, (None, "DIRECT", "REJECT"), host)
+            if value is not None:
+                self.assertEqual(policy(self.main, host.upper()), value, host)
 
     def test_diagnostic_is_standalone_and_mitm_is_narrow_and_appended(self):
         text = (MODULES / "HongGuo.Diagnostic.sgmodule").read_text(encoding="utf-8")
@@ -298,6 +280,7 @@ class HongGuoModuleTests(unittest.TestCase):
         for content in (self.main_text, text):
             for field in ("name", "desc", "homepage"):
                 self.assertRegex(content, rf"(?m)^#!{field}\s*=\s*\S")
+        self.assertIn("无需 MITM", self.main_text)
         self.assertEqual(len(diagnostic["MITM"]), 1)
         key, value = map(str.strip, diagnostic["MITM"][0].split("=", 1))
         self.assertEqual(key, "hostname")
@@ -320,7 +303,7 @@ class HongGuoModuleTests(unittest.TestCase):
             settings = dict(parts)
             self.assertEqual(len(settings), len(parts))
             self.assertEqual(settings["timeout"], "2")
-            self.assertEqual(settings["script-path"], "https://raw.githubusercontent.com/laincat/Rules/main/Surge/Advertising/" + ("HongGuo.Diagnostic.Report.js" if settings["type"] == "generic" else "HongGuo.Diagnostic.js") + "?v=2026.12.03.5")
+            self.assertEqual(settings["script-path"], "https://raw.githubusercontent.com/laincat/Rules/main/Surge/Advertising/" + ("HongGuo.Diagnostic.Report.js" if settings["type"] == "generic" else "HongGuo.Diagnostic.js") + "?v=" + SCRIPT_VERSION)
             scripts[settings["type"]] = settings
         self.assertEqual(set(scripts), {"http-request", "http-response", "generic"})
         self.assertEqual(scripts["http-request"]["requires-body"], "false")

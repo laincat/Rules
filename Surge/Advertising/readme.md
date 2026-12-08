@@ -1,8 +1,11 @@
 # 红果模块与广告 / 直播诊断
 
-日常使用 [HongGuo.sgmodule](HongGuo.sgmodule)：50 条原生域名规则，无需 JS、MITM 或证书。正式版和 Diagnostic 均拦截 `ad.zijieapi.com`、`ads.zijieapi.com`、`ad.pangle.cn`，并拒绝 `dig.bdurl.net` 与 `dig.zjurl.cn` 两个 HTTPDNS 主机。后两条可能影响共用解析服务的其他应用；是否能使红果 iOS 改走系统 DNS 仍待实测。诊断版仅为下述设置路径追加临时 DIRECT 例外。
+日常使用 [HongGuo.sgmodule](HongGuo.sgmodule)：86 条原生域名规则，无需 JS、MITM 或证书。正式版和 Diagnostic 均拦截 `ad.zijieapi.com`、`ads.zijieapi.com`、`ad.pangle.cn`，并拒绝 `dig.bdurl.net` 与 `dig.zjurl.cn` 两个 HTTPDNS 主机。后两条可能影响共用解析服务的其他应用；是否能使红果 iOS 改走系统 DNS 仍待实测。诊断版仅为下述设置路径追加临时 DIRECT 例外。
 
-临时测试使用 [HongGuo.Diagnostic.sgmodule](HongGuo.Diagnostic.sgmodule)，版本 `2026.12.03.5`。它在原 4 个 fqnovel 主机之外，保留 iOS 7.4.3 IPA 静态报告里的 22 个广告、直播、消息和资源候选，加入 7.4.5 主程序中的精确主机 api5-normal-sinfonlinea.fqnovel.com，再加入实际请求记录出现的 `webcast5-open-lf.douyin.com`，并追加 `is.snssdk.com`、`ib.snssdk.com`，共 **30 个精确 MITM 主机**。没有扩大到整个 `amemv.com`、`douyin.com`、`zijieapi.com` 或其他通配域名。静态存在不代表手机实际请求。
+临时测试使用 [HongGuo.Diagnostic.sgmodule](HongGuo.Diagnostic.sgmodule)，模块版本 `2026.12.08.1`（诊断脚本本身未改，仍为 `2026.12.03.5`）。它在原 4 个 fqnovel 主机之外，保留 iOS 7.4.3 IPA 静态报告里的 22 个广告、直播、消息和资源候选，加入 7.4.5 主程序中的精确主机 api5-normal-sinfonlinea.fqnovel.com，再加入实际请求记录出现的 `webcast5-open-lf.douyin.com`，并追加 `is.snssdk.com`、`ib.snssdk.com`，共 **30 个精确 MITM 主机**。没有扩大到整个 `amemv.com`、`douyin.com`、`zijieapi.com` 或其他通配域名。静态存在不代表手机实际请求。
+
+2026-12-08：参考 [许舟「红果短剧去广告」v1.4.1](https://son.zhiaon.top/m/hongguo.sgmodule) 扩充到 **86 条**：新增红果自身广告域（`hongguoapp.com`、`hongguosdk.com`、`hongguo.ad`）、广告调度 TNC 主机、八个伪广告 CDN 后缀、更多广告视频子域（`v*-bd/se-daily-reading-ad`）与广告素材签名（`p*-mgsdk-sign`、`p*-luckycat*`），埋点改为 `log*` / `rtlog*` / `mon*` 前缀家族覆盖。
+不采纳参考模块的 `[MITM]`、`[Map Local]` 与 `[Host]`：红果业务 API 走 TTNet/Cronet，只信任系统根证书，强行解密会让 App 打不开或一直转圈；也不采纳 `webcast*-open*.douyin.com` 一族（会连带影响抖音直播）和整域 DIRECT（会抢在其他去广告模块之前）。参考仓库未声明许可证，因此只采纳域名事实，不复制正文。
 
 ## 安装、更新与回退
 
