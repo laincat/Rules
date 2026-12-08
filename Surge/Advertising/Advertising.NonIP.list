@@ -1,8 +1,8 @@
 # 去广告 · non_ip
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-05 00:51:55 (UTC+8)
+# 构建时间: 2026-12-08 15:36:55 (UTC+8)
 # 上游来源: skk-shards + cats-surge-conf + awa-surge
-# 规则条数: 782
+# 规则条数: 787
 # 处置策略: REJECT
 # 关键词/通配等非 IP 规则，不触发 DNS 解析
 DOMAIN-KEYWORD,-ad.a.yximgs.com
@@ -116,6 +116,10 @@ DOMAIN-KEYWORD,httpdns.gslb.yy.com
 DOMAIN-KEYWORD,insights-collector
 DOMAIN-KEYWORD,iqmetrics
 DOMAIN-KEYWORD,jshosting
+DOMAIN-KEYWORD,load.gtm
+DOMAIN-KEYWORD,load.sgtm
+DOMAIN-KEYWORD,load.ss
+DOMAIN-KEYWORD,load.sst
 DOMAIN-KEYWORD,load.tracking
 DOMAIN-KEYWORD,marketing.net
 DOMAIN-KEYWORD,mighbest
@@ -145,6 +149,7 @@ DOMAIN-KEYWORD,srepdata
 DOMAIN-KEYWORD,sunnimiq
 DOMAIN-KEYWORD,supersonicads
 DOMAIN-KEYWORD,telemetry.officeapps.live.com
+DOMAIN-KEYWORD,thegreatesthits
 DOMAIN-KEYWORD,thetollroads-
 DOMAIN-KEYWORD,this_rule_set_is_made_by_sukkaw
 DOMAIN-KEYWORD,tlauncher
