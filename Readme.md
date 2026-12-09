@@ -91,6 +91,14 @@ python tools/gen_diff.py --pre HEAD --out diff.json --md DIFF.md
 构建先校验下载与域名格式，应用公共后缀和 SukkaW/Surge 的 PREDEFINED_WHITELIST（仅 domainset 分片），再进行包含收敛。
 `--report validation.json` 可保存来源哈希和过滤统计；CI 同时运行离线回归测试。
 
+## 依赖维护
+
+仓库本体只有标准库 Python：工具脚本里的 import 全部来自标准库，没有 `requirements.txt` / `pyproject.toml`。真正被钉住的“依赖”是 mihomo：`tools/download_mihomo.sh` 固定版本号与 SHA-256，生成规则集时用它解析上游；升它要重算校验和并重生成规则集数据，属于产物变更，不跟着 Dependabot 走。
+
+`.github/dependabot.yml` 只配 `github-actions` 一个生态：每天 09:00（北京时间）检查一次，patch/minor 合成一个 PR，major 单独开；Action 固定到完整 commit SHA 并保留版本注释。
+
+**本仓的 Dependabot PR 由 validated-merge 在 validation 绿后自动合**（`.github/workflows/dependabot-auto-merge.yml` + `.github/scripts/dependabot_merge.py`）：只合 bot 签名提交、元数据能确认是 patch/minor、且该 PR 最新提交本身跑过 `Dependency validation` 的那一个，major 与无法确认的元数据留给人工。这条自动合并是「验证通过之后」的动作，不是无门槛合并。VeneraCat 家族（Core / Sources / Nekophage / Nekularity / nsgo-pilot）不走这条路径，一律人工合并。
+
 ## 许可
 
 本仓库当前未附带 LICENSE 文件。规则数据来自多个上游项目，各自遵循其许可证，使用前请查阅对应来源。
