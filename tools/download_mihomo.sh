@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="v1.19.33"
-SHA256="386508bfb1c72c43b6a0eda73708ecdce82546581b0ebcb16366c53757c622b6"
+VERSION="v1.19.34"
+SHA256="2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06"
 BASE="https://github.com/MetaCubeX/mihomo/releases/download/${VERSION}"
 curl --proto '=https' --tlsv1.2 -fsSL --retry 3 \
   -o mihomo.gz "${BASE}/mihomo-linux-amd64-compatible-${VERSION}.gz"
