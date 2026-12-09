@@ -4,145 +4,145 @@
     {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-chat-!cn.list",
       "sha256": "540f308288017f08b3c59b2e18a04b8030d24b9086934163a0f4357c64df21b0",
-      "last_success": "2026-12-09T12:17:24.110749+00:00",
+      "last_success": "2026-12-09T12:27:34.771724+00:00",
       "status": "fresh"
     },
     {
       "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
       "sha256": "34a1deffab45dbd893d6e345d3f9ba8691abde56adcc7e4235e671b952b0b534",
-      "last_success": "2026-12-09T12:17:24.215162+00:00",
+      "last_success": "2026-12-09T12:27:34.875150+00:00",
       "status": "fresh"
     },
     {
       "url": "https://ruleset.skk.moe/List/ip/ai.conf",
       "sha256": "cc7689f27a1e5ff9e899e47519b91be4b570c390808feb724c8ea5e92b026fa6",
-      "last_success": "2026-12-09T12:17:24.556112+00:00",
+      "last_success": "2026-12-09T12:27:34.942735+00:00",
       "status": "fresh"
     },
     {
       "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/master/Rules/AIGC.list",
       "sha256": "876cd541d290f337b9b3f7ddf1f3983f431d044c7fe14a1136a7504a07a8271d",
-      "last_success": "2026-12-09T12:17:24.816411+00:00",
+      "last_success": "2026-12-09T12:27:35.087165+00:00",
       "status": "fresh"
     },
     {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list",
       "sha256": "82a8806f260c92b605f7a6abd2a0f20b79239cba4b578773b2f93151ac3e971b",
-      "last_success": "2026-12-09T12:17:24.948449+00:00",
+      "last_success": "2026-12-09T12:27:35.101888+00:00",
       "status": "fresh"
     },
     {
       "url": "https://iplist.opencck.org/?format=json&data=domains&group=ai",
       "sha256": "f375fed5ec6ee00031c038b4b4fdcdb86f7c681e1a15afbeddab5b851dd507ad",
-      "last_success": "2026-12-09T12:17:25.940044+00:00",
+      "last_success": "2026-12-09T12:27:36.236768+00:00",
       "status": "fresh"
     },
     {
       "url": "https://raw.githubusercontent.com/viewer12/OverseasAI.list/main/rule/Clash/OverseasAI/OverseasAI.list",
       "sha256": "0a2edf50f5caa714fdf1602e204a738e2001ddd26f68bef8e027638aca19bac5",
-      "last_success": "2026-12-09T12:17:26.039015+00:00",
+      "last_success": "2026-12-09T12:27:36.311585+00:00",
       "status": "fresh"
     },
     {
       "url": "https://kelee.one/Tool/Clash/Rule/AI.yaml",
       "sha256": "0922b3466b28eb884c9a4a5c5ec92c73544327a917a633ecb14eee4efb0931ec",
-      "last_success": "2026-12-09T12:17:26.547354+00:00",
+      "last_success": "2026-12-09T12:27:36.825175+00:00",
       "status": "fresh"
     },
     {
       "url": "https://kelee.one/Tool/Loon/Lsr/AI.lsr",
       "sha256": "90c2c5ccb950f885ef5e70c1f600fbd6db9e9764915b8285b4bac338ababf841",
-      "last_success": "2026-12-09T12:17:26.550809+00:00",
+      "last_success": "2026-12-09T12:27:36.831498+00:00",
       "status": "fresh"
     },
     {
       "url": "https://russia.iplist.opencck.org/?format=json&data=domains&site=ozon.ru",
       "sha256": "d4debfcf5df41088b64e3f50ead81cfb21b16d141f9c4b05c759f0e6db405e1d",
-      "last_success": "2026-12-09T12:17:29.310138+00:00",
+      "last_success": "2026-12-09T12:27:38.077636+00:00",
       "status": "fresh"
     },
     {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS44386",
-      "sha256": "5cc8a30b118b637fee1dd74439ad8f6c1b8db894014fb2c1f38a0755a0ca6a50",
-      "last_success": "2026-12-09T12:17:29.978450+00:00",
+      "sha256": "f393a097bd5944cee2559c71c4d6ddaf2c0ef5e94ed2a93388613efc959f8684",
+      "last_success": "2026-12-09T12:27:40.896180+00:00",
       "status": "fresh"
     },
     {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS207986",
-      "sha256": "8fc86a640ed6e58c4e5e494cec8d5043960e7985ea87e7df43caa95c96b90cc4",
-      "last_success": "2026-12-09T12:17:30.569246+00:00",
+      "sha256": "4334e0763437daf28956e7142c2de97eb4c5e41f6d99cb8baa5788148a40770a",
+      "last_success": "2026-12-09T12:27:42.729016+00:00",
       "status": "fresh"
     },
     {
       "url": "https://ruleset.skk.moe/List/domainset/reject.conf",
       "sha256": "79311d14a7aaa6676da721b523545ef869e2090d9a39a803bfcdfa12e230307f",
-      "last_success": "2026-12-09T12:17:31.448131+00:00",
+      "last_success": "2026-12-09T12:27:44.353013+00:00",
       "status": "fresh"
     },
     {
       "url": "https://ruleset.skk.moe/List/domainset/reject_extra.conf",
       "sha256": "eaf7df4cdf3851da75eacffac450aa9c66c91d235d82a56fb4b3f831183678e1",
-      "last_success": "2026-12-09T12:17:34.154019+00:00",
+      "last_success": "2026-12-09T12:27:49.202693+00:00",
       "status": "fresh"
     },
     {
       "url": "https://ruleset.skk.moe/List/non_ip/reject-drop.conf",
       "sha256": "0e8d99ea42584713bf48c98486fbb409eae3a8e0891fd5ed37f3aae52a3833ee",
-      "last_success": "2026-12-09T12:17:36.164199+00:00",
+      "last_success": "2026-12-09T12:27:52.859707+00:00",
       "status": "fresh"
     },
     {
       "url": "https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf",
       "sha256": "d8ef8213b11eace8aa6491612cc2f822c06c58776a6cf6636277e246fedd5759",
-      "last_success": "2026-12-09T12:17:36.249822+00:00",
+      "last_success": "2026-12-09T12:27:52.923986+00:00",
       "status": "fresh"
     },
     {
       "url": "https://ruleset.skk.moe/List/non_ip/reject.conf",
       "sha256": "8db07ba36be0826fdde4a829f5910b9a6381265e2dec0bfdadb35fc6fba0754e",
-      "last_success": "2026-12-09T12:17:36.347293+00:00",
+      "last_success": "2026-12-09T12:27:52.972880+00:00",
       "status": "fresh"
     },
     {
       "url": "https://ruleset.skk.moe/List/ip/reject.conf",
       "sha256": "fa74e5726d8dbafd48dc1ba4d49f73a62535b5c2611ef527439d6e9460bbc40d",
-      "last_success": "2026-12-09T12:17:36.445004+00:00",
+      "last_success": "2026-12-09T12:27:53.043346+00:00",
       "status": "fresh"
     },
     {
       "url": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules-surge.conf",
       "sha256": "6b169d52e8c131d8e835067d9ef02e8f9ac5fb6bce5c1b38d411e3d262ca5283",
-      "last_success": "2026-12-09T12:17:38.215033+00:00",
+      "last_success": "2026-12-09T12:27:55.708006+00:00",
       "status": "fresh"
     },
     {
       "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list",
       "sha256": "6d280dbbb091b4f91ec2dcd8cc7645e187b9fbe7ef0307aaf927a570e56e363e",
-      "last_success": "2026-12-09T12:17:39.765717+00:00",
+      "last_success": "2026-12-09T12:27:58.562433+00:00",
       "status": "fresh"
     },
     {
       "url": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/mod/rules/dns-allowlist.txt",
       "sha256": "6db973e9bd27ca62f81fa970562f88bc53a3e86ef4443c9f42f712ca80d7bcf7",
-      "last_success": "2026-12-09T12:17:39.903627+00:00",
+      "last_success": "2026-12-09T12:27:58.690604+00:00",
       "status": "fresh"
     },
     {
       "url": "https://publicsuffix.org/list/public_suffix_list.dat",
       "sha256": "722081d75d499e0dda094d86342f7456bef8fac92585ce8c69d34d3ef39ca3fc",
-      "last_success": "2026-12-09T12:17:40.108295+00:00",
+      "last_success": "2026-12-09T12:27:58.889183+00:00",
       "status": "fresh"
     },
     {
       "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Build/constants/reject-data-source.ts",
       "sha256": "43262d0f00ef528591bde64e118a53f52e6653709d743210e39e664c69266cd2",
-      "last_success": "2026-12-09T12:17:40.322221+00:00",
+      "last_success": "2026-12-09T12:27:59.156163+00:00",
       "status": "fresh"
     },
     {
       "url": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules-mihomo.mrs",
       "sha256": "b2c8dd4a98c549334428d1e38f5b173b1fb7bfed84fbbf8892b5da020cf167c6",
-      "last_success": "2026-12-09T12:17:52.648490+00:00",
+      "last_success": "2026-12-09T12:28:21.399173+00:00",
       "status": "fresh"
     }
   ],
