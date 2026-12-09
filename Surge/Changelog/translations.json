@@ -4829,6 +4829,54 @@
       "zh": "VoiceOver 现在会将菜单栏项目报读为 Surge，同时也会报读图标显示的内容，例如出站模式或网络速度。VO-Space 可执行左键单击操作，VO-Shift-M 可打开菜单。现在，“Top Clients”条目将报读进程或设备的名称，而非“Process”。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed a Mac acting as a gateway no longer forwarding traffic for its LAN clients on macOS 14 when Enhanced Mode started with VIF Lockdown routes already in place, for example after an update relaunch. Updating the Surge Helper asks for an administrator password once.",
+      "zh": "修复了在 macOS 14 上，当增强模式启动时 VIF 锁定路由已存在（例如更新后重新启动后），作为网关的 Mac 不再为其局域网客户端转发流量的问题。更新 Surge Helper 时会要求输入一次管理员密码。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed requests to MitM hostnames hanging after a network change. Surge no longer reuses an upstream connection that has stopped responding: new requests open a fresh connection, and requests already in progress are allowed to finish.",
+      "zh": "修复了网络变更后，对 MitM 主机名的请求出现挂起的问题。Surge 现在不再复用已停止响应的上游连接：新请求会打开一个新连接，而已在进行中的请求则允许其完成。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Improved VoiceOver support. Entries on the More page are announced with their titles and descriptions instead of as unnamed buttons. In the settings panels, VoiceOver reads the name of each switch, pop-up button and text field. In the module list, each module is announced as a group named after the module, and its checkbox is announced with the module's name instead of \"Enabled\". VO-Shift-M opens a module's shortcut menu, and its commands are also in the VoiceOver Actions rotor.",
+      "zh": "改进了 VoiceOver 支持。在“更多”页面上，条目会以标题和描述的形式播报，而不再是未命名的按钮。在设置面板中，VoiceOver 会读取每个切换开关、弹出按钮和文本框的名称。在模块列表中，每个模块都会以模块名称命名的组的形式播报，其复选框会以模块名称而非“已启用”来播报。VO-Shift-M 可打开模块的快捷菜单，其命令也会出现在 VoiceOver 操作转盘中。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Optimized memory usage for huge scripts. Memory usage when executing huge scripts concurrently has now dropped significantly.",
+      "zh": "针对大型脚本优化了内存使用情况。现在，并发执行大型脚本时的内存使用量已显著下降。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "The More menu on the main screen has a new Diagnostic Settings submenu with Log Level and Log File Size Limit, and the Play/Pause action sheet offers the same choices. You can now collect a verbose log from the Apple TV again. The settings are stored on the Apple TV, and a running engine applies them right away.",
+      "zh": "主屏幕上的“更多”菜单新增了一个“诊断设置”子菜单，其中包含“日志级别”和“日志文件大小限制”选项；“播放/暂停”操作表也提供了相同的选项。现在，您可以再次从 Apple TV 收集详细日志。这些设置存储在 Apple TV 上，正在运行的引擎会立即应用这些设置。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "VoiceOver now reads the connectivity quality menu item with its current result: the round-trip time, Testing, or Down.",
+      "zh": "VoiceOver 现在会以当前结果来朗读“连接质量”菜单项：往返时间、正在测试或已断开。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "WireGuard and Tailscale sections have a new `peer-passthrough-ports` option, a comma-separated list of ports and port ranges. When peer access is on, connections that peers make to these ports are handed to the system network stack unchanged and keep the peer's real address, as Surge already does for Apple Screen Sharing. Traffic this device sends from these ports to peers is handled the same way. This lets peers reach services that reject connections arriving from the loopback address. The listed ports apply to both TCP and UDP and replace the default Apple Screen Sharing ports (TCP 5900, UDP 5900-5909). The Mac and iOS policy editors offer the option as Passthrough Ports.",
+      "zh": "WireGuard 和 Tailscale 部分新增了一个 `peer-passthrough-ports` 选项，用于指定一个由逗号分隔的端口和端口范围列表。当对等方访问功能开启时，对等方连接到这些端口的连接将未经修改地交由系统网络栈处理，并保留对等方的真实地址，正如 Surge 对 Apple Screen Sharing 所做的那样。本设备从这些端口发送给对等方的流量也以相同方式处理。这使得对等方能够访问那些拒绝从回环地址发起的连接的服务。所列端口同时适用于 TCP 和 UDP，并取代了默认的 Apple Screen Sharing 端口（TCP 5900、UDP 5900-5909）。Mac 和 iOS 策略编辑器将此选项提供为“Passthrough Ports”。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "You can now click the connectivity quality item in the menu bar menu to test again. The menu stays open and the new result appears in place.",
+      "zh": "现在，您可以点击菜单栏中的“连接质量”项以再次进行测试。菜单将保持打开状态，新结果会原地显示。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
