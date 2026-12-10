@@ -1,6 +1,6 @@
 # OxiDNS 自用旁路由 DNS 配置
 
-一套跑在 Windows 上的 [OxiDNS](https://github.com/svenshi/oxidns) 配置：局域网 DNS 走 DoQ / DoH3 / DoT / DoH 加密上游，主备双通道容灾，响应 IP 测速优选，缓存激进但可控。配置文件见 [`config.yaml`](./config.yaml)。
+一套跑在 Windows 上的 [OxiDNS](https://github.com/svenshi/oxidns) 配置：局域网 DNS 同时向四路加密上游（DoQ / DoH3 / DoT / DoH）并发查询、先到先采纳，响应 IP 测速优选，缓存激进但可控。配置文件见 [`config.yaml`](./config.yaml)。
 
 > 本仓库放的是**某台机器当前在跑的那一份**，不是 OxiDNS 的通用模板。OxiDNS 用插件和 `sequence` 组合策略，升级后新增的插件、参数语义变化、bundle 差异都要先对照当前安装版本的文档再改。
 >
@@ -19,13 +19,16 @@
         ├─ query_recorder     落 SQLite，供 WebUI 查串
         ├─ ip_select          回程整形：对 A/AAAA 测速、裁剪
         ├─ dns_cache          收完整 RRset（命中则直接返回）
-        ├─ fast_fallback
-        │    ├─ primary_path    alidns：DoQ + DoH3 并发
-        │    └─ secondary_path  dnspod：DoT + DoH
+        ├─ fast_fallback      两条分支同时起跑（always_standby）
+        │    ├─ primary_path    alidns：DoQ + DoH3，concurrent: 2
+        │    └─ secondary_path  dnspod：DoT + DoH，concurrent: 2
         └─ !has_resp → reject SERVFAIL，否则 accept
 
+同时在飞的上游查询：4 条，先返回可采纳答案者胜、其余立即取消
 管理面板/API：TCP :9199（HTTP Basic Auth）
 ```
+
+> `primary_path` / `secondary_path` 这两个 tag 名是早期主备模型留下的历史命名。`always_standby: true` 下两者同时起跑，**不构成主备关系**，改配置时别被名字误导。
 
 关键点：`ip_select` 排在 `dns_cache` **之前**。`ip_selector` 实现 `with_next`，属于"回程处理器"——它先放行下游把完整响应灌进缓存，再在返回路上裁剪。所以缓存里存的是上游原样的完整 RRset，不是被砍到只剩 1 个 IP 的版本；否则缓存会让所有客户端永远只拿到测速那一刻的最优节点。
 
@@ -67,29 +70,35 @@
 
 > `proxy: none` **不会**自动修改 Windows 路由，也**不能**保证流量绕开 Mihomo TUN。OxiDNS 跑在 Sparkle/Mihomo TUN 后面时，必须在 Sparkle 的 `tun.route-exclude-address` 里排除实际使用的引导 DNS 和必要的上游 IP，并自行确认排除项已生效。IP 可能变化，按当前解析结果和路由状态维护。配置文件里提一句 Windows 主机路由只是给日后排错留线索，本 YAML 不会创建或删除任何系统路由。
 
-### 3.3 加密上游
+### 3.3 四路加密上游
 
-| 通道 | 上游 | 说明 |
+| 组 | 上游 | 组内并发 |
 | --- | --- | --- |
-| 主 | `quic://dns.alidns.com:853`（DoQ）、`h3://dns.alidns.com/dns-query`（DoH over HTTP/3） | 阿里 DNS；`concurrent: 2` 同时打两条，`balanced` 取可用响应 |
-| 备 | `tls://dot.pub:853`（DoT）、`https://doh.pub/dns-query`（DoH） | 腾讯 DNS；`concurrent: 2` |
+| alidns | `quic://dns.alidns.com:853`（DoQ）、`h3://dns.alidns.com/dns-query`（DoH over HTTP/3） | `concurrent: 2`，两条同时打 |
+| dnspod | `tls://dot.pub:853`（DoT）、`https://doh.pub/dns-query`（DoH） | `concurrent: 2`，两条同时打 |
+
+组内靠 `forward` 的 `concurrent: 2` 并发，组间靠 `fast_fallback` 的 `always_standby: true` 同时起跑，所以**任一时刻最多 4 条上游查询同时在飞**。`response_selection: balanced` 只决定同一组的并发响应怎么挑：优先采纳带有效地址的完整答案，只有遇到 `NXDOMAIN`/`NODATA` 时才多等 100ms，防止单个上游误报把整个域名判死。
 
 **每个上游都显式写了 `dial_addr`**，这是本配置里最容易被忽略、但收益最大的一条，原因见 §4.3。
 
 `enable_pipeline: true` 让 DoT 走 RFC 7766 流水线复用。早期曾经因为它探测不稳而关掉；固定 `dial_addr` 之后实测错误归零，所以重新打开。如果后续在低带宽或异常链路上重新出现流水线相关错误，把它改回 `false` 是安全回退。
 
-两条通道都把 `SERVFAIL` / `REFUSED` / `FORMERR` / `NOTIMP` 视为可清除并重试的响应；正常的 `NXDOMAIN` 和 `NOERROR/NODATA` 作为有效 DNS 结果保留，不会被当成故障去换上游——这条很重要，否则一个真实不存在的域名会触发双通道轰炸。
+两个组都把 `SERVFAIL` / `REFUSED` / `FORMERR` / `NOTIMP` 视为可清除并重试的响应；正常的 `NXDOMAIN` 和 `NOERROR/NODATA` 作为有效 DNS 结果保留，不会被当成故障去换上游——这条很重要，否则一个真实不存在的域名会触发四路重复查询。
 
-### 3.4 主备回退（`fast_fallback`）
+### 3.4 四路并发与快速采纳（`fast_fallback`）
 
 ```yaml
-threshold: 100        # 主通道超过这个时间就算慢，备用通道开始工作
-always_standby: true  # 备用通道不等阈值，直接并发起跑
+threshold: 100        # 偏向 alidns 的采纳窗口，不是「备用何时启用」
+always_standby: true  # 两条分支同时起跑，不等阈值
 ```
 
-`always_standby: true` 意味着每条查询都会同时打到阿里和腾讯。代价是上游请求量翻倍，收益是主通道抖动时不用再等阈值。国内加密 DNS 正常响应普遍 < 40ms，100ms 阈值足够把"慢"和"正常"分开。
+`always_standby: true` 下**没有主备之分**：alidns 组和 dnspod 组在 t=0 同时发起，各自再并发两条，四路查询同时在飞。任何一路返回可采纳的答案，其余在途分支立即中止。
 
-`threshold` 语义是"主通道被判定为慢的时间点"，不是"超时"——主通道只要最终返回有效响应，仍然会被优先采用。
+`threshold` 在这里的语义要特别小心——它不是「备用通道的启用延迟」，而是**一个偏向 alidns 的采纳窗口**：若 dnspod 在 100ms 内先返回，答案先暂存、不立即采纳；这 100ms 内 alidns 回来就用 alidns，超过 100ms 才启用暂存的 dnspod 结果。国内加密 DNS 正常响应普遍 < 40ms，所以这个窗口绝大多数时候根本不会被触发。
+
+> 想要完全对等的四路竞速（谁的答案先到就用谁），把 `threshold` 设为 `0`。OxiDNS 支持该取值且有对应测试覆盖。代价是两个组存在 1~2ms 级抖动差时，采纳结果会在它们之间来回跳。
+
+`always_standby: true` 的代价是上游请求量约为单路查询的 4 倍；收益是任一上游抖动或单点故障都不影响响应。实测四路 `error_total` / `timeout_total` 均为 0。
 
 ### 3.5 IP 测速优选（`ip_select`）
 
@@ -251,7 +260,7 @@ curl.exe -u admin:<password> http://127.0.0.1:9199/api/metrics
    ```
 
 4. 启动后分别确认 WebUI/API、UDP 和 TCP 的 DNS、本机与局域网客户端，并观察 `cache_hit_total`、`ip_selector_probe_total`、`forward_upstream_success_total` 等指标。
-5. 链路变化或升级后重新验证主备回退。仅 `/api/readyz` 成功不能证明所有外部上游都可用。
+5. 链路变化或升级后重新验证四路并发与采纳。仅 `/api/readyz` 成功不能证明所有外部上游都可用。
 
 ---
 

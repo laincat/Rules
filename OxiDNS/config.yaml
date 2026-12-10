@@ -128,7 +128,7 @@ plugins:
 
   # NXDOMAIN 与 NOERROR/NODATA 作为有效 DNS 结果保留；
   # 只有 SERVFAIL/REFUSED/FORMERR/NOTIMP 才清除并允许换上游，
-  # 否则一个真实不存在的域名会触发双通道轰炸。
+  # 否则一个真实不存在的域名会触发四路重复查询。
   - tag: primary_path
     type: sequence
     args:
@@ -143,14 +143,19 @@ plugins:
       - matches: "rcode SERVFAIL,REFUSED,FORMERR,NOTIMP"
         exec: "drop_resp"
 
+  # 四路并发：下列两条分支在 t=0 同时起跑，组内各再并发两条，
+  # 任一分支返回可采纳答案即采用，其余在途查询立即取消。
+  # tag 名 primary_/secondary_ 是早期主备模型的历史命名，不表示主备关系。
   - tag: fast_fallback
     type: fallback
     args:
       primary: primary_path
       secondary: secondary_path
-      # 国内加密 DNS 正常响应普遍 <40ms，100ms 足以区分「慢」与「正常」。
+      # 偏向 alidns 的采纳窗口，不是「备用何时启用」：
+      # dnspod 在 100ms 内先回则暂存不采纳，超时才启用。
+      # 设为 0 即完全对等的四路竞速（OxiDNS 支持且有测试覆盖）。
       threshold: 100
-      # 备用通道不等阈值，直接并发起跑。代价是上游请求量翻倍。
+      # 两条分支同时起跑。代价是上游请求量约为单路的 4 倍。
       always_standby: true
 
   - tag: main
