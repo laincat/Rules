@@ -82,7 +82,7 @@ plugins:
   - tag: query_recorder
     type: query_recorder
     args:
-      # 记录上游竞速、主备回退、缓存及串行 IP 测速明细，供 WebUI 使用。
+      # 记录四路并发竞速、采纳结果、缓存命中及 IP 测速明细，供 WebUI 使用。
       observe_details: true
       path: "./query-recorder.sqlite"
       memory_tail: 1024
