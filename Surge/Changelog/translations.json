@@ -4877,6 +4877,78 @@
       "zh": "现在，您可以点击菜单栏中的“连接质量”项以再次进行测试。菜单将保持打开状态，新结果会原地显示。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "A `dns-server` in a Tailscale section is now queried through the tailnet only when a peer, a subnet route or the selected exit node covers it. Other servers are queried over the device's own network. Before, a public resolver timed out on a tailnet without an exit node. On a tailnet whose control plane does not override local DNS, you can now set public resolvers in `dns-server` to reach services on subnet routes by names that resolve to private addresses.",
+      "zh": "现在，Tailscale 部分中的 `dns-server` 仅在 peer、子网路由或所选出口节点覆盖它时，才会通过 tailnet 进行查询。其他服务器则通过设备自身的网络进行查询。此前，在没有出口节点的 tailnet 上，公共解析器会超时。对于控制平面未覆盖本地 DNS 的 tailnet，您现在可以在 `dns-server` 中设置公共解析器，以便通过可解析为私有地址的名称访问子网路由上的服务。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Due to App Store policy, the reflect action in [IP Rewrite] has been removed; existing reflect lines are now ignored.",
+      "zh": "由于 App Store 政策，[IP Rewrite] 中的反射操作已被移除；现有的反射行现在将被忽略。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed Enhanced Mode staying off after waking up on a new Wi-Fi network, when the system refused to start it with \"No network available\". Surge now tries again at increasing intervals, from 1 up to 32 seconds.",
+      "zh": "修复了当系统因“无可用网络”而拒绝启动增强模式时，增强模式在从新 Wi-Fi 网络唤醒后仍保持关闭的问题。现在，Surge 会以 1 到 32 秒的递增间隔重试。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed Update All in the External Resources list reporting script-served resources, as failed even though each of them could be updated individually. Update All now downloads a few resources at a time, as automatic updates do, and resources waiting their turn show as updating. This applies to Mac, iOS and tvOS.",
+      "zh": "修复了“外部资源”列表中的“全部更新”功能，该功能此前会报告由脚本提供的资源更新失败，尽管这些资源可以逐个更新。现在，“全部更新”会像自动更新一样一次下载几个资源，等待更新资源的显示状态为“正在更新”。此更新适用于 Mac、iOS 和 tvOS。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Improved VoiceOver on the Home screen cards. Each reading, row and footer is read as one element, and the round-trip times on the Network card are read aloud. Card titles are announced as headings, and on cards that open a page, the title is a button that opens it.",
+      "zh": "改进了主屏幕卡片上的 VoiceOver 功能。每次朗读时，行和页脚都作为一个元素进行朗读，网络卡片上的往返时间也会被读出。卡片标题会以标题形式播报，对于会打开页面的卡片，其标题是一个可打开页面的按钮。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "MitM responds faster when a page opens many new hostnames at once. Host certificates now use P-256 keys under RSA CAs too, not only under EC CAs, which makes each MitM handshake cheaper. (Host certificates are only temporarily issued and used on MITM devices, so they are not subject to the recent ECC security threat.)",
+      "zh": "当页面一次性打开许多新主机名时，MitM 的响应速度更快。现在，主机证书在 RSA CA 下也会使用 P-256 密钥（而不仅仅是在 EC CA 下），从而降低了每次 MitM 握手的安全成本。（主机证书只是临时签发并在 MITM 设备上使用，因此不受近期 ECC 安全威胁的影响。）",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Optimize the warm-up process of the script engine to improve response speed.",
+      "zh": "Optimize the warm-up process of the script engine to improve response speed.",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Smart Group now treats all domains of Google (including its country domains and YouTube) as a single site, so they share one policy and change policy together. Sign-in, reCAPTCHA and YouTube playback no longer fail because requests in one session left through different policies.",
+      "zh": "Smart Group 现在将 Google 的所有域名（包括其国家/地区域名和 YouTube）视为单个网站，因此它们共享一个策略组，并会一起变更策略组。由于同一会话中的请求不再因遵循不同的策略组而失败，因此 Sign-in、reCAPTCHA 和 YouTube 播放功能已不再中断。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "The DNS page of Surge Dashboard lists each resolved address on its own row, with its region (flag and country code) and network (AS number and organization). You can sort and search by region and network, and an answer's addresses stay together in the order the server returned them.",
+      "zh": "Surge 控制面板的 DNS 页面将每个已解析的地址列于单独一行，并显示其所在区域（旗帜和国家代码）以及网络（AS 编号和组织）。您可以按区域和网络进行排序和搜索，而某个答案的所有地址会按照服务器返回的顺序保持在一起。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "When a Tailscale or WireGuard policy has no DNS server for a name, the error now points to `dns-server` instead of saying \"No available upstream DNS server\".",
+      "zh": "当 Tailscale 或 WireGuard 策略对于某个名称没有 DNS 服务器时，现在错误会指向 `dns-server`，而不是显示“没有可用的上游 DNS 服务器”。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "When the installed Surge Helper is out of date but still meets the minimum version, Surge no longer shows a sheet over the main window at launch. The current helper keeps working, and the update is offered through a warning event and a banner in the menu bar menu, both with an Update button. Turning on VIF Lockdown with an outdated helper now asks you to update the helper first. Cancelling or failing the update keeps the previous helper and the system proxy in place.",
+      "zh": "当已安装的 Surge Helper 已过时但仍满足最低版本要求时，Surge 在启动时将不再于主窗口上方显示工作表。当前的 Helper 仍可继续工作，更新将通过警告事件和菜单栏中的横幅提供，两者均设有“更新”按钮。现在，若使用过时的 Helper 启用 VIF Lockdown，系统会要求您先更新 Helper。如果取消或更新失败，系统将保留之前的 Helper 和系统代理设置。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "`dns-server = system` in Tailscale and WireGuard sections never worked: every lookup failed with \"Invalid DNS: system\". The Mac and iOS policy editors no longer accept it, and profiles that contain it still load but ignore the entry. The unreachable-DNS warning now covers only App Connector DNS endpoints.",
+      "zh": "Tailscale 和 WireGuard 部分中的 `dns-server = system` 从未生效：每次查找都会以“无效的 DNS：系统”失败。Mac 和 iOS 策略编辑器已不再接受该值，包含该值的配置文件仍可加载，但会忽略此条目。现在，无法访问 DNS 的警告仅涵盖 App Connector DNS 端点。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

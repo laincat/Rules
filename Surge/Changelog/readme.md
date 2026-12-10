@@ -3,6 +3,31 @@
 > 数据来源：[@SurgeTestFlightFeed](https://t.me/SurgeTestFlightFeed)。
 > 本页只汇总最近 7 天的 Telegram 公告，并自动生成中文翻译。
 
+## [#485](https://t.me/SurgeTestFlightFeed/485) · 2026-12-10
+
+### Beta 更新
+
+#### Surge 引擎
+
+- Smart Group 现在将 Google 的所有域名（包括其国家/地区域名和 YouTube）视为单个网站，因此它们共享一个策略组，并会一起变更策略组。由于同一会话中的请求不再因遵循不同的策略组而失败，因此 Sign-in、reCAPTCHA 和 YouTube 播放功能已不再中断。
+- 现在，Tailscale 部分中的 `dns-server` 仅在 peer、子网路由或所选出口节点覆盖它时，才会通过 tailnet 进行查询。其他服务器则通过设备自身的网络进行查询。此前，在没有出口节点的 tailnet 上，公共解析器会超时。对于控制平面未覆盖本地 DNS 的 tailnet，您现在可以在 `dns-server` 中设置公共解析器，以便通过可解析为私有地址的名称访问子网路由上的服务。
+- 当 Tailscale 或 WireGuard 策略对于某个名称没有 DNS 服务器时，现在错误会指向 `dns-server`，而不是显示“没有可用的上游 DNS 服务器”。
+- Tailscale 和 WireGuard 部分中的 `dns-server = system` 从未生效：每次查找都会以“无效的 DNS：系统”失败。Mac 和 iOS 策略编辑器已不再接受该值，包含该值的配置文件仍可加载，但会忽略此条目。现在，无法访问 DNS 的警告仅涵盖 App Connector DNS 端点。
+- 当页面一次性打开许多新主机名时，MitM 的响应速度更快。现在，主机证书在 RSA CA 下也会使用 P-256 密钥（而不仅仅是在 EC CA 下），从而降低了每次 MitM 握手的安全成本。（主机证书只是临时签发并在 MITM 设备上使用，因此不受近期 ECC 安全威胁的影响。）
+- 修复了“外部资源”列表中的“全部更新”功能，该功能此前会报告由脚本提供的资源更新失败，尽管这些资源可以逐个更新。现在，“全部更新”会像自动更新一样一次下载几个资源，等待更新资源的显示状态为“正在更新”。此更新适用于 Mac、iOS 和 tvOS。
+
+#### Surge Mac
+
+- 当已安装的 Surge Helper 已过时但仍满足最低版本要求时，Surge 在启动时将不再于主窗口上方显示工作表。当前的 Helper 仍可继续工作，更新将通过警告事件和菜单栏中的横幅提供，两者均设有“更新”按钮。现在，若使用过时的 Helper 启用 VIF Lockdown，系统会要求您先更新 Helper。如果取消或更新失败，系统将保留之前的 Helper 和系统代理设置。
+- Surge 控制面板的 DNS 页面将每个已解析的地址列于单独一行，并显示其所在区域（旗帜和国家代码）以及网络（AS 编号和组织）。您可以按区域和网络进行排序和搜索，而某个答案的所有地址会按照服务器返回的顺序保持在一起。
+- 修复了当系统因“无可用网络”而拒绝启动增强模式时，增强模式在从新 Wi-Fi 网络唤醒后仍保持关闭的问题。现在，Surge 会以 1 到 32 秒的递增间隔重试。
+
+#### Surge iOS
+
+- 改进了主屏幕卡片上的 VoiceOver 功能。每次朗读时，行和页脚都作为一个元素进行朗读，网络卡片上的往返时间也会被读出。卡片标题会以标题形式播报，对于会打开页面的卡片，其标题是一个可打开页面的按钮。
+- Optimize the warm-up process of the script engine to improve response speed.
+- 由于 App Store 政策，[IP Rewrite] 中的反射操作已被移除；现有的反射行现在将被忽略。
+
 ## [#484](https://t.me/SurgeTestFlightFeed/484) · 2026-12-09
 
 ### Beta 更新
