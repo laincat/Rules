@@ -117,10 +117,10 @@ plugins:
           addr: "tls://dot.pub:853"
           dial_addr: "1.12.12.12"
           timeout: 2s
-          # RFC 7766 流水线复用。早期曾因探测不稳关闭；
-          # 固定 dial_addr 后实测错误归零，故重新打开。
-          # 若在异常链路上重新出现流水线相关错误，改回 false 是安全回退。
-          enable_pipeline: true
+          # RFC 7766 流水线复用：实测 probe upstream 报 concurrency=unstable
+          # （单连接 16 并发：第一轮 16/16 ok，第二轮 0/16 ok，两个出口 IP 均复现），
+          # 且本分支在 always_standby 下大多数查询会被取消，启用它只有风险无收益。
+          enable_pipeline: false
         - tag: dnspod_doh
           addr: "https://doh.pub/dns-query"
           dial_addr: "120.53.53.53"
