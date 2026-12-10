@@ -1,5 +1,5 @@
-# Windows 局域网 DNS 配置：包含 WebUI、IP 测速、缓存和持久化。
-# 运行目录：D:/OxiDNS。
+# Windows 旁路由 DNS 配置：包含 WebUI、IP 测速、缓存和持久化。
+# 运行目录：D:/OxiDNS。依据 OxiDNS 1.7.1 (full) 编写。
 # 管理口令保存在 D:/OxiDNS/admin-credentials.txt，请勿公开分享。
 
 log:
@@ -21,7 +21,8 @@ api:
 
 # 下列 DNS 服务器仅用于解析加密上游的域名。
 # 客户端 DNS 查询由下方配置的加密上游处理。
-# Sparkle 的 tun.route-exclude-address 排除引导 DNS 地址，使引导查询绕过 TUN。
+# 若 OxiDNS 跑在 Sparkle/Mihomo TUN 后，需在 tun.route-exclude-address
+# 中排除实际使用的引导 DNS 及必要上游 IP，并自行确认排除生效。
 network:
   outbound:
     default: bootstrap_dns
@@ -41,35 +42,47 @@ plugins:
   - tag: ip_select
     type: ip_selector
     args:
-# 用户指定的 tls://doh.pub 证书主机名不匹配。
-      selection_mode: best_within_budget
-      probe_methods: ["tcp:443", "tcp:80", "ping"]
-      probe_stagger: 100
-      probe_timeout: 600
-      max_wait: 800
+      # background：冷查询不等待测速，直接返回上游完整 RRset；
+      # 测速在后台异步完成后写入探测缓存，后续命中时再收敛 top_n。
+      selection_mode: background
+      # 只用 ICMP。tcp:443 / tcp:80 在 Mihomo/Sparkle TUN 下会被本机内核
+      # 以 ~1ms 代答，测到的不是远端延迟；且同一 IP 取各方法最小值时，
+      # 假的 TCP 结果会覆盖真实 ping 值，使优选彻底失效。
+      probe_methods: ["ping"]
+      probe_stagger: 50
+      probe_timeout: 350
+      max_wait: 400
       top_n: 1
+      # 有 DNSSEC 记录时只调顺序、不删地址，避免破坏签名覆盖范围。
       dnssec_policy: reorder_only
       max_parallel_probes: 64
       cache:
         enabled: true
-        size: 4096
-        ttl: 600
-        failure_ttl: 30
+        size: 8192
+        # 30 分钟。太短会反复拉起 ping 子进程，太长会让 CDN 节点变更后滞后。
+        ttl: 1800
+        failure_ttl: 60
 
   - tag: dns_cache
     type: cache
     args:
-      size: 8192
+      size: 16384
+      # 乐观缓存：原始 TTL 过期后仍保留条目并在后台异步刷新。
+      # 返回给客户端的 TTL 取 min(lazy_cache_ttl, 原始 TTL)，
+      # 不会让客户端拿到 24 小时有效期的旧地址。
+      lazy_cache_ttl: 86400
       short_circuit: true
       cache_negative: true
       max_negative_ttl: 60
       dump_file: "./dns_cache.dump"
       dump_interval: 300
+      # 不配置 min_positive_ttl：该字段是「正响应准入过滤器」而非 TTL 下限，
+      # 配成 60 会让 TTL 13~59s 的国内 CDN 域名完全无法入库。
 
   - tag: query_recorder
     type: query_recorder
     args:
-      # 采集上游竞速、主备回退、缓存及候选 IP 测速明细，供增强 WebUI 使用。
+      # 记录上游竞速、主备回退、缓存及串行 IP 测速明细，供 WebUI 使用。
       observe_details: true
       path: "./query-recorder.sqlite"
       memory_tail: 1024
@@ -82,11 +95,16 @@ plugins:
       concurrent: 2
       response_selection: balanced
       upstreams:
+        # dial_addr 固定出口 IP：上游 A 记录 TTL 极短且会在多个 IP 间轮询，
+        # 不绑定时每次解析变化都会推倒重建整个连接池并掐断在途请求。
+        # 绑 IP 后 TLS 仍按 addr 中的主机名做 SNI 与证书校验。
         - tag: alidns_doq
-          addr: "quic://dns.alidns.com"
+          addr: "quic://dns.alidns.com:853"
+          dial_addr: "223.5.5.5"
           timeout: 2s
         - tag: alidns_doh3
           addr: "h3://dns.alidns.com/dns-query"
+          dial_addr: "223.6.6.6"
           timeout: 2s
 
   - tag: dnspod_encrypted
@@ -95,19 +113,22 @@ plugins:
       concurrent: 2
       response_selection: balanced
       upstreams:
-# 2026-10-23 实测 tls://dot.pub 通过证书校验，因此使用此地址。
-# DoT 服务器的 TCP 流水线探测不稳定，因此显式关闭 pipeline。
         - tag: dnspod_dot
-          addr: "tls://dot.pub"
-          timeout: 3s
-# fallback 按是否收到 DNS 响应决定切换；先清除上游的临时错误响应。
-          enable_pipeline: false
+          addr: "tls://dot.pub:853"
+          dial_addr: "1.12.12.12"
+          timeout: 2s
+          # RFC 7766 流水线复用。早期曾因探测不稳关闭；
+          # 固定 dial_addr 后实测错误归零，故重新打开。
+          # 若在异常链路上重新出现流水线相关错误，改回 false 是安全回退。
+          enable_pipeline: true
         - tag: dnspod_doh
           addr: "https://doh.pub/dns-query"
-          timeout: 3s
+          dial_addr: "120.53.53.53"
+          timeout: 2s
 
-# NXDOMAIN 和 NOERROR/NODATA 均作为有效 DNS 结果保留。
-# ip_selector 会在预算时间内探测并选择延迟较低的 IP。
+  # NXDOMAIN 与 NOERROR/NODATA 作为有效 DNS 结果保留；
+  # 只有 SERVFAIL/REFUSED/FORMERR/NOTIMP 才清除并允许换上游，
+  # 否则一个真实不存在的域名会触发双通道轰炸。
   - tag: primary_path
     type: sequence
     args:
@@ -127,14 +148,17 @@ plugins:
     args:
       primary: primary_path
       secondary: secondary_path
-      threshold: 200
-      always_standby: false
+      # 国内加密 DNS 正常响应普遍 <40ms，100ms 足以区分「慢」与「正常」。
+      threshold: 100
+      # 备用通道不等阈值，直接并发起跑。代价是上游请求量翻倍。
+      always_standby: true
 
   - tag: main
     type: sequence
     args:
-# 响应返回时执行 IP 优选，包括命中 DNS 缓存的请求。
-# DNS 缓存保留原始候选 IP，再交由测速结果优选。
+      # ip_select 必须排在 dns_cache 之前：它实现 with_next，属回程处理器，
+      # 先让下游灌入完整 RRset，再在返回路上裁剪。
+      # 若反过来，缓存会一直只存 1 个 IP，后来者永远拿不到重新优选的机会。
       - exec: "$query_recorder"
       - exec: "$ip_select"
       - exec: "$dns_cache"
@@ -143,6 +167,8 @@ plugins:
         exec: "reject SERVFAIL"
       - exec: "accept"
 
+  # 5335 为非特权端口：无需管理员权限或端口转发；
+  # 代价是客户端或路由器必须显式填写端口。
   - tag: dns_udp
     type: udp_server
     args:
