@@ -593,6 +593,24 @@
       "zh": "修复：在 tuic 出站拨号中应用 ech-opts (#3564)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: decode Hysteria2 URI userinfo in converter (#3575)",
+      "zh": "修复：在转换器中解码 Hysteria2 URI 的用户信息 (#3575)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: keep snell inbound records in sync across read deadlines (#3597)",
+      "zh": "修复：在读取截止时间内保持 snell 入站记录的同步 (#3597)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: some ipv6 problem in tun",
+      "zh": "修复：tun 中的一些 IPv6 问题",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
