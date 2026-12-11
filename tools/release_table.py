@@ -17,7 +17,7 @@ MODULES = {
     'Advertising': '通用去广告模块', 'Bilibili.Compatibility': '哔哩哔哩兼容模块',
     'HongGuo': '红果去广告', 'HongGuo.Diagnostic': '红果广告与直播诊断',
     'CaiYunX': '彩云天气模块', 'Downloads-Rules': '下载与 P2P 分流',
-    'Game-Rules': '游戏分流', 'LocalDev': '本机开发回环', 'Mitm_All': 'HTTPS 解密主机配置',
+    'Game-Rules': '游戏分流', 'Mitm_All': 'HTTPS 解密主机配置',
     'Ozon': 'Ozon 分流模块', 'Ponte': 'Ponte 家庭网络', 'SSID-Setting': '按 Wi-Fi 切换 DNS',
     'Telegram': 'Telegram 分流',
 }

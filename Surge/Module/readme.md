@@ -13,7 +13,7 @@
 
 `SSID-Setting.sgmodule` 中 `TYPE:WIRED` 覆盖所有有线网络，且 DNS 指向私人内网。`Mitm_All.sgmodule` 会替换 MITM 主机列表并大范围解密，仅适合明确理解范围的调试场景。请按自己的环境决定是否启用。
 
-`LocalDev.sgmodule` 的 IP Rewrite 需要 Surge iOS 5.23.0 / Mac 6.10.0 或更高版本。`SSID-Setting.sgmodule` 的 `[SSID Setting]` 未列在官方模块支持区段中，建议放入主配置并在设备上验证。
+`SSID-Setting.sgmodule` 的 `[SSID Setting]` 未列在官方模块支持区段中，建议放入主配置并在设备上验证。
 
 ### Install Module
 
