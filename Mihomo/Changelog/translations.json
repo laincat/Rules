@@ -611,6 +611,12 @@
       "zh": "修复：tun 中的一些 IPv6 问题",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: converter keep IPv6 Hysteria2 links with port hopping (#3610)",
+      "zh": "修复：转换器保留了带端口跳变的 IPv6 Hysteria2 链接 (#3610)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

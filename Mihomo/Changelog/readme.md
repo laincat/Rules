@@ -6,10 +6,11 @@
 
 ## 本周概览
 
-- 修复：4 条
+- 修复：5 条
 
 ## 修复
 
+- [4b229ff](https://github.com/MetaCubeX/mihomo/commit/4b229ff6e97a180873d79e0116fd33fca49a71a1) · 2026-12-11 · 转换器保留了带端口跳变的 IPv6 Hysteria2 链接 (#3610)
 - [8fd7667](https://github.com/MetaCubeX/mihomo/commit/8fd76679dd21d0261999f1b9d27e82558fbd0591) · 2026-12-10 · 在转换器中解码 Hysteria2 URI 的用户信息 (#3575)
 - [ffe2bda](https://github.com/MetaCubeX/mihomo/commit/ffe2bda3ee81977be56b629954460467aad96512) · 2026-12-10 · tun 中的一些 IPv6 问题
 - [cb80739](https://github.com/MetaCubeX/mihomo/commit/cb8073921dacf1d94f0e545cc7bfd2d2ef8e49a3) · 2026-12-10 · 在读取截止时间内保持 snell 入站记录的同步 (#3597)
