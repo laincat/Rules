@@ -4664,7 +4664,7 @@
     },
     {
       "en": "In Global Proxy mode, the Outbound Mode widget now shows the policy Global Proxy uses and updates when it changes.",
-      "zh": "在全局代理模式下，出站模式小部件现在会显示全局代理使用的策略组，并在策略组变更时进行更新。",
+      "zh": "在全局代理模式下，出站模式小组件现在会显示全局代理使用的策略，并在策略变更时更新。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
     },
@@ -4700,7 +4700,7 @@
     },
     {
       "en": "Surge Dashboard's request search now also matches the policy a rule targeted, so searching for a policy group's name finds its requests.",
-      "zh": "Surge 仪表板的请求搜索现在也能匹配规则集的目标策略，因此搜索策略组的名称即可找到其请求。",
+      "zh": "Surge 仪表板的请求搜索现在也能匹配规则指定的策略，因此搜索策略组的名称即可找到由该策略组处理的请求。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
     },
@@ -4742,7 +4742,7 @@
     },
     {
       "en": "VoiceOver can now reach each module's More button, so you can update, edit or delete a module with VoiceOver on iOS 26.",
-      "zh": "现在，VoiceOver 可以访问每个策略组的“更多”按钮，因此您可以在 iOS 26 上使用 VoiceOver 更新、编辑或删除策略组。",
+      "zh": "在 iOS 26 上，VoiceOver 现在可以访问每个模块的「更多」按钮，从而更新、编辑或删除模块。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
     },
@@ -4910,19 +4910,19 @@
     },
     {
       "en": "MitM responds faster when a page opens many new hostnames at once. Host certificates now use P-256 keys under RSA CAs too, not only under EC CAs, which makes each MitM handshake cheaper. (Host certificates are only temporarily issued and used on MITM devices, so they are not subject to the recent ECC security threat.)",
-      "zh": "当页面一次性打开许多新主机名时，MitM 的响应速度更快。现在，主机证书在 RSA CA 下也会使用 P-256 密钥（而不仅仅是在 EC CA 下），从而降低了每次 MitM 握手的安全成本。（主机证书只是临时签发并在 MITM 设备上使用，因此不受近期 ECC 安全威胁的影响。）",
+      "zh": "当网页同时打开多个新主机名时，MitM 响应更快。RSA CA 签发的主机证书现在也使用 P-256 密钥，不再限于 EC CA，从而降低每次 MitM 握手的开销。主机证书仅在执行 MitM 的设备上临时签发和使用，因此不受这次 ECC 安全威胁影响。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
     },
     {
       "en": "Optimize the warm-up process of the script engine to improve response speed.",
-      "zh": "Optimize the warm-up process of the script engine to improve response speed.",
+      "zh": "优化脚本引擎的预热流程，加快响应。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
     },
     {
       "en": "Smart Group now treats all domains of Google (including its country domains and YouTube) as a single site, so they share one policy and change policy together. Sign-in, reCAPTCHA and YouTube playback no longer fail because requests in one session left through different policies.",
-      "zh": "Smart Group 现在将 Google 的所有域名（包括其国家/地区域名和 YouTube）视为单个网站，因此它们共享一个策略组，并会一起变更策略组。由于同一会话中的请求不再因遵循不同的策略组而失败，因此 Sign-in、reCAPTCHA 和 YouTube 播放功能已不再中断。",
+      "zh": "Smart Group 现在将 Google 的各域名（包括各国家或地区域名以及 YouTube）视为同一站点：它们共用同一个策略，并同步切换。这样可避免同一会话的请求经由不同策略，导致登录、reCAPTCHA 或 YouTube 播放失败。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
     },

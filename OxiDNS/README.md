@@ -38,7 +38,7 @@
 
 1. **换掉口令**。仓库里的 `api.http.auth.password: "xxx"` 是占位值，务必换成你自己的强密码，不要把真实值提交回仓库。
 2. **配 TUN 排除**。如果 OxiDNS 跑在 Sparkle / Mihomo 的 TUN 后面，必须在 TUN 的 `route-exclude-address` 里排除引导 DNS 和上游 IP。**`config.yaml` 做不到这件事**，它里面的 `proxy: none` 只表示 OxiDNS 自己不起代理，不会改系统路由，也拦不住 TUN。
-3. **限制监听面**。`0.0.0.0` 绑所有 IPv4 网卡。用 Windows 防火墙把 `5335` 和 `9199` 的来源限制到可信局域网。
+3. **限制监听面**。`0.0.0.0` 绑所有 IPv4 网卡。只需本机管理时，将 `api.http.listen` 改为 `127.0.0.1:9199`；确需远程管理时，不要把 HTTP Basic 管理口直接暴露到公网。DNS 的 `5335` 单独按需开放，仅允许可信来源。
 
 校验：
 
@@ -211,13 +211,16 @@ tls://dot.pub:853  --dial-addr 120.53.53.53
 # 语法与插件依赖
 .\oxidns.exe check -c .\config.yaml -d .
 
-# 两轮：第一轮冷、第二响应 <1ms
-Resolve-DnsName www.bilibili.com -Server 127.0.0.1 -DnsOnly
-Resolve-DnsName www.bilibili.com -Server 127.0.0.1 -Type AAAA -DnsOnly
+# 用支持指定端口的 dig（Windows 可用 WSL；须能访问该监听地址）
+# 对尚未缓存且会被缓存的名称，连续发送两次相同的 A 查询
+dig @127.0.0.1 -p 5335 www.bilibili.com. A
+dig @127.0.0.1 -p 5335 www.bilibili.com. A
 
 # 指标
 curl.exe -u admin:<password> http://127.0.0.1:9199/api/metrics
 ```
+
+结合查询记录和 `cache_hit_total{kind="fresh"}` 的前后变化确认未命中与随后命中；仅看延迟不能证明缓存命中。
 
 重点看这几个计数器：
 
@@ -240,7 +243,7 @@ curl.exe -u admin:<password> http://127.0.0.1:9199/api/metrics
 | 缓存命中率 | 10.2%（13,417 / 131,517） | 短 TTL 域名全部命中 |
 | 上游连接池重建 | 1,681 次 | 重载后不再增长 |
 
-> `nslookup.exe` 在非 53 端口下受 TUN 影响可能报 `recvfrom: No error`，别据此判定 DNS 不通。用 `Resolve-DnsName` 或直接看 metrics。
+> `nslookup.exe` 在非 53 端口下受 TUN 影响可能报 `recvfrom: No error`，别据此判定 DNS 不通。用支持指定端口的客户端查询 `5335`，并结合查询记录及 metrics 检查。
 
 单独验证某条上游（会按同样的 SNI / `dial_addr` 逻辑连接）：
 

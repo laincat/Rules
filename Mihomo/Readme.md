@@ -23,6 +23,8 @@
 
 ## 引用方式
 
+> 仓库的 `config.yaml` 是 LAN 示例，不建议原样运行。它会在所有 IPv4 接口监听管理端口和 DNS，且控制接口口令默认没有启用。只在本机使用管理接口时，设置 `external-controller: 127.0.0.1:9090`；需要远程管理时，先设置强 `secret` 并限制防火墙来源。LAN DNS 和代理的监听范围按需独立配置。
+
 本目录混合两种格式：Advertising.Reject / RejectExtra、AI / Ozon 主文件 `.mrs` 使用 **`behavior: domain`、`format: mrs`**；其余完整规则行 `.yaml` 使用 **`behavior: classical`、`format: yaml`**。不可混用。下面以 Special 的 classical 文件为例：
 
 ```yaml

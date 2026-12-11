@@ -1,6 +1,6 @@
 # Laincat Rules
 
-自用规则集仓库，面向 Surge 与 mihomo（原 Clash Meta），两套配置各自独立、互不混用。所有规则集由 CI 每日自动抓取上游、去重、清洗并滚动发布。
+自用规则集仓库，面向 Surge 与 mihomo（原 Clash Meta），两套配置各自独立、互不混用。自动生成的规则集由 CI 每小时抓取上游、去重、清洗并滚动发布；手工规则单独维护。
 
 ## 目录
 
@@ -59,7 +59,7 @@ CI 日志记录核心 HTTP 成功状态（2xx）、UA、内容哈希与解析条
   - `Advertising.Drop.list` / `Advertising.NonIP.list` / `Advertising.NoDrop.list` / `Advertising.IP.list`（RULE-SET）
   - `Advertising.Reject.mrs` / `Advertising.RejectExtra.mrs`（mihomo domain）
   - `Advertising.Drop.yaml` / `Advertising.NonIP.yaml` / `Advertising.NoDrop.yaml` / `Advertising.IP.yaml`（mihomo classical）
-- 整包（可选）：`rulesets.tar.gz`（规则集）、`modules.tar.gz`（Surge 模块）
+- 整包（可选）：`rulesets.tar.gz`（规则集）、`modules.tar.gz`（`Surge/Module/` 中的功能模块；去广告模块单独下载）
 - 单文件 Raw 地址（GitHub）：`https://raw.githubusercontent.com/laincat/Rules/main/<路径>`
 - 单文件 Raw 地址（CNB 镜像，国内直连）：`https://cnb.cool/laincat/Rules/-/raw/main/<路径>`
 - 单文件 Release 直链（CNB 镜像，滚动更新，国内直连）：
@@ -74,7 +74,7 @@ CI 日志记录核心 HTTP 成功状态（2xx）、UA、内容哈希与解析条
 
 ## 更新日志维护
 
-`Surge/Changelog/` 只汇总并翻译 Telegram [@SurgeTestFlightFeed](https://t.me/SurgeTestFlightFeed) 最近 7 天的公告；`Mihomo/Changelog/` 只汇总并翻译 [MetaCubeX/mihomo Alpha](https://github.com/MetaCubeX/mihomo/tree/Alpha) 最近 7 天的提交。`tools/docs_watch.py` 每日刷新两个页面，译文缓存在各自的 `translations.json`。
+`Surge/Changelog/` 只汇总并翻译 Telegram [@SurgeTestFlightFeed](https://t.me/SurgeTestFlightFeed) 最近 7 天的公告；`Mihomo/Changelog/` 只汇总并翻译 [MetaCubeX/mihomo Alpha](https://github.com/MetaCubeX/mihomo/tree/Alpha) 最近 7 天的提交。`tools/docs_watch.py` 每小时检查并刷新两个页面，译文缓存在各自的 `translations.json`。
 
 > `Surge/Docs/` 与 `Mihomo/Docs/` 已移除。若外部文章仍引用旧 Raw 地址，请改为对应的 `Changelog/readme.md`；Raw 地址没有重定向，旧缓存可能暂时仍返回内容。
 
