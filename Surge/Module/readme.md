@@ -15,11 +15,9 @@
 
 `SSID-Setting.sgmodule` 的 `[SSID Setting]` 未列在官方模块支持区段中，建议放入主配置并在设备上验证。
 
-### Install Module
+### 下载模块
 
-```
-https://raw.githubusercontent.com/laincat/Rules/main/Surge/Module/Mitm_All.sgmodule
-```
+从 [最新发布](https://github.com/laincat/Rules/releases/latest) 按需选择单独的模块。仅需去广告时，请从 [去广告模块说明](../Advertising/readme.md) 选择，不要为了去广告启用 `Mitm_All`。
 
 #### Special thanks：
 

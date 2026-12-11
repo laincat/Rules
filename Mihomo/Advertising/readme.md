@@ -3,13 +3,13 @@
 分片方案对齐 [SukkaW/Surge](https://github.com/SukkaW/Surge)：每个文件对应一种
 **处置策略**与一种**匹配代价**，按需组合，而不是一个巨型文件。
 
-Surge 的 `REJECT-DROP` / `REJECT-NO-DROP` 在 Mihomo 中没有对应策略，统一降级为
-`REJECT` —— 这与 SKK 自己的 Mihomo 引用方式一致。
+Mihomo 支持 `REJECT-DROP` 和 `REJECT`。本仓的 Drop 分片使用 `REJECT-DROP`；Surge 的
+`REJECT-NO-DROP` 在本仓的 Mihomo 示例中用 `REJECT` 表达，并非同名策略。
 
 | 文件 | behavior | 处置 | 内容 |
 |---|---|---|---|
-| `Advertising.Reject.mrs` | domain | REJECT | 纯域名主库（13.4 万） |
-| `Advertising.RejectExtra.mrs` | domain | REJECT | 纯域名补充库（9.8 万），**须与主库同时启用** |
+| `Advertising.Reject.mrs` | domain | REJECT | 纯域名主库 |
+| `Advertising.RejectExtra.mrs` | domain | REJECT | 纯域名补充库，**须与主库同时启用** |
 | `Advertising.Drop.yaml` | classical | REJECT-DROP | 高频遥测端点，静默丢包 |
 | `Advertising.NonIP.yaml` | classical | REJECT | 关键词 / 通配等非 IP 规则 |
 | `Advertising.NoDrop.yaml` | classical | REJECT | 需拒绝但保留 RST 语义的条目 |
@@ -77,3 +77,5 @@ rules:
 > 写错会静默失效。
 >
 > ⚠️ `Advertising.RejectExtra` 是**补充包**，单独启用覆盖率会明显下降。
+> 示例 `Mihomo/config.yaml` 的 Drop 分片直接指向 `REJECT-DROP`；即使将「广告拦截」策略组切为 DIRECT，这一层仍然生效。
+> 当前规则数量见 [GitHub 最新发布](https://github.com/laincat/Rules/releases/latest)。
