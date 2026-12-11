@@ -35,11 +35,33 @@ def validate(manifest, assets):
     files = manifest.get('files')
     if not isinstance(files, dict) or not files:
         raise ValueError('empty manifest')
+    expected = set(files) | {MANIFEST}
+    if extras := set(assets) - expected:
+        raise ValueError("unexpected release assets: " + ", ".join(sorted(extras)))
+    if missing := expected - set(assets):
+        raise ValueError("missing release assets: " + ", ".join(sorted(missing)))
     for name, digest in files.items():
         if Path(name).name != name or name in ('.', '..', MANIFEST) or not re.fullmatch(r'[0-9a-f]{64}', digest):
             raise ValueError('invalid asset entry')
         if name not in assets or assets[name].get('digest') != 'sha256:' + digest:
             raise ValueError('release is incomplete or changed: ' + name)
+
+
+def assets_by_name(release):
+    assets = release["assets"]
+    result = {asset["name"]: asset for asset in assets}
+    if len(assets) != len(result):
+        raise ValueError("duplicate release asset name")
+    return result
+
+
+def validate_metadata(manifest_bytes, assets):
+    marker = assets.get(MANIFEST)
+    if marker is None or marker.get("digest") != "sha256:" + sha(manifest_bytes):
+        raise ValueError("manifest digest mismatch")
+    manifest = json.loads(manifest_bytes)
+    validate(manifest, assets)
+    return manifest
 
 
 def gh_json(endpoint):
@@ -54,7 +76,7 @@ def download(repo, asset, destination):
 
 def fetch(directory, repo):
     release = gh_json(f'repos/{repo}/releases/tags/latest')
-    assets = {a['name']: a for a in release['assets']}
+    assets = assets_by_name(release)
     if MANIFEST not in assets:
         raise ValueError('snapshot manifest not yet published; retry after generator succeeds')
     directory.mkdir(parents=True, exist_ok=True)
@@ -62,31 +84,35 @@ def fetch(directory, repo):
         raise ValueError('snapshot directory must be empty')
     download(repo, assets[MANIFEST], directory / MANIFEST)
     raw = (directory / MANIFEST).read_bytes()
-    if assets[MANIFEST].get('digest') != 'sha256:' + sha(raw):
-        raise ValueError('manifest digest mismatch')
-    manifest = json.loads(raw)
-    validate(manifest, assets)
+    manifest = validate_metadata(raw, assets)
     for name, digest in manifest['files'].items():
         download(repo, assets[name], directory / name)
         if sha((directory / name).read_bytes()) != digest:
             raise ValueError('asset digest mismatch: ' + name)
     latest = gh_json(f'repos/{repo}/releases/tags/latest')
-    current = {a['name']: a for a in latest['assets']}
+    current = assets_by_name(latest)
     if current.get(MANIFEST, {}).get('id') != assets[MANIFEST]['id']:
         raise ValueError('snapshot changed during download; retry')
-    validate(manifest, current)
+    validate_metadata(raw, current)
     print('Verified snapshot source: ' + manifest['source_sha'])
     return manifest
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', choices=['build', 'fetch'])
+    parser.add_argument('mode', choices=['build', 'fetch', 'verify-metadata'])
     parser.add_argument('directory', type=Path)
     parser.add_argument('--source')
+    parser.add_argument('--release-json', type=Path)
     parser.add_argument('--repo', default=os.environ.get('GITHUB_REPOSITORY'))
     args = parser.parse_args()
     if args.mode == 'build':
         build(args.directory, args.source)
-    else:
+    elif args.mode == 'fetch':
         fetch(args.directory, args.repo)
+    else:
+        if args.release_json is None:
+            parser.error("verify-metadata requires --release-json")
+        assets = assets_by_name(json.loads(args.release_json.read_text(encoding="utf-8")))
+        manifest = validate_metadata((args.directory / MANIFEST).read_bytes(), assets)
+        print("Verified published release metadata: " + manifest["source_sha"])

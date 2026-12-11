@@ -98,8 +98,18 @@ def publish(paths, message, branch="main", regen=None, log=print):
     """提交、同步、推送；必要时（且仅必要时）基于新基线重生成一次。"""
     for attempt in range(1, MAX_ATTEMPTS + 1):
         if not stage_and_commit(paths, message):
-            log("规则集无变化")
-            return {"changed": False, "attempts": attempt, "commit": None}
+            # A no-diff build may have started from an earlier checkout (for
+            # example, a rerun). It must not restore files retired on main.
+            git(["fetch", "origin", branch])
+            local = git(["rev-parse", "HEAD"]).stdout.strip()
+            remote = git(["rev-parse", f"origin/{branch}"]).stdout.strip()
+            if local == remote:
+                log("规则集无变化")
+                return {"changed": False, "attempts": attempt, "commit": None}
+            if attempt < MAX_ATTEMPTS and regen is not None:
+                rebuild(branch, regen, log)
+                continue
+            raise PublishError(f"无生成差异，但 HEAD 已落后 origin/{branch}；拒绝发布", [f"origin/{branch}"])
 
         git(["fetch", "origin", branch])
         rebase = git(["rebase", f"origin/{branch}"], check=False)

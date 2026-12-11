@@ -35,6 +35,10 @@ class StaleAssetCleanupTests(unittest.TestCase):
                     rc = cnb.main()
             return rc, deleted
 
+    def test_stale_asset_with_no_id_fails_closed(self):
+        with self.assertRaisesRegex(RuntimeError, "对象缺少 id"):
+            self._run({"Old.sgmodule": {"hash_value": "abc"}})
+
     def test_renamed_old_asset_is_deleted(self):
         existing = {
             "Advertising.Drop.list": {"id": "1", "hash_value": ""},
@@ -51,6 +55,49 @@ class StaleAssetCleanupTests(unittest.TestCase):
         rc, deleted = self._run(existing)
         self.assertEqual(rc, 0)
         self.assertEqual(deleted, [])
+
+
+class ReleaseDescriptionTests(unittest.TestCase):
+    BASE = "https://cnb.cool/laincat/Rules/-/releases/download/latest"
+    LEGACY = ("本 Release 的 tag 固定为 `latest`，附件在内容变化后被覆盖，"
+              "所以下面的地址永远指向最新一版。\n\n固定下载地址：\n\n"
+              f"- `{BASE}/Removed.sgmodule`\n")
+
+    def test_legacy_description_only(self):
+        self.assertTrue(cnb.is_legacy_generated_body(self.LEGACY, "latest", self.BASE))
+        self.assertFalse(cnb.is_legacy_generated_body(self.LEGACY + "\nMaintainer note.",
+                                                      "latest", self.BASE))
+        self.assertFalse(cnb.is_legacy_generated_body("Handwritten.", "latest", self.BASE))
+        self.assertFalse(cnb.is_legacy_generated_body(None, "latest", self.BASE))
+
+    def test_body_patch_uses_official_partial_update_contract(self):
+        with patch.object(cnb, "_api", return_value=(200, {})) as api:
+            cnb.update_release_body(cnb.DEFAULT_ENDPOINT, "laincat/Rules", "77", "note", "token")
+        api.assert_called_once_with("PATCH", "https://api.cnb.cool/laincat/Rules/-/releases/77",
+                                    "token", {"body": "note"})
+
+    def test_migrates_only_after_assets_and_manifest_are_ready(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            for name in ("source-status.json", cnb.MANIFEST):
+                (stage / name).write_text(name, encoding="utf-8")
+            wanted = {"source-status.json", cnb.MANIFEST}
+            current = {"id": "77", "body": self.LEGACY}
+            after = {"id": "77", "body": cnb.default_release_body("latest", self.BASE, wanted)}
+            actions = []
+            with patch.object(cnb, "release_assets",
+                              return_value={"Removed.sgmodule": {"id": "2"}}), \
+                    patch.object(cnb, "get_release_by_tag", side_effect=[current, current, after]), \
+                    patch.object(cnb, "upload_asset", side_effect=lambda *a: actions.append(a[3])), \
+                    patch.object(cnb, "delete_asset", side_effect=lambda *a: actions.append("delete")), \
+                    patch.object(cnb, "verify_published", side_effect=lambda *a: actions.append("verify") or []), \
+                    patch.object(cnb, "update_release_body", side_effect=lambda *a: actions.append("patch")), \
+                    patch.object(sys, "argv", ["publish", "--files-dir", tmp, "--slug",
+                                              "laincat/Rules", "--token", "test-token"]):
+                self.assertEqual(cnb.main(), 0)
+            self.assertEqual(actions, ["source-status.json", "delete", cnb.MANIFEST, "verify", "patch"])
+            self.assertIn(cnb.MANIFEST, after["body"])
+            self.assertNotIn("Removed.sgmodule", after["body"])
 
 
 if __name__ == "__main__":

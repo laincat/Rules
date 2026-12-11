@@ -294,6 +294,14 @@ jobs:
           cp source-status.json source-status.md release-assets/
           python tools/release_snapshot.py build release-assets --source "$(git rev-parse HEAD)"
 
+          # Re-check after packaging, before any mutable release/tag operation.
+          SHA=$(git rev-parse HEAD)
+          remote_sha=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [ "$SHA" != "$remote_sha" ]; then
+            echo "::error::main 在打包期间已前进；拒绝覆盖滚动发布。"
+            exit 1
+          fi
+
           exists=false
           if gh release view "$TAG" >/dev/null 2>&1; then exists=true; fi
 
@@ -303,7 +311,7 @@ jobs:
             mapfile -t CURRENT < <(printf '%s\n' "${FILES[@]##*/}" modules.tar.gz rulesets.tar.gz source-status.json source-status.md snapshot-manifest.json | sort -u)
             while IFS= read -r stale; do
               [ -n "$stale" ] || continue
-              if ! printf '%s\n' "${CURRENT[@]}" | grep -qx "$stale"; then
+              if ! printf '%s\n' "${CURRENT[@]}" | grep -Fxq -- "$stale"; then
                 gh release delete-asset "$TAG" "$stale" --yes
                 echo "已删除过期附件 $stale"
               fi
@@ -338,7 +346,6 @@ jobs:
             fi
           done
           if [ "${#uploads[@]}" -gt 0 ]; then
-            SHA=$(git rev-parse HEAD)
             git tag -f "$TAG" "$SHA"
             git push -f origin "refs/tags/$TAG"
             if [ "$exists" = "true" ]; then
@@ -353,6 +360,7 @@ jobs:
             fi
           fi
           gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > "$RUNNER_TEMP/release-after.json"
+          python tools/release_snapshot.py verify-metadata release-assets --release-json "$RUNNER_TEMP/release-after.json"
           python tools/release_table.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/release-after.json" "${FILES[@]}" > release-notes.md
           current_notes=$(jq -r '.body // ""' "$RUNNER_TEMP/release-after.json" | tr -d '\r')
           if [ "$current_notes" != "$(<release-notes.md)" ]; then

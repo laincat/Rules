@@ -123,6 +123,32 @@ class CacheConflictRetryTests(unittest.TestCase):
         self.assertEqual(run_git(self.repo.origin, "show", "main:source-status.json"),
                          '{"ok": "other"}\n')
 
+    def test_no_diff_stale_checkout_rebuilds_and_publishes_current_tree(self):
+        self.repo.other_pushes({"Surge/Module/replacement.sgmodule": "current\n"})
+        regen_calls = []
+        os.chdir(self.repo.work)
+
+        def regen():
+            regen_calls.append(head_of(self.repo.work))
+
+        result = publish_rulesets.publish(PATHS, "生成", regen=regen, log=lambda *_: None)
+        self.assertFalse(result["changed"])
+        self.assertEqual(result["attempts"], 2)
+        self.assertEqual(regen_calls, [head_of(self.repo.origin, "main")])
+        self.assertEqual(head_of(self.repo.work), head_of(self.repo.origin, "main"))
+        self.assertEqual(self.repo.read(self.repo.work, "Surge/Module/replacement.sgmodule"), "current\n")
+
+    def test_no_diff_stale_checkout_without_regeneration_fails_closed(self):
+        self.repo.other_pushes({"Surge/Module/replacement.sgmodule": "current\n"})
+        os.chdir(self.repo.work)
+        output = self.repo.root / "github-output"
+        code = publish_rulesets.main([
+            "--message", "生成", "--paths", *PATHS, "--github-output", str(output),
+        ])
+        self.assertEqual(code, 2)
+        self.assertIn("publishable=false", output.read_text())
+        self.assertNotEqual(head_of(self.repo.work), head_of(self.repo.origin, "main"))
+
     def test_rule_artifact_conflict_fails_without_retry(self):
         """冲突碰到规则产物：不重试，列出路径，远端不动。"""
         self.repo.other_pushes({"Surge/Ruleset/AI.list": "theirs\n"})
