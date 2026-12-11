@@ -45,7 +45,8 @@ class AuditTests(unittest.TestCase):
             root = Path(tmp)
             (root / 'x.list').write_bytes(b'one')
             manifest = snapshot.build(root, 'a' * 40)
-            assets = {'x.list': {'digest': 'sha256:' + hashlib.sha256(b'one').hexdigest()}}
+            assets = {'x.list': {'digest': 'sha256:' + hashlib.sha256(b'one').hexdigest()},
+                      snapshot.MANIFEST: {}}
             snapshot.validate(manifest, assets)
             assets['x.list']['digest'] = 'sha256:' + hashlib.sha256(b'two').hexdigest()
             with self.assertRaises(ValueError):

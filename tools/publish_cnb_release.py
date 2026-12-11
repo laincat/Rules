@@ -37,6 +37,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -53,6 +54,7 @@ DEFAULT_ENDPOINT = "https://api.cnb.cool"
 DEFAULT_TAG = "latest"
 UA = "laincat-cnb-release-publisher/1.0"
 PUBLIC_BASE = "https://cnb.cool"
+MANIFEST = "snapshot-manifest.json"
 
 
 def log(msg: str) -> None:
@@ -166,6 +168,36 @@ def create_release(endpoint: str, slug: str, tag: str, target: str, title: str,
         raise RuntimeError("创建版本失败：HTTP %d %s"
                            % (status, json.dumps(body, ensure_ascii=False)[:400]))
     return body.get("data", body)
+
+
+def update_release_body(endpoint: str, slug: str, release_id: str, body_text: str,
+                        token: str) -> None:
+    # CNB OpenAPI PatchRelease supports a partial update with body only.
+    status, body = _api("PATCH", "%s/%s/-/releases/%s" % (endpoint, slug, release_id),
+                        token, {"body": body_text})
+    if status != 200:
+        raise RuntimeError("更新版本说明失败：HTTP %d %s"
+                           % (status, json.dumps(body, ensure_ascii=False)[:400]))
+
+
+def default_release_body(tag: str, base: str, names: set[str]) -> str:
+    text = (f"本 Release 固定使用 `{tag}` 标签。可下载文件以本页附件列表为准。\n")
+    if MANIFEST in names:
+        text += f"\n[当前发布清单（源码提交与 SHA-256）]({base.rstrip('/')}/{MANIFEST})\n"
+    return text
+
+
+def is_legacy_generated_body(body: str, tag: str, base: str) -> bool:
+    """Recognize only the old fully generated description, not edited notes."""
+    prefix = (
+        "本 Release 的 tag 固定为 `%s`，附件在内容变化后被覆盖，"
+        "所以下面的地址永远指向最新一版。\n\n固定下载地址：\n\n" % tag
+    )
+    if not isinstance(body, str) or not body.startswith(prefix):
+        return False
+    lines = body[len(prefix):].strip("\n").splitlines()
+    entry = re.compile(r"- `" + re.escape(base.rstrip("/")) + r"/[A-Za-z0-9_.-]+`")
+    return bool(lines) and all(entry.fullmatch(line) for line in lines)
 
 
 def release_assets(endpoint: str, slug: str, tag: str, token: str) -> dict[str, dict]:
@@ -308,15 +340,16 @@ def main() -> int:
 
     existing = release_assets(args.endpoint, args.slug, args.tag, args.token)
     release = get_release_by_tag(args.endpoint, args.slug, args.tag, args.token)
+    wanted = {name for name, _ in files}
+    default_body = default_release_body(args.tag, base, wanted)
+    migrate_body = (release is not None and args.body is None
+                    and is_legacy_generated_body(release.get("body"), args.tag, base))
     if release:
         rid = str(release.get("id") or "")
         log("版本 %s 已存在（id=%s），按内容覆盖附件" % (args.tag, rid))
     else:
         log("版本 %s 不存在，创建中（基于 %s）…" % (args.tag, args.target))
-        body = args.body or (
-            "本 Release 的 tag 固定为 `%s`，附件在内容变化后被覆盖，"
-            "所以下面的地址永远指向最新一版。\n\n固定下载地址：\n\n" % args.tag
-        ) + "".join("- `%s/%s`\n" % (base, n) for n, _ in files)
+        body = default_body if args.body is None else args.body
         release = create_release(args.endpoint, args.slug, args.tag, args.target,
                                  args.title or args.tag, body, args.token)
         rid = str(release.get("id") or "")
@@ -325,29 +358,36 @@ def main() -> int:
         log("已创建，id=%s" % rid)
 
     changed: list[tuple[str, str]] = []
-    for name, path in files:
+
+    def upload_if_changed(name, path):
         with open(path, "rb") as fh:
             want = hashlib.sha256(fh.read()).hexdigest()
         have = (existing.get(name) or {}).get("hash_value") or ""
         if have and have.lower() == want.lower():
             log("  = %s 内容未变，跳过" % name)
-            continue
+            return
         upload_asset(args.endpoint, args.slug, rid, name, path, args.token, args.ttl)
         changed.append((name, path))
 
-    if not changed:
-        log("全部附件内容未变，无需更新")
+    for name, path in files:
+        if name != MANIFEST:
+            upload_if_changed(name, path)
 
     # 当前清单之外的附件必须删除：改名的旧文件留着会让直链返回过期内容。
-    wanted = {n for n, _ in files}
     for name, asset in existing.items():
         if name in wanted:
             continue
         asset_id = str((asset or {}).get("id") or "")
         if not asset_id:
-            log("  ! 跳过 %s：附件对象没有 id" % name)
-            continue
+            raise RuntimeError("无法删除过期附件（对象缺少 id）：%s" % name)
         delete_asset(args.endpoint, args.slug, rid, asset_id, name, args.token)
+
+    # The manifest is the coherence marker; write it after payloads and cleanup.
+    for name, path in files:
+        if name == MANIFEST:
+            upload_if_changed(name, path)
+    if not changed:
+        log("全部附件内容未变，无需上传")
 
     if not args.no_verify:
         problems = verify_published(base, files)
@@ -357,6 +397,18 @@ def main() -> int:
             log("线上自检未通过")
             return 1
         log("线上自检通过：附件可下载且 sha256 与本地一致")
+
+    if migrate_body:
+        # Refetch before editing so an intervening human edit is not knowingly
+        # overwritten. The old auto-generated link list is the only candidate.
+        current = get_release_by_tag(args.endpoint, args.slug, args.tag, args.token)
+        if (current and str(current.get("id")) == rid
+                and current.get("body") == release.get("body")):
+            update_release_body(args.endpoint, args.slug, rid, default_body, args.token)
+            updated = get_release_by_tag(args.endpoint, args.slug, args.tag, args.token)
+            if not updated or updated.get("body") != default_body:
+                raise RuntimeError("自动版本说明更新后读取验证失败")
+            log("已验证自动版本说明，已移除过期下载列表")
 
     log("发布完成。固定地址：")
     for name, _ in files:
