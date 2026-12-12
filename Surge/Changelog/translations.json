@@ -5027,6 +5027,72 @@
       "zh": "当代理使用一个策略组作为其 `underlying-proxy`，且选中的成员在代理握手期间断开连接时，请求现在会通过该策略组选出的下一个成员重试，最多重试两次，而不会立即失败。这对于可复用连接的代理（例如 AnyTLS）尤为重要。此类代理的错误日志也会列出涉及到的成员。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "A profile section made only of `#!include` lines naming two or more local files is now editable. Before, editing a policy group in such a [Proxy Group] failed with \"Detached section ... is in a readonly file or managed profile\". Each entry is written back to the file it came from, and new entries go to the main profile. This covers [Proxy], [Proxy Group] and line-based sections such as [Rule] and [Host]. Sections with a URL, enterprise or managed source, and key-value sections such as [General], stay read-only.",
+      "zh": "现在，仅由 `#!include` 行组成、用于指定两个或多个本地文件的配置文件部分已可编辑。此前，在编辑此类 [Proxy Group] 中的策略组时，会因“分离的部分...位于只读文件或受管理的配置文件中”而失败。每个条目都会被写回其原始文件，而新条目则会添加到主配置文件中。此功能适用于 [Proxy]、[Proxy Group] 以及 [Rule] 和 [Host] 等基于行的部分。包含 URL、企业或受管理来源的部分，以及 [General] 等键值对部分，仍保持只读状态。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed DNS-over-HTTP/3 and DNS-over-QUIC queries hanging until the idle timeout when the connection became unusable right after its handshake, for example when the device slept. These queries now fail at once, and the next query opens a new connection.",
+      "zh": "修复了当连接在握手后立刻变得不可用时（例如设备进入睡眠状态时），DNS-over-HTTP/3 和 DNS-over-QUIC 查询会一直挂起直到空闲超时的错误。现在这些查询会立即失败，下一次查询则会建立新连接。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed Surge crashing on macOS 12 and 13 as soon as a script ran on the WebView engine.",
+      "zh": "修复了 Surge 在 macOS 12 和 13 系统上，一旦在 WebView 引擎上运行脚本就会崩溃的问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed UDP that a WireGuard or Tailscale peer sends to this device (with peer access on) being dropped when a rule routed it to a Ponte device policy for this device.",
+      "zh": "修复了当一条规则将 WireGuard 或 Tailscale 对等体发送到此设备的 UDP 流量路由到此设备的 Ponte 设备策略组时，该流量被丢弃的问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed a WireGuard policy that uses `underlying-proxy` and has several peers continuing to open connections for the remaining peers after its first connection failed immediately, for example while the network was not yet ready.",
+      "zh": "修复了一个 WireGuard 策略组的问题：该策略组使用了 `underlying-proxy` 并包含多个对等体，当首次连接立即失败后（例如网络尚未就绪时），它仍会继续为其余对等体打开连接。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed a crash that could occur while Surge was shutting down.",
+      "zh": "修复了 Surge 在关闭时可能发生的崩溃问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed a custom card color chosen with Choose Color being lost when the color picker was closed with a swipe. The color is now applied as soon as you pick it, and the card preview updates while you choose.",
+      "zh": "修复了在使用“选择颜色”功能自定义卡片颜色时，若通过滑动关闭颜色选择器，所选颜色会丢失的问题。现在，颜色一经选定便会立即应用，卡片预览也会在选择过程中实时更新。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed the Recent Requests Picture-in-Picture window cutting off its first and last lines when the system shows the window smaller than its content, as on iOS 27.",
+      "zh": "修复了在 iOS 27 上，当系统显示的窗口小于其内容时，“最近请求”画中画窗口会截断其首行和末行的问题。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "If [Surge.app](http://Surge.app/) is moved, deleted or replaced while Surge is running, Surge now asks you to relaunch it from its new location, or to quit it when the app has been removed. Before, the rule editor could crash. Quitting from this prompt releases VIF Lockdown and restores the system network settings as usual.",
+      "zh": "如果在 Surge 运行时移动、删除或替换了 [Surge.app](http://Surge.app/)，Surge 现在会提示您从新位置重新启动它，或在应用被移除时退出它。此前，规则编辑器可能会崩溃。通过此提示退出后，VIF Lockdown 将被释放，系统网络设置将如常恢复。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Smart Decisions is now available for a Smart group that is a member of another group, such as a select group: touch and hold it in the Policy Groups list.",
+      "zh": "现在，Smart Decisions 功能已适用于作为其他组（例如选定组）成员的 Smart 组：在“策略组”列表中轻触并按住该组即可。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Surge devices no longer show \"update available\" in the Tailscale admin console. Surge now reports Tailscale 1.106.5. When connected to Tailscale's own coordination server, it also adopts the latest stable release the server announces, so the indicator clears without waiting for a Surge update. Other coordination servers, such as Headscale, keep the built-in version.",
+      "zh": "Surge 设备在 Tailscale 管理控制台中将不再显示“有可用更新”。Surge 现在会报告 Tailscale 1.106.5。当连接到 Tailscale 自己的协调服务器时，它还会采用服务器宣布的最新稳定版本，因此无需等待 Surge 更新，该指示器就会自动消失。其他协调服务器（例如 Headscale）则会保留内置版本。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
