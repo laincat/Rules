@@ -1,8 +1,8 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-10 18:42:08 (UTC+8)
+# 构建时间: 2026-12-12 20:02:13 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 750
+# 规则条数: 756
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
 .abacus.ai
@@ -402,6 +402,7 @@
 .qpoe.com
 .quillbot.com
 .qwen.ai
+.qwen.com
 .qwenlm.ai
 .read.ai
 .recaptcha.net
@@ -521,12 +522,16 @@ agentrouter.org
 ai-gateway.vercel.sh
 ai.developer.meta.com
 ai.zenifra.com
+aicode.clients.google.com
 aki.io
 alkali.google.com
+alkalicore-pa.clients.google.com
+alkalimakersuite-pa.clients.google.com
 anthropic-com.ghost.io
 anthropic.com.cdn.cloudflare.net
 antigravity-pa.googleapis.com
 antigravity.googleapis.com
+antigravity.static.usercontent.goog
 api-gateway.merge.dev
 api-gw.klok.ipaas.se
 api-sherlock.cloudferro.com
@@ -750,6 +755,7 @@ token-plan-sgp.xiaomimimo.com
 token-plan.ap-southeast-1.maas.aliyuncs.com
 us-central1-xi-labs.cloudfunctions.net
 vancine.com
+webchannel-alkalimakersuite-pa.clients.google.com
 www.bing.com
 www.facebook.com
 xpersona.co
