@@ -4949,6 +4949,84 @@
       "zh": "Tailscale 和 WireGuard 部分中的 `dns-server = system` 从未生效：每次查找都会以“无效的 DNS：系统”失败。Mac 和 iOS 策略编辑器已不再接受该值，包含该值的配置文件仍可加载，但会忽略此条目。现在，无法访问 DNS 的警告仅涵盖 App Connector DNS 端点。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Each Smart group now has a Smart Decisions page: right-click the group on the Policy page and choose Show Smart Decisions. It shows how many connections the group routed, the policy each site uses with its response time, and a record of when a site was moved to another policy and why: a faster policy, a connection failure, a slow connection setup, or slow transfers. The same data is available with `surge-cli dump smart-group-decisions`.",
+      "zh": "现在每个智能策略组都有一个“智能决策”页面：在“策略”页面上右键单击该策略组，然后选择“显示智能决策”。该页面会显示策略组路由的连接数量、每个站点使用的策略及其响应时间，以及站点被迁移到其他策略的时间和原因记录：更快的策略、连接失败、连接建立缓慢或传输缓慢。相同的数据也可通过 `surge-cli dump smart-group-decisions` 获取。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Each Smart group now has a Smart Decisions page: touch and hold the group. It shows how many connections the group routed, the policy each site uses with its response time, and a record of when a site was moved to another policy and why: a faster policy, a connection failure, a slow connection setup, or slow transfers.",
+      "zh": "现在每个智能策略组都有一个“智能决策”页面：长按该策略组即可查看。该页面会显示策略组路由的连接数量、每个站点使用的策略及其响应时间，以及站点被切换到其他策略的时间和原因记录：更快的策略、连接失败、连接建立缓慢或传输缓慢。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed Set as System Proxy turning off after restarting the engine or updating Surge with Enhanced Mode on, which could leave another app's proxy settings (such as Clash Verge's) in effect. Surge now keeps the system proxy in place during a restart, and turning the option off or quitting Surge clears only the settings Surge wrote instead of restoring older ones.",
+      "zh": "修复了在开启增强模式的情况下，重启引擎或更新 Surge 后“设为系统代理”选项被关闭的问题，该问题可能导致其他应用（例如 Clash Verge）的代理设置仍然生效。现在，Surge 在重启时会保留系统代理设置；关闭此选项或退出 Surge 时，只会清除 Surge 所写入的设置，而不会恢复之前的旧设置。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed `$argument`, `$request`, `$response` and other script globals going stale in WebView scripts. A script that changed `globalThis.$argument` still read the original value, and assigning `$argument` directly threw an exception, so modules built on [@nsnanocat](https://t.me/nsnanocat)/util, such as iRingo's WeatherKit, fell back to their defaults.",
+      "zh": "修复了 WebView 脚本中 `$argument`、`$request`、`$response` 及其他脚本全局变量过期的问题。更改 `globalThis.$argument` 的脚本仍会读取原始值，而直接赋值 `$argument` 则会抛出异常，因此基于 [@nsnanocat](https://t.me/nsnanocat)/util 构建的模块（例如 iRingo 的 WeatherKit）会回退到其默认值。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed traffic statistics saving over and over on a busy gateway, which could make Surge use tens of gigabytes of memory until the system terminated it.",
+      "zh": "修复了在繁忙网关上反复保存流量统计的问题，该问题曾导致 Surge 使用数十 GB 内存，直至被系统终止。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Fixed turning the system proxy off leaving Surge's settings on other network services while another app held the primary one, turning it off during an engine restart being undone, and turning it on during a restart being ignored. The \"changed by another process\" warning no longer appears during a restart.",
+      "zh": "修复了关闭系统代理后，当另一应用持有主代理时，Surge 对其他网络服务的设置仍保持开启的问题；修复了在引擎重启期间关闭代理的操作被撤销，以及在重启期间开启代理的设置被忽略的问题。在重启期间，将不再显示“由其他进程更改”的警告。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "More interface text is now translated instead of appearing in English, including several setting names, module diagnostics, the license links in the activation window and counts with correct plural forms. The mode buttons on the Activity page, the cards on the Overview and Rewrite pages, the AI Integration titles and the Server Certificates button now grow to show longer translations in full.",
+      "zh": "现在，更多界面文本已实现翻译，而不再是显示为英文，其中包括若干设置名称、模块诊断信息、激活窗口中的许可链接，以及采用正确复数形式的计数。活动页面上的模式按钮、概览和重写页面上的卡片、AI 集成标题以及服务器证书按钮现在会自动扩展，以完整显示更长的翻译文本。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "More interface text is now translated instead of appearing in English, including the packet capture fields, several setting names, module diagnostics and the persistent store page, and counts now use correct plural forms.",
+      "zh": "现在，更多界面文本已实现翻译，不再以英文显示，包括数据包捕获字段、若干设置名称、模块诊断以及持久化存储页面。此外，计数功能现已使用正确的复数形式。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Reduced the memory scripts use on iOS. Four WebView scripts now run at once on iOS (two in low-memory mode), and fewer idle script pages are kept around. Scripts waiting for their turn may hold at most 16 MB of request and response bodies on iOS (128 MB on the Mac); beyond that, the script is skipped and the request or response continues unmodified, with a warning in the log. A burst of large responses no longer drives the Network Extension to the point where iOS terminates it, and bursts of many scripts finish faster.",
+      "zh": "降低了脚本在 iOS 上使用的内存。现在，iOS 上可同时运行四个 WebView 脚本（低内存模式下为两个），并且保留的闲置脚本页面也更少。在 iOS 上，等待轮次的脚本最多可保留 16 MB 的请求和响应主体（Mac 上为 128 MB）；超出此限制后，该脚本将被跳过，请求或响应将继续以未修改的形式进行，并在日志中记录一条警告。大量响应的突发流量不再会导致 Network Extension 达到 iOS 将其终止的程度，而大量脚本的突发处理速度也更快了。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Smart Group now groups connections made directly to IP addresses by the autonomous system (network) the address belongs to, so the servers of one service use the same policy. A connection failure affects only the address that failed, unless several addresses of the same network fail in a row through the same policy.",
+      "zh": "Smart Group 现在会根据地址所属的自治系统（网络）来对直接连接到 IP 地址的连接进行分组，从而使同一服务的服务器使用相同的策略组。除非同一网络中的多个地址通过相同的策略组连续出现故障，否则连接失败只会影响发生故障的那个地址。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Surge and Surge Dashboard are now available in Japanese, Korean and Russian. The interface follows the system language, or the language selected for Surge in System Settings. Configuration keywords, policy and rule types and protocol names remain in English.",
+      "zh": "Surge 和 Surge Dashboard 现已支持日语、韩语和俄语。界面将遵循系统语言，或用户在系统设置中为 Surge 选择的语言。配置关键词、策略组、规则集和协议名称仍保留为英文。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Surge is now available in Japanese, Korean and Russian. The interface follows the system language, or the language selected for Surge in Settings. Configuration keywords, policy and rule types and protocol names remain in English.",
+      "zh": "Surge 现已支持日语、韩语和俄语。其界面将遵循系统语言，或 Settings 中为 Surge 选择的语言。配置关键词、策略组、规则集和协议名称仍保留为英文。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "When a proxy uses a Smart Group as its `underlying-proxy` and the selected member drops the connection during the proxy's handshake, the request is now retried through the member the group picks next, up to two times, instead of failing at once. This matters most for proxies that reuse connections, such as AnyTLS. The failure log for such a proxy also names the members involved.",
+      "zh": "当代理使用一个策略组作为其 `underlying-proxy`，且选中的成员在代理握手期间断开连接时，请求现在会通过该策略组选出的下一个成员重试，最多重试两次，而不会立即失败。这对于可复用连接的代理（例如 AnyTLS）尤为重要。此类代理的错误日志也会列出涉及到的成员。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

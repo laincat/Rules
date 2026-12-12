@@ -617,6 +617,24 @@
       "zh": "修复：转换器保留了带端口跳变的 IPv6 Hysteria2 链接 (#3610)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: do not modify outer ALPN if ECH is used for WSS",
+      "zh": "chore: 如果 WSS 使用了 ECH，则不要修改外层的 ALPN",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: enable wasm compiler engine on android",
+      "zh": "chore: 在 Android 上启用 wasm 编译器引擎",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: avoid DIRECT UDP self-loop on source port collision (#3616)",
+      "zh": "修复：避免源端口冲突时出现 DIRECT UDP 自循环 (#3616)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
