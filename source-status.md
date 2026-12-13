@@ -7,29 +7,29 @@
 
 | 来源 URL | 获取状态 | 本轮产物使用情况 | 最近成功获取（UTC） | SHA-256 | 错误 |
 |---|---|---|---|---|---|
-| https://iplist.opencck.org/?format=json&amp;data=domains&amp;group=ai | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:21.248776+00:00 | f375fed5ec6ee00031c038b4b4fdcdb86f7c681e1a15afbeddab5b851dd507ad | — |
-| https://kelee.one/Tool/Clash/Rule/AI.yaml | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:21.849337+00:00 | 0922b3466b28eb884c9a4a5c5ec92c73544327a917a633ecb14eee4efb0931ec | — |
-| https://kelee.one/Tool/Loon/Lsr/AI.lsr | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:21.853988+00:00 | 90c2c5ccb950f885ef5e70c1f600fbd6db9e9764915b8285b4bac338ababf841 | — |
-| https://publicsuffix.org/list/public_suffix_list.dat | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:37.810487+00:00 | 28bc4c1b9e8b3e8e3f0951466adacd547237fcb70151f1a04bc8e585f43b606c | — |
-| https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:20.364394+00:00 | 82a8806f260c92b605f7a6abd2a0f20b79239cba4b578773b2f93151ac3e971b | — |
-| https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules-mihomo.mrs | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:54.920288+00:00 | 8b2817a989f581fa8a7d5762efbcb1091b1ef1de26035edba9832738aa6a1a6f | — |
-| https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules-surge.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:35.066633+00:00 | 31ce8d486ed59137f2b75da124f5643e55278b935f81dcd2f116a578d45c515b | — |
-| https://raw.githubusercontent.com/Cats-Team/AdRules/main/mod/rules/dns-allowlist.txt | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:37.652181+00:00 | 6db973e9bd27ca62f81fa970562f88bc53a3e86ef4443c9f42f712ca80d7bcf7 | — |
-| https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-chat-!cn.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:19.086996+00:00 | 1b7f556dcdc58a5b8f263698a8a607b45740f316b08338463c225913a13b5ce2 | — |
-| https://raw.githubusercontent.com/Rabbit-Spec/Surge/master/Rules/AIGC.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:20.330693+00:00 | bf3869e2e4a38e05e895cc774ef6d64d2036c57c44b291df3dba030a6df52f92 | — |
-| https://raw.githubusercontent.com/SukkaW/Surge/master/Build/constants/reject-data-source.ts | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:38.072308+00:00 | 43262d0f00ef528591bde64e118a53f52e6653709d743210e39e664c69266cd2 | — |
-| https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:19.405470+00:00 | 34a1deffab45dbd893d6e345d3f9ba8691abde56adcc7e4235e671b952b0b534 | — |
-| https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:37.319105+00:00 | 6d280dbbb091b4f91ec2dcd8cc7645e187b9fbe7ef0307aaf927a570e56e363e | — |
-| https://raw.githubusercontent.com/viewer12/OverseasAI.list/main/rule/Clash/OverseasAI/OverseasAI.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:21.338433+00:00 | 0b561ccc0d91f6e26e7964fcdd82f7e812a2f0b868806efcb8fdde30014931e8 | — |
-| https://ruleset.skk.moe/List/domainset/reject.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:24.728887+00:00 | 9b103a612f6fa079015e848fcd890a6007f9698716eaf25a69cb9e24432fe7cd | — |
-| https://ruleset.skk.moe/List/domainset/reject_extra.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:28.475187+00:00 | 3f784f39efce03008fd0b3f17edd2ca75e81c82f0a0b69b7d3a2f54aa5653a8a | — |
-| https://ruleset.skk.moe/List/ip/ai.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:20.004298+00:00 | b749dfd41e30e54e69e246e68922b824539ba2b4e6ae4d242ef2a095886757f8 | — |
-| https://ruleset.skk.moe/List/ip/reject.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:31.544258+00:00 | fa74e5726d8dbafd48dc1ba4d49f73a62535b5c2611ef527439d6e9460bbc40d | — |
-| https://ruleset.skk.moe/List/non_ip/reject-drop.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:31.306838+00:00 | 0e8d99ea42584713bf48c98486fbb409eae3a8e0891fd5ed37f3aae52a3833ee | — |
-| https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:31.375649+00:00 | d8ef8213b11eace8aa6491612cc2f822c06c58776a6cf6636277e246fedd5759 | — |
-| https://ruleset.skk.moe/List/non_ip/reject.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:31.455901+00:00 | 8db07ba36be0826fdde4a829f5910b9a6381265e2dec0bfdadb35fc6fba0754e | — |
-| https://russia.iplist.opencck.org/?format=json&amp;data=domains&amp;site=ozon.ru | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:22.697051+00:00 | d4debfcf5df41088b64e3f50ead81cfb21b16d141f9c4b05c759f0e6db405e1d | — |
-| https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS207986 | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:23.573117+00:00 | aca5fe7d807cc963abf2bd44332e0847004907bc8b4359add5f7ae4aac32e36a | — |
-| https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS44386 | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:17:23.139840+00:00 | 34424fd2a637a9d85c4f368aa705f7fe7b88c5ccaf2bf83be8371657c78ca918 | — |
+| https://iplist.opencck.org/?format=json&amp;data=domains&amp;group=ai | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:24.486744+00:00 | f375fed5ec6ee00031c038b4b4fdcdb86f7c681e1a15afbeddab5b851dd507ad | — |
+| https://kelee.one/Tool/Clash/Rule/AI.yaml | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:25.098989+00:00 | 0922b3466b28eb884c9a4a5c5ec92c73544327a917a633ecb14eee4efb0931ec | — |
+| https://kelee.one/Tool/Loon/Lsr/AI.lsr | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:25.104519+00:00 | 90c2c5ccb950f885ef5e70c1f600fbd6db9e9764915b8285b4bac338ababf841 | — |
+| https://publicsuffix.org/list/public_suffix_list.dat | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:42.240531+00:00 | 28bc4c1b9e8b3e8e3f0951466adacd547237fcb70151f1a04bc8e585f43b606c | — |
+| https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:23.608720+00:00 | 82a8806f260c92b605f7a6abd2a0f20b79239cba4b578773b2f93151ac3e971b | — |
+| https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules-mihomo.mrs | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:23:02.225608+00:00 | 8b2817a989f581fa8a7d5762efbcb1091b1ef1de26035edba9832738aa6a1a6f | — |
+| https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules-surge.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:39.049277+00:00 | 31ce8d486ed59137f2b75da124f5643e55278b935f81dcd2f116a578d45c515b | — |
+| https://raw.githubusercontent.com/Cats-Team/AdRules/main/mod/rules/dns-allowlist.txt | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:42.114510+00:00 | 6db973e9bd27ca62f81fa970562f88bc53a3e86ef4443c9f42f712ca80d7bcf7 | — |
+| https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-chat-!cn.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:23.001359+00:00 | 1b7f556dcdc58a5b8f263698a8a607b45740f316b08338463c225913a13b5ce2 | — |
+| https://raw.githubusercontent.com/Rabbit-Spec/Surge/master/Rules/AIGC.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:23.470918+00:00 | bf3869e2e4a38e05e895cc774ef6d64d2036c57c44b291df3dba030a6df52f92 | — |
+| https://raw.githubusercontent.com/SukkaW/Surge/master/Build/constants/reject-data-source.ts | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:42.486555+00:00 | 43262d0f00ef528591bde64e118a53f52e6653709d743210e39e664c69266cd2 | — |
+| https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:23.119489+00:00 | 34a1deffab45dbd893d6e345d3f9ba8691abde56adcc7e4235e671b952b0b534 | — |
+| https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:41.982619+00:00 | 6d280dbbb091b4f91ec2dcd8cc7645e187b9fbe7ef0307aaf927a570e56e363e | — |
+| https://raw.githubusercontent.com/viewer12/OverseasAI.list/main/rule/Clash/OverseasAI/OverseasAI.list | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:24.584576+00:00 | 0b561ccc0d91f6e26e7964fcdd82f7e812a2f0b868806efcb8fdde30014931e8 | — |
+| https://ruleset.skk.moe/List/domainset/reject.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:28.537450+00:00 | 9b103a612f6fa079015e848fcd890a6007f9698716eaf25a69cb9e24432fe7cd | — |
+| https://ruleset.skk.moe/List/domainset/reject_extra.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:33.020109+00:00 | 3f784f39efce03008fd0b3f17edd2ca75e81c82f0a0b69b7d3a2f54aa5653a8a | — |
+| https://ruleset.skk.moe/List/ip/ai.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:23.334061+00:00 | b749dfd41e30e54e69e246e68922b824539ba2b4e6ae4d242ef2a095886757f8 | — |
+| https://ruleset.skk.moe/List/ip/reject.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:36.587330+00:00 | fa74e5726d8dbafd48dc1ba4d49f73a62535b5c2611ef527439d6e9460bbc40d | — |
+| https://ruleset.skk.moe/List/non_ip/reject-drop.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:36.371762+00:00 | 0e8d99ea42584713bf48c98486fbb409eae3a8e0891fd5ed37f3aae52a3833ee | — |
+| https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:36.437523+00:00 | d8ef8213b11eace8aa6491612cc2f822c06c58776a6cf6636277e246fedd5759 | — |
+| https://ruleset.skk.moe/List/non_ip/reject.conf | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:36.503724+00:00 | 8db07ba36be0826fdde4a829f5910b9a6381265e2dec0bfdadb35fc6fba0754e | — |
+| https://russia.iplist.opencck.org/?format=json&amp;data=domains&amp;site=ozon.ru | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:25.938495+00:00 | d4debfcf5df41088b64e3f50ead81cfb21b16d141f9c4b05c759f0e6db405e1d | — |
+| https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS207986 | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:27.179011+00:00 | 8dd7e724b61ff438a5bf78e7e5aac8d71d82974687df117ca4709958b9fc2b35 | — |
+| https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS44386 | 新数据 | 使用本轮选择的数据 | 2026-12-13T05:22:26.502852+00:00 | 7e67fcfbe82af4cb8bedc553b6ab6640c1d487da0137e166805150c8079098a5 | — |
 
 原始状态见 `source-status.json`。缓存时间不会因回退而刷新；来源恢复后自动使用新数据。
