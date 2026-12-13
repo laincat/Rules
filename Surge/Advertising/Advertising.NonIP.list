@@ -1,8 +1,8 @@
 # 去广告 · non_ip
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-12 17:32:23 (UTC+8)
+# 构建时间: 2026-12-14 05:57:01 (UTC+8)
 # 上游来源: skk-shards + cats-surge-conf + awa-surge
-# 规则条数: 790
+# 规则条数: 789
 # 处置策略: REJECT
 # 关键词/通配等非 IP 规则，不触发 DNS 解析
 DOMAIN-KEYWORD,-ad.a.yximgs.com
@@ -408,7 +408,6 @@ DOMAIN-WILDCARD,log*.aliyuncs.com
 DOMAIN-WILDCARD,log*.boomplaymusic.com
 DOMAIN-WILDCARD,log*.byteoversea.com
 DOMAIN-WILDCARD,log*.vietnamplus.vn
-DOMAIN-WILDCARD,log*.zijieapi.com
 DOMAIN-WILDCARD,log-*.epicdn.me
 DOMAIN-WILDCARD,log-*.isnssdk.com
 DOMAIN-WILDCARD,log-*.previewnetworks.com
