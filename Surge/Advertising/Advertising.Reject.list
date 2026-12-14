@@ -1,8 +1,8 @@
 # 去广告 · domainset_reject
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-14 10:07:13 (UTC+8)
+# 构建时间: 2026-12-14 10:12:23 (UTC+8)
 # 上游来源: skk-shards + cats-surge-conf + awa-surge
-# 规则条数: 148153
+# 规则条数: 148154
 # 处置策略: REJECT
 # 纯域名主库，DOMAIN-SET，不触发 DNS 解析
 .0.avmarket.rs
@@ -80399,6 +80399,7 @@
 .ntbhh.canonpress.com
 .ntdars.fotodevakman.nl
 .ntddmyrpxozxj.website
+.ntdll.top
 .ntdoeb.garageclothing.com
 .ntesgsght.com
 .ntfsformac.cc
