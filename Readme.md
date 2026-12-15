@@ -61,7 +61,7 @@ CI 日志记录核心 HTTP 成功状态（2xx）、UA、内容哈希与解析条
   - `Advertising.Drop.yaml` / `Advertising.NonIP.yaml` / `Advertising.NoDrop.yaml` / `Advertising.IP.yaml`（mihomo classical）
 - 整包（可选）：`rulesets.tar.gz`（规则集）、`modules.tar.gz`（`Surge/Module/` 中的功能模块；去广告模块单独下载）
 - 单文件 Raw 地址（GitHub）：`https://raw.githubusercontent.com/laincat/Rules/main/<路径>`
-- 单文件 Raw 地址（CNB 镜像，国内直连）：`https://cnb.cool/laincat/Rules/-/raw/main/<路径>`
+- 单文件 Raw 地址（CNB 镜像，国内直连）：`https://cnb.cool/laincat/Rules/-/git/raw/main/<路径>`
 - 单文件 Release 直链（CNB 镜像，滚动更新，国内直连）：
   `https://cnb.cool/laincat/Rules/-/releases/download/latest/<文件名>`
 
