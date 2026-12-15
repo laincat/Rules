@@ -635,6 +635,42 @@
       "zh": "修复：避免源端口冲突时出现 DIRECT UDP 自循环 (#3616)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: support preserving fixed selection in group delay test for restful api (#3626)",
+      "zh": "chore: 为 RESTful API 的组延迟测试添加支持，以保留固定选择 (#3626)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: update lz4",
+      "zh": "chore: 更新 lz4",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: update mieru version (#3638)",
+      "zh": "chore: 更新 mieru 版本 (#3638)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "feat: add `mihomo yq` subcommand for the official binary",
+      "zh": "特性：为官方二进制文件添加 `mihomo yq` 子命令",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "feat: support `advertise-tags` for Tailscale outbound (#3632)",
+      "zh": "特性：为 Tailscale 出站支持 `advertise-tags` (#3632)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: fall back to KERN_PROCARGS2 for process path on macOS (#3630)",
+      "zh": "修复：在 macOS 上回退使用 KERN_PROCARGS2 获取进程路径 (#3630)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

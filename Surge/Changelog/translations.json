@@ -5093,6 +5093,354 @@
       "zh": "Surge 设备在 Tailscale 管理控制台中将不再显示“有可用更新”。Surge 现在会报告 Tailscale 1.106.5。当连接到 Tailscale 自己的协调服务器时，它还会采用服务器宣布的最新稳定版本，因此无需等待 Surge 更新，该指示器就会自动消失。其他协调服务器（例如 Headscale）则会保留内置版本。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "A new Smart Decisions interface provides detailed insights into policy selection, response times, and the reasons behind policy switching.",
+      "zh": "全新的“智能决策”界面可让您深入了解策略选择、响应时间以及策略切换背后的原因。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "A new policy group browser that remains responsive with thousands of policies.",
+      "zh": "全新的策略组浏览器，即使面对数千条策略也能保持响应。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "AS-based grouping for direct IP connections.",
+      "zh": "基于 AS 的直接 IP 连接分组。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Advanced TLS & Cryptography",
+      "zh": "高级 TLS 与密码学",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "All existing Smart Groups are automatically upgraded. No configuration changes are required.",
+      "zh": "所有现有的智能策略组都将自动升级。无需进行任何配置更改。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "All-New Web Dashboard",
+      "zh": "全新网页仪表盘",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Also introduces a new real-time traffic speed API.",
+      "zh": "Also introduces a new real-time traffic speed API.",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Automatic retries for proxies using a Smart Group as their underlying proxy.",
+      "zh": "对于使用策略组作为其底层代理的代理，现在可自动重试。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Client random prefix support for TrustTunnel.",
+      "zh": "TrustTunnel 客户端随机前缀支持。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Configurable UDP listening port for Tailscale, enabling static port forwarding.",
+      "zh": "为 Tailscale 提供可配置的 UDP 监听端口，以启用静态端口转发。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Configurable peer passthrough ports with original peer IP preservation.",
+      "zh": "可配置的端对端直通端口，并保留原始端对端 IP。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Direct text editing for rules, with real-time validation.",
+      "zh": "支持对规则进行直接文本编辑，并具备实时验证功能。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Editable profile sections spanning multiple local `#!include` files.",
+      "zh": "可编辑的配置文件部分，可跨多个本地 `#!include` 文件。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Enable it in Settings → General → Network.",
+      "zh": "在“设置”→“常规”→“网络”中启用它。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Encrypted Client Hello (ECH) support for TLS- and QUIC-based proxies, with no insecure fallback.",
+      "zh": "为基于 TLS 和 QUIC 的代理提供加密客户端问候 (ECH) 支持，且无不安全回退。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Expanded Language Support",
+      "zh": "扩展语言支持",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Expanded TLS elliptic curve compatibility.",
+      "zh": "扩展了 TLS 椭圆曲线兼容性。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Extensive improvements and fixes across HTTP/2, HTTP/3, QUIC, XHTTP, VLESS, TrustTunnel, Ponte, Tailscale, WireGuard, encrypted DNS, scripting, and profile management.",
+      "zh": "在 HTTP/2、HTTP/3、QUIC、XHTTP、VLESS、TrustTunnel、Ponte、Tailscale、WireGuard、加密 DNS、脚本编写和配置文件管理等方面进行了广泛的改进和修复。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Faster MitM handshakes and lower computational overhead.",
+      "zh": "更快的中间人握手和更低的计算开销。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Faster TCP loss recovery and better upload performance on lossy and high-latency networks.",
+      "zh": "Faster TCP loss recovery and better upload performance on lossy and high-latency networks.",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Full release note: [https://nssurge.com/support/mac/release-notes](https://nssurge.com/support/mac/release-notes)",
+      "zh": "完整发布说明：[https://nssurge.com/support/mac/release-notes](https://nssurge.com/support/mac/release-notes)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "IPv6 RA takeover without requiring Surge's DHCP server.",
+      "zh": "接管 IPv6 RA，无需 Surge 的 DHCP 服务器。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Improved DNS routing and App Connector compatibility.",
+      "zh": "改进了 DNS 路由和 App Connector 兼容性。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Improved consistency between JavaScriptCore and WebView scripting engines.",
+      "zh": "改进了 JavaScriptCore 和 WebView 脚本引擎之间的一致性。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Improved external resource management, proxy sharing, and DNS inspection.",
+      "zh": "改进了外部资源管理、代理共享和 DNS 检查。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Improved script execution stability, concurrency, and resource management.",
+      "zh": "改进了脚本执行的稳定性、并发性和资源管理。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Introducing Smart Group 3.0, VIF Lockdown, a completely redesigned Web Dashboard, enhanced TLS capabilities, and substantial improvements across the Surge Engine.",
+      "zh": "隆重推出智能策略组 3.0、VIF 锁定功能、全新设计的 Web 仪表盘、增强的 TLS 功能，以及 Surge 引擎的全面重大改进。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Keystore export and easier migration of MitM CAs to the system Keychain.",
+      "zh": "支持导出密钥库，并可将中间人攻击 CA 证书更轻松地迁移到系统钥匙串。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "MagicDNS short name support.",
+      "zh": "MagicDNS 短名称支持。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Manage policies, inspect requests, monitor traffic, capture HTTP traffic, edit rules, manage DNS, modules, scripts, profiles, external resources, devices, and settings directly from your browser.",
+      "zh": "直接从您的浏览器管理策略组、检查请求、监控流量、捕获 HTTP 流量、编辑规则集、管理 DNS、模块、脚本、配置文件、外部资源、设备和设置。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "MitM & Scripting",
+      "zh": "中间人攻击与脚本编写",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "More Powerful Configuration & Management",
+      "zh": "更强大的配置与管理能力",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "More stable policy selection with fewer unnecessary switches and faster failover.",
+      "zh": "策略组选择更稳定，不必要的切换更少，故障转移更快。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Native TLS client fingerprint emulation for Apple and Chromium clients.",
+      "zh": "为 Apple 和 Chromium 客户端提供原生 TLS 客户端指纹模拟功能。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "PROCESS-NAME rules can now match child processes and attributable system networking services with `include-children`.",
+      "zh": "PROCESS-NAME 规则现在可以匹配子进程和可归属的系统网络服务，并保留 `include-children`。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Per-device diagnostic settings, independent of synced or shared profiles.",
+      "zh": "与已同步或共享的配置文件无关的每台设备专属诊断设置。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Performance & Reliability",
+      "zh": "性能与可靠性",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Post-quantum ML-DSA-65 server authentication for VLESS REALITY.",
+      "zh": "用于 VLESS REALITY 的后量子 ML-DSA-65 服务器身份验证。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Post-quantum hybrid key exchange (ML-KEM-768 + X25519) for SSH proxies.",
+      "zh": "用于 SSH 代理的后量子混合密钥交换（ML-KEM-768 + X25519）。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Prevent network traffic from bypassing Surge when Enhanced Mode is unexpectedly interrupted, including during crashes, software updates, or network extension failures.",
+      "zh": "防止网络流量在增强模式意外中断（包括程序崩溃、软件更新或网络扩展失败期间）时绕过 Surge。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Proactive WireGuard handshakes for eligible peers with keepalive enabled.",
+      "zh": "为已启用 keepalive 的符合条件的对等端执行主动 WireGuard 握手。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Secure WireGuard private key storage in the system Keychain through Surge Keystore.",
+      "zh": "通过 Surge Keystore 在系统钥匙串中安全存储 WireGuard 私钥。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Significantly reduced memory consumption for WebView scripts.",
+      "zh": "显著降低了 WebView 脚本的内存消耗。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Smart Group 3.0",
+      "zh": "智能策略组 3.0",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Smart Group is now smarter, faster, and more reliable.",
+      "zh": "智能策略组现在更智能、更快速、更可靠。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Support for importing ECDSA MitM CAs.",
+      "zh": "支持导入 ECDSA MitM CA。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Surge Mac 6.13.0 is now officially released.",
+      "zh": "Surge Mac 6.13.0 现已正式发布。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Surge Mac 6.13.0 is now officially released. Introducing Smart Group 3.0, VIF Lockdown, a completely redesigned Web Dashboard, enhanced TLS capabilities, and substantial improvements across the Surge Engine. Smart Group 3.0 Smart Group is now smarter, faster…",
+      "zh": "Surge Mac 6.13.0 现已正式发布。本次更新引入了智能策略组 3.0、VIF 锁定功能、全新设计的 Web 仪表盘、增强的 TLS 功能，并对 Surge 引擎进行了多项重大改进。智能策略组 3.0 智能策略组现在更智能、更快速……",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Surge Mac 6.13.0 represents a substantial step forward in intelligent traffic routing, network reliability, security, and observability.",
+      "zh": "Surge Mac 6.13.0 在智能流量路由、网络可靠性、安全性和可观测性方面迈出了重要一步。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Surge Mac and Surge Dashboard are now available in Japanese, Korean, and Russian, alongside improved localization and VoiceOver accessibility.",
+      "zh": "Surge Mac 和 Surge Dashboard 现已支持日语、韩语和俄语，同时改进了本地化功能和 VoiceOver 无障碍支持。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Tailscale & WireGuard",
+      "zh": "Tailscale & WireGuard",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "The built-in Web Dashboard has been completely rewritten, replacing yasd with a comprehensive web-based management interface.",
+      "zh": "内置的 Web Dashboard 已完全重写，使用一个全面的基于网页的管理界面取代了 yasd。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "This issue still exists in iOS 27.3 beta 3. According to our analysis, the cause is that the Network Extension management process nesessionmanager was terminated by the system because it exceeded its own memory limit, which also caused NE-type apps to be terminated…",
+      "zh": "此问题在 iOS 27.3 beta 3 中仍然存在。根据我们的分析，原因是 Network Extension 管理进程 nesessionmanager 因超出自身内存限制而被系统终止，这也导致了 NE 类型的应用被终止……",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "This release also improves connection resilience during network changes, Wi-Fi roaming, and system sleep, while reducing memory consumption in demanding gateway deployments.",
+      "zh": "此版本还改进了在网络变更、Wi-Fi 漫游和系统休眠期间的连接韧性，同时降低了高负载网关部署中的内存消耗。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Transfer speed is now considered alongside latency when selecting the optimal policy for each site.",
+      "zh": "现在，在为每个站点选择最佳策略时，传输速度将与延迟一并被考虑。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Unified policy selection across Google services, including YouTube, to prevent session inconsistencies.",
+      "zh": "在包括 YouTube 在内的 Google 服务中统一策略组选择，以防止会话不一致。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "VIF Lockdown (Beta)",
+      "zh": "VIF 锁定（Beta 版）",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "VIF Lockdown uses kernel-enforced reject routes that remain effective even when Surge is not running.",
+      "zh": "VIF Lockdown uses kernel-enforced reject routes that remain effective even when Surge is not running.",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
