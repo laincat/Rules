@@ -3,6 +3,16 @@
 > 数据来源：[@SurgeTestFlightFeed](https://t.me/SurgeTestFlightFeed)。
 > 本页只汇总最近 7 天的 Telegram 公告，并自动生成中文翻译。
 
+## [#493](https://t.me/SurgeTestFlightFeed/493) · 2026-12-16
+
+### 展望 Surge Mac 7.0
+
+随着我们准备推出 Surge Mac 7.0 并进入假日季，我们将暂时停止发布测试版构建。
+
+The Surge Mac 7.0 许可模式保持不变。一如既往，拥有有效更新订阅的用户将无需支付额外费用即可获取 7.0 升级。未来，我们还将加快发布节奏，更频繁地推出主要版本。
+
+祝您节日快乐，敬请期待后续内容。
+
 ## [#492](https://t.me/SurgeTestFlightFeed/492) · 2026-12-15
 
 由于 Apple 假期的审核安排，公告发布时，Surge iOS 6.1.0 仍在等待 App Store 审核。它会带来与 Surge Mac 6.13.0 相同的引擎更新。

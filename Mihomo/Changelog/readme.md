@@ -6,12 +6,13 @@
 
 ## 本周概览
 
-- 新功能：2 条
+- 新功能：3 条
 - 修复：6 条
 - 维护：7 条
 
 ## 新功能
 
+- [148bb6b](https://github.com/MetaCubeX/mihomo/commit/148bb6b3c8cc473abf6fc7a5b42070ea4e6e9330) · 2026-12-16 · 添加对 sudoku v2 (tsudoku) 的支持 (#3643)
 - [fb87c1a](https://github.com/MetaCubeX/mihomo/commit/fb87c1a2a18944e2a54923baccc3f422736c08c5) · 2026-12-15 · 为官方二进制文件添加 `mihomo yq` 子命令
 - [1c0a2ef](https://github.com/MetaCubeX/mihomo/commit/1c0a2ef626e17a302da65c671c8fe5dee793999f) · 2026-12-14 · 为 Tailscale 出站支持 `advertise-tags` (#3632)
 

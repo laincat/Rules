@@ -683,6 +683,12 @@
       "zh": "chore: 支持在不为 sevenzip 分配每个文件头的情况下打开单个路径",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "feat: add sudoku v2 (tsudoku) support (#3643)",
+      "zh": "特性：添加对 sudoku v2 (tsudoku) 的支持 (#3643)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

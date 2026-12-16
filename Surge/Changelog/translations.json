@@ -5449,6 +5449,30 @@
     {
       "en": "Surge iOS 6.1.0, which brings the same engine updates as Surge Mac 6.13.0, is still awaiting App Store review due to Apple's holiday review schedule.",
       "zh": "由于 Apple 假期的审核安排，公告发布时，Surge iOS 6.1.0 仍在等待 App Store 审核。它会带来与 Surge Mac 6.13.0 相同的引擎更新。"
+    },
+    {
+      "en": "As we prepare for Surge Mac 7.0 and enter the holiday season, we are taking a brief pause on beta builds.",
+      "zh": "随着我们准备推出 Surge Mac 7.0 并进入假日季，我们将暂时停止发布测试版构建。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Enjoy the holidays, and stay tuned for what’s next.",
+      "zh": "祝您节日快乐，敬请期待后续内容。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "Looking Ahead to Surge Mac 7.0",
+      "zh": "展望 Surge Mac 7.0",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "The Surge Mac 7.0 licensing model remains unchanged. As always, users with an active update subscription will receive the 7.0 upgrade at no additional cost. Moving forward, we are also accelerating our release cadence to deliver major versions more frequently.",
+      "zh": "The Surge Mac 7.0 许可模式保持不变。一如既往，拥有有效更新订阅的用户将无需支付额外费用即可获取 7.0 升级。未来，我们还将加快发布节奏，更频繁地推出主要版本。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
