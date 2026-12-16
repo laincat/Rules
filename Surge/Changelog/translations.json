@@ -5441,6 +5441,14 @@
       "zh": "VIF Lockdown uses kernel-enforced reject routes that remain effective even when Surge is not running.",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "This issue has been confirmed to be fixed in the official release of iOS 27.3. (Users on the iOS 27.3 RC version need to update again to the official release version.)",
+      "zh": "Surge 确认，iOS 27.3 正式版已修复此前导致网络扩展意外退出的这个问题。使用 iOS 27.3 RC 的用户仍需更新到正式版。"
+    },
+    {
+      "en": "Surge iOS 6.1.0, which brings the same engine updates as Surge Mac 6.13.0, is still awaiting App Store review due to Apple's holiday review schedule.",
+      "zh": "由于 Apple 假期的审核安排，公告发布时，Surge iOS 6.1.0 仍在等待 App Store 审核。它会带来与 Surge Mac 6.13.0 相同的引擎更新。"
     }
   ]
 }

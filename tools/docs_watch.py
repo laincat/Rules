@@ -14,6 +14,7 @@ from __future__ import annotations
 from collections import Counter
 import datetime
 import html as html_module
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -209,19 +210,67 @@ def _heading_levels(lines: list[str]) -> dict[int, int]:
     return levels
 
 
+class _TelegramText(HTMLParser):
+    """Extract the message body, never a reply preview with the same text class."""
+
+    _VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+
+    def __init__(self, block: str):
+        super().__init__(convert_charrefs=False)
+        self.block = block
+        self.line_starts = [0] + [match.end() for match in re.finditer("\n", block)]
+        self.stack: list[tuple[str, bool, int | None, bool]] = []
+        self.body: str | None = None
+        self.fallback: str | None = None
+
+    def _offset(self) -> int:
+        line, column = self.getpos()
+        return self.line_starts[line - 1] + column
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self._VOID:
+            return
+        classes = set((dict(attrs).get("class") or "").split())
+        quoted = (bool(self.stack and self.stack[-1][1])
+                  or "tgme_widget_message_reply" in classes
+                  or "js-message_reply_text" in classes)
+        main = "js-message_text" in classes
+        start = None
+        if tag == "div" and "tgme_widget_message_text" in classes and not quoted:
+            start = self._offset() + len(self.get_starttag_text())
+        self.stack.append((tag, quoted, start, main))
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            name, _, start, main = self.stack[index]
+            if name != tag:
+                continue
+            del self.stack[index:]
+            if start is not None:
+                value = self.block[start:self._offset()]
+                if main and self.body is None:
+                    self.body = value
+                elif not main and self.fallback is None:
+                    self.fallback = value
+            return
+
+
 def _parse_surge_page(data: bytes) -> list[dict]:
     text = data.decode("utf-8", "replace")
     blocks = re.split(r'data-post="SurgeTestFlightFeed/(\d+)"', text)
     posts: list[dict] = []
     for post_id, block in zip(blocks[1::2], blocks[2::2]):
-        body = re.search(
-            r'(?s)<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>',
-            block,
-        )
+        parser = _TelegramText(block)
+        parser.feed(block)
+        parser.close()
+        body = parser.body if parser.body is not None else parser.fallback
         if not body:
             continue
         date = re.search(r'<time datetime="([^"]+)"', block)
-        message = _telegram_fragment(body.group(1))
+        message = _telegram_fragment(body)
         if not message:
             continue
         posts.append({

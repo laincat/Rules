@@ -65,6 +65,43 @@ class SourceTests(unittest.TestCase):
         )
         self.assertEqual(posts[1]["date"], "2026-10-13")
 
+    def test_surge_reply_uses_current_post_not_preview(self):
+        html = b"""
+        <div data-post="SurgeTestFlightFeed/489">
+          <a class="tgme_widget_message_reply" href="/SurgeTestFlightFeed/478">
+            <div class="tgme_widget_message_text js-message_reply_text">Beta 3 still affected...</div>
+          </a>
+          <div class="tgme_widget_message_text js-message_text"><div>Fixed in the final release.</div><br/>RC users must update.</div>
+          <time datetime="2026-12-15T15:38:00Z"></time>
+        </div>
+        <div data-post="SurgeTestFlightFeed/492">
+          <div class="tgme_widget_message_reply">
+            <div class="tgme_widget_message_text">Mac version is out...</div>
+          </div>
+          <div class="tgme_widget_message_text js-message_text">iOS version awaiting review.</div>
+          <time datetime="2026-12-15T15:47:00Z"></time>
+        </div>
+        """
+        posts = docs_watch._parse_surge_page(html)
+        self.assertEqual(
+            {post["id"]: post["text"] for post in posts},
+            {
+                "489": "Fixed in the final release.\nRC users must update.",
+                "492": "iOS version awaiting review.",
+            },
+        )
+
+    def test_surge_reply_without_body_is_not_the_quoted_message(self):
+        html = b"""
+        <div data-post="SurgeTestFlightFeed/493">
+          <a class="tgme_widget_message_reply" href="/SurgeTestFlightFeed/490">
+            <div class="tgme_widget_message_text js-message_reply_text">Old text</div>
+          </a>
+          <time datetime="2026-12-15T16:00:00Z"></time>
+        </div>
+        """
+        self.assertEqual(docs_watch._parse_surge_page(html), [])
+
     def test_surge_feed_converts_every_bold_section_and_bullet(self):
         # 回归：<br/> 换行必须在 <b> 转换之前，否则一条公告里只有第一个
         # 粗体标题生效，其余小标题退化成正文段落。

@@ -5,7 +5,7 @@
 
 ## [#492](https://t.me/SurgeTestFlightFeed/492) · 2026-12-15
 
-Surge Mac 6.13.0 现已正式发布。本次更新引入了智能策略组 3.0、VIF 锁定功能、全新设计的 Web 仪表盘、增强的 TLS 功能，并对 Surge 引擎进行了多项重大改进。智能策略组 3.0 智能策略组现在更智能、更快速……
+由于 Apple 假期的审核安排，公告发布时，Surge iOS 6.1.0 仍在等待 App Store 审核。它会带来与 Surge Mac 6.13.0 相同的引擎更新。
 
 ## [#491](https://t.me/SurgeTestFlightFeed/491) · 2026-12-15
 
@@ -98,7 +98,7 @@ Surge Mac 和 Surge Dashboard 现已支持日语、韩语和俄语，同时改�
 
 ## [#489](https://t.me/SurgeTestFlightFeed/489) · 2026-12-15
 
-此问题在 iOS 27.3 beta 3 中仍然存在。根据我们的分析，原因是 Network Extension 管理进程 nesessionmanager 因超出自身内存限制而被系统终止，这也导致了 NE 类型的应用被终止……
+Surge 确认，iOS 27.3 正式版已修复此前导致网络扩展意外退出的这个问题。使用 iOS 27.3 RC 的用户仍需更新到正式版。
 
 ## [#488](https://t.me/SurgeTestFlightFeed/488) · 2026-12-12
 
