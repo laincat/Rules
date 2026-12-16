@@ -8,7 +8,7 @@
 
 - 新功能：2 条
 - 修复：6 条
-- 维护：5 条
+- 维护：7 条
 
 ## 新功能
 
@@ -26,6 +26,8 @@
 
 ## 维护
 
+- [3b5380e](https://github.com/MetaCubeX/mihomo/commit/3b5380eaed1d5dd4d34fc1fdac0fe2b7b6d9842f) · 2026-12-16 · 支持在不为 sevenzip 分配每个文件头的情况下打开单个路径
+- [d14c0b3](https://github.com/MetaCubeX/mihomo/commit/d14c0b3d67a8a42c044af1a86b0911ec4b910d5f) · 2026-12-16 · 避免构建和排序 7-Zip 的整个文件系统索引
 - [92395ca](https://github.com/MetaCubeX/mihomo/commit/92395ca6da4ead7f133416479b3dd70b232698b7) · 2026-12-15 · 更新 lz4
 - [57233cc](https://github.com/MetaCubeX/mihomo/commit/57233cc1fcbe27d0ac0f06c3c57fc9c454818fc2) · 2026-12-14 · 为 RESTful API 的组延迟测试添加支持，以保留固定选择 (#3626)
 - [1ca3a68](https://github.com/MetaCubeX/mihomo/commit/1ca3a6883318af3d95b34a1ef2c1b63970a56bac) · 2026-12-14 · 更新 mieru 版本 (#3638)

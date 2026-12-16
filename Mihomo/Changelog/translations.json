@@ -671,6 +671,18 @@
       "zh": "修复：在 macOS 上回退使用 KERN_PROCARGS2 获取进程路径 (#3630)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: avoids building and sorting sevenzip's entire filesystem index",
+      "zh": "chore：避免构建和排序 7-Zip 的整个文件系统索引",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: support open one path without allocating every file header for sevenzip",
+      "zh": "chore: 支持在不为 sevenzip 分配每个文件头的情况下打开单个路径",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
