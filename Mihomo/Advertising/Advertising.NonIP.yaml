@@ -1,8 +1,8 @@
 # 去广告 · non_ip
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-17 23:32:46 (UTC+8)
+# 构建时间: 2026-12-18 05:47:11 (UTC+8)
 # 上游来源: skk-shards + cats-mihomo + awa-surge
-# 规则条数: 788
+# 规则条数: 789
 # 处置策略: REJECT
 # 关键词/通配等非 IP 规则，不触发 DNS 解析
 # 引用方式: behavior: classical  （payload 语法随 behavior 变，写错会静默失效）
@@ -293,6 +293,7 @@ payload:
   - DOMAIN-WILDCARD,browser-intake-*-datadoghq.com
   - DOMAIN-WILDCARD,c*hit.zerkalo.io
   - DOMAIN-WILDCARD,cas.*.criteo.com
+  - DOMAIN-WILDCARD,ccm*.hamburg-magazin.de
   - DOMAIN-WILDCARD,cdn-*.gravityfield.ai
   - DOMAIN-WILDCARD,cdn-adn-*.rayjump.com
   - DOMAIN-WILDCARD,ce-global-track-*.amazonaws.com
