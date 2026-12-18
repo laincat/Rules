@@ -57,7 +57,7 @@ dns:
   fake-ip-range: "198.18.0.1/16"
   respect-rules: true
   default-nameserver: [system, "223.5.5.5", "223.6.6.6", "119.29.29.29"]
-  nameserver: ["https://doh.pub/dns-query", "https://dns.alidns.com/dns-query", "quic://dns.alidns.com:784"]
+  nameserver: ["https://doh.pub/dns-query", "https://dns.alidns.com/dns-query", "quic://dns.alidns.com:853"]
   nameserver-policy:
     "*.node.daacc.org": "https://ddhjiadji6959dadaa.daacc.org/dns-query"
     "*.484845845.xyz": "https://ddhjiadji6959dadaa.daacc.org/dns-query"
@@ -102,6 +102,7 @@ px: &px { type: http, interval: 3600, proxy: "🎯 节点选择", health-check: 
 # 规则集 provider 基础参数（单行 {}）
 rs_mrs: &rs_mrs { type: http, format: mrs, interval: 43200 }
 rs_yaml: &rs_yaml { type: http, format: yaml, interval: 43200 }
+rs_text: &rs_text { type: http, format: text, interval: 43200 }
 
 # 代理组基础参数锚点（单行 {}）
 g_select: &g_select { type: select, url: "https://www.gstatic.com/generate_204", include-all: true }
@@ -187,35 +188,35 @@ rule-providers:
 
   # Sukka
   # 常见静态 CDN
-  cdn_domainset: { <<: *rs_yaml, behavior: domain, url: "https://ruleset.skk.moe/Clash/domainset/cdn.txt", path: "./ruleset/Sukka/cdn_domainset.txt" }
-  cdn_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/cdn.txt", path: "./ruleset/Sukka/cdn_non_ip.txt" }
+  cdn_domainset: { <<: *rs_text, behavior: domain, url: "https://ruleset.skk.moe/Clash/domainset/cdn.txt", path: "./ruleset/Sukka/cdn_domainset.txt" }
+  cdn_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/cdn.txt", path: "./ruleset/Sukka/cdn_non_ip.txt" }
   # 流媒体
-  stream_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/stream.txt", path: "./ruleset/Sukka/stream_non_ip.txt" }
-  stream_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/ip/stream.txt", path: "./ruleset/Sukka/stream_ip.txt" }
+  stream_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/stream.txt", path: "./ruleset/Sukka/stream_non_ip.txt" }
+  stream_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/ip/stream.txt", path: "./ruleset/Sukka/stream_ip.txt" }
   # Apple CDN
-  apple_cdn: { <<: *rs_yaml, behavior: domain, url: "https://ruleset.skk.moe/Clash/domainset/apple_cdn.txt", path: "./ruleset/Sukka/apple_cdn.txt" }
+  apple_cdn: { <<: *rs_text, behavior: domain, url: "https://ruleset.skk.moe/Clash/domainset/apple_cdn.txt", path: "./ruleset/Sukka/apple_cdn.txt" }
   # Apple Service
-  apple_services: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/apple_services.txt", path: "./ruleset/Sukka/apple_services.txt" }
+  apple_services: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/apple_services.txt", path: "./ruleset/Sukka/apple_services.txt" }
   # Apple CN
-  apple_cn_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/apple_cn.txt", path: "./ruleset/Sukka/apple_cn_non_ip.txt" }
+  apple_cn_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/apple_cn.txt", path: "./ruleset/Sukka/apple_cn_non_ip.txt" }
   # Microsoft CDN
-  microsoft_cdn_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/microsoft_cdn.txt", path: "./ruleset/Sukka/microsoft_cdn_non_ip.txt" }
+  microsoft_cdn_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/microsoft_cdn.txt", path: "./ruleset/Sukka/microsoft_cdn_non_ip.txt" }
   # Microsoft
-  microsoft_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/microsoft.txt", path: "./ruleset/Sukka/microsoft_non_ip.txt" }
+  microsoft_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/microsoft.txt", path: "./ruleset/Sukka/microsoft_non_ip.txt" }
   # 软件更新、操作系统等大文件下载
-  download_domainset: { <<: *rs_yaml, behavior: domain, url: "https://ruleset.skk.moe/Clash/domainset/download.txt", path: "./ruleset/Sukka/download_domainset.txt" }
-  download_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/download.txt", path: "./ruleset/Sukka/download_non_ip.txt" }
+  download_domainset: { <<: *rs_text, behavior: domain, url: "https://ruleset.skk.moe/Clash/domainset/download.txt", path: "./ruleset/Sukka/download_domainset.txt" }
+  download_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/download.txt", path: "./ruleset/Sukka/download_non_ip.txt" }
   # 内网域名和局域网 IP
-  lan_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/lan.txt", path: "./ruleset/Sukka/lan_non_ip.txt" }
-  lan_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/ip/lan.txt", path: "./ruleset/Sukka/lan_ip.txt" }
+  lan_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/lan.txt", path: "./ruleset/Sukka/lan_non_ip.txt" }
+  lan_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/ip/lan.txt", path: "./ruleset/Sukka/lan_ip.txt" }
   # 中国大陆常见服务
-  domestic_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/domestic.txt", path: "./ruleset/Sukka/domestic_non_ip.txt" }
-  domestic_cdn_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/domestic_cdn.txt", path: "./ruleset/Sukka/domestic_cdn_non_ip.txt" }
-  domestic_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/ip/domestic.txt", path: "./ruleset/Sukka/domestic_ip.txt" }
+  domestic_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/domestic.txt", path: "./ruleset/Sukka/domestic_non_ip.txt" }
+  domestic_cdn_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/domestic_cdn.txt", path: "./ruleset/Sukka/domestic_cdn_non_ip.txt" }
+  domestic_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/ip/domestic.txt", path: "./ruleset/Sukka/domestic_ip.txt" }
   # 需直连的服务
-  direct_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/direct.txt", path: "./ruleset/Sukka/direct_non_ip.txt" }
+  direct_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/direct.txt", path: "./ruleset/Sukka/direct_non_ip.txt" }
   # 其他国家和地区常见服务
-  global_non_ip: { <<: *rs_yaml, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/global.txt", path: "./ruleset/Sukka/global_non_ip.txt" }
+  global_non_ip: { <<: *rs_text, behavior: classical, url: "https://ruleset.skk.moe/Clash/non_ip/global.txt", path: "./ruleset/Sukka/global_non_ip.txt" }
 
 # ════════════════════════════════════════════════════════════════════════
 # 路由规则（单行 []，写法四）

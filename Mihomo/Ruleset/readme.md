@@ -1,7 +1,7 @@
 # Mihomo · Ruleset 目录
 
 > `AI` / `Ozon` 两套由 `tools/gen_rulesets.py` 自动生成
->（GitHub Actions `gen-rulesets.yml` 每日运行），**请勿手改**；
+>（GitHub Actions `gen-rulesets.yml` 每小时检查），请勿手改。
 > `Special` / `Comics` 为手工维护。
 >
 > 自动生成的两套均为**双文件**：`<Name>.mrs`（域名 trie，`behavior: domain`）
@@ -12,13 +12,13 @@
 | 文件 | behavior | 内容 | 建议策略 |
 |---|---|---|---|
 | `Special.yaml` | classical | 手动置顶的特殊条目（游戏下载、Cindy 端点、国内白名单等，24 条） | `Proxy` |
-| `Ozon.mrs` | domain | Ozon 电商域名（46 条） | `nProxy` |
-| `Ozon.Extra.yaml` | classical | Ozon 补充（DOMAIN-KEYWORD + 自有 ASN 网段，14 条） | `nProxy` |
-| `AI.mrs` | domain | AI 服务域名（698 条） | `Proxy` |
-| `AI.Extra.yaml` | classical | AI 补充（DOMAIN-KEYWORD + 出口 IP，429 条） | `Proxy` |
+| `Ozon.mrs` | domain | Ozon 电商域名 | `nProxy` |
+| `Ozon.Extra.yaml` | classical | 关键词和 RIPEstat 宣告前缀 | `nProxy` |
+| `AI.mrs` | domain | AI 服务域名 | `Proxy` |
+| `AI.Extra.yaml` | classical | 关键词、通配、出口 IP 与组合条件 | `Proxy` |
 | `Comics.yaml` | classical | 漫画站（22 条） | `REJECT` 或 `Proxy` |
 
-> 原先表格里的 `ClashMi-SideStore.yaml` 已不在仓库中，本行随本次核对删除。
+当前条目数见 [Release 下载表](https://github.com/laincat/Rules/releases/latest)，来源见[过滤说明](../../docs/maintenance/sources.md)。
 
 ## Cindy 端点
 
@@ -76,7 +76,7 @@ rules:
 ```yaml
 rules:
   # 1 · 拦截类 —— REJECT 越早越好，被拦请求不消耗后续任何规则
-  #    去广告双文件: mrs (域名 trie) 在前, Extra (关键词) 紧随
+  #    以下用两个域名分片示意，完整的六分片顺序见 Advertising 目录
   - RULE-SET,adblock,REJECT
   - RULE-SET,adblock-extra,REJECT
 
@@ -91,7 +91,7 @@ rules:
   - RULE-SET,ozon-extra,nProxy
   - RULE-SET,ai,Proxy
   - RULE-SET,ai-extra,Proxy
-  - RULE-SET,comic,Proxy
+  - RULE-SET,comics,Proxy
 
   # 5 · 大而全的通用集合 —— 垂直规则之后，兜住剩余的国内外知名服务
   #    （geosite / Rule Provider 形式的通用集合按需挂载）

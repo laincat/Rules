@@ -209,7 +209,7 @@ class SourceCacheTests(unittest.TestCase):
         process.poll.side_effect = [None, 1]
         def start(command, **kwargs):
             directory = Path(command[2])
-            (directory / 'clash.txt').write_text(fresh_clash)
+            (directory / 'clash.txt').write_bytes(fresh_clash.encode())
             kwargs['stdout'].write('loon download: EOF\n')
             return process
         response = io.BytesIO(json.dumps({'providers': {
@@ -237,6 +237,32 @@ class SourceCacheTests(unittest.TestCase):
         self.assertEqual(cache.sources[rules.SRC_KELEE_AI]['status'], 'unavailable')
         self.assertEqual(cache.sources[rules.SRC_KELEE_LOON_AI]['status'], 'unavailable')
         process.terminate.assert_called_once()
+
+    def test_concurrent_commits_never_share_a_staging_path(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier, local
+        import os
+        barrier = Barrier(2)
+        thread = local()
+        replace = os.replace
+
+        def overlap(src, dst):
+            if not getattr(thread, 'started', False):
+                thread.started = True
+                barrier.wait(timeout=10)
+            replace(src, dst)
+
+        def publish(data):
+            cache = SourceCache(self.cache_dir)
+            cache.get(URL, lambda: data)
+            cache.commit()
+
+        values = (GOOD, GOOD * 2)
+        with patch('source_cache.os.replace', side_effect=overlap), ThreadPoolExecutor(2) as pool:
+            list(pool.map(publish, values))
+        cache = SourceCache(self.cache_dir)
+        self.assertIn(cache.get(URL, offline), values)
+        self.assertEqual(list(self.cache_dir.iterdir()), [cache.path(URL)])
 
     def test_public_error_omits_private_runner_paths(self):
         for error in [FileNotFoundError(2, 'No such file', '/home/runner/cache'),

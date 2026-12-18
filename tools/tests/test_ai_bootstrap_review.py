@@ -36,7 +36,7 @@ class BootstrapReviewTests(unittest.TestCase):
         self.ozon.exact.add('fresh-ozon.example.com')
         self.stack.enter_context(patch.object(rules, 'build_ozon', return_value=self.ozon))
         shards = {shard.key: self.ozon for shard in rules.SKK_ADS_SHARDS}
-        self.stack.enter_context(patch.object(rules, 'build_ads', return_value=shards))
+        self.stack.enter_context(patch.object(rules, 'build_ads', return_value=(shards, shards)))
         def compile_fake(mihomo, name, text, destination):
             self.compiled.append(name)
             destination.write_bytes(('fresh binary ' + name).encode())
@@ -100,6 +100,22 @@ class BootstrapReviewTests(unittest.TestCase):
         self.assertIn('AI', self.compiled)
         self.assertIn('fresh-ozon.example.com', (rules.SURGE_OUT / 'AI.list').read_text())
         self.assertEqual(self.cache.report(True)['components'], [])
+
+    def test_last_compiler_failure_preserves_all_previous_outputs(self):
+        for name, data in self.assets.items():
+            self.ai_path(name).write_bytes(data)
+        before = {p: p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
+
+        def compile_until_last(mihomo, name, text, destination):
+            if name == 'Advertising.RejectExtra':
+                raise RuntimeError('compiler failed')
+            destination.write_bytes(b'new binary')
+
+        with patch.object(rules, 'build_ai', return_value=self.ozon), \
+                patch.object(rules, 'convert_mrs', side_effect=compile_until_last):
+            with self.assertRaisesRegex(RuntimeError, 'compiler failed'):
+                rules.generate(self.args)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob('*') if p.is_file()})
 
     def test_native_kelee_failure_preserves_source_unavailable_type(self):
         process = MagicMock()

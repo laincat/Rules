@@ -2,8 +2,6 @@ name: 生成规则集（Ozon / AI / 去广告）
 
 # 每小时抓上游、重算规则集，有变化就自动提交、滚动发布 Release。
 # CNB 镜像同步由独立的 sync-cnb.yml 负责，任何 main 提交都会触发。
-# 与 docs-watch.yml 的分工: 那边只回答「上游变了没有」（开 issue 等人判断）,
-# 这边数据是纯机械合并（去重/清洗），变化本身就是可接受的结果，所以直接提交。
 
 on:
   schedule:
@@ -28,7 +26,6 @@ on:
       - "tools/gen_diff.py"
       - "tools/release_snapshot.py"
       - "tools/release_table.py"
-      - "tools/gen_diff_chart.py"
       - ".github/workflows/gen-rulesets.yml"
       # 手工维护的规则文件与模块也要触发重新发布：发布步骤按 `git ls-files`
       # 复制附件，只靠每小时 cron 的话，手改 Special / Comics / 模块要等最多一小时
@@ -60,7 +57,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0          # 算 diff 需要上一版历史
 
       - name: 清除上轮状态（禁止把旧报告当作本轮结果）
         run: rm -f source-status.json source-status.md
@@ -88,8 +84,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if python tools/published_ai.py .source-cache > "$RUNNER_TEMP/previous-publication.log" 2>&1; then
+            cat "$RUNNER_TEMP/previous-publication.log"
+            exit 0
+          fi
           baseline=$(mktemp -d "$RUNNER_TEMP/previous-publication.XXXXXX")
-          if python tools/release_snapshot.py fetch "$baseline" > "$RUNNER_TEMP/previous-publication.log" 2>&1; then
+          if python tools/release_snapshot.py fetch "$baseline" >> "$RUNNER_TEMP/previous-publication.log" 2>&1; then
             cat "$RUNNER_TEMP/previous-publication.log"
             echo "path=$baseline" >> "$GITHUB_OUTPUT"
           else
@@ -143,7 +143,6 @@ jobs:
         run: |
           set -euxo pipefail
           python tools/gen_diff.py --pre HEAD --out diff.json --md DIFF.md
-          # 差异直接写进下方 release 的说明文字，不再依赖 diff.svg 附件。
 
       - name: 摘要
         shell: bash
@@ -305,6 +304,14 @@ jobs:
           exists=false
           if gh release view "$TAG" >/dev/null 2>&1; then exists=true; fi
 
+          release_json="$RUNNER_TEMP/release-before.json"
+          if [ "$exists" = "true" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > "$release_json"
+          else
+            echo '{"assets":[]}' > "$release_json"
+          fi
+          jq -e '(.assets | type) == "array"' "$release_json" >/dev/null
+
           # 清理当前产物清单之外的所有旧附件：分片重构、改名或删除后，
           # latest/download/<旧名> 不允许再返回已过期内容。
           if [ "$exists" = "true" ]; then
@@ -315,18 +322,10 @@ jobs:
                 gh release delete-asset "$TAG" "$stale" --yes
                 echo "已删除过期附件 $stale"
               fi
-            done < <(gh release view "$TAG" --json assets --jq '.assets[].name')
+            done < <(jq -r '.assets[].name' "$release_json")
           fi
 
-          # 逐个比对已有附件 digest，只上传内容变了的（GitHub 用 sha256 比对，
-          # 内容不变时不产生新附件、不换新下载链接）。
-          release_json="$RUNNER_TEMP/release-before.json"
-          if [ "$exists" = "true" ]; then
-            gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > "$release_json"
-          else
-            echo '{"assets":[]}' > "$release_json"
-          fi
-          jq -e '(.assets | type) == "array"' "$release_json" >/dev/null
+          # 清理旧附件和比较摘要共用同一次读取。
           digest() {
             jq -r --arg name "$1" '[.assets[] | select(.name==$name) | (.digest // "")] | first // ""' "$release_json" | sed 's|^sha256:||'
           }

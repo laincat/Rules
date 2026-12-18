@@ -50,20 +50,25 @@ class SourceStatusTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/gen-rulesets.yml').read_text()
         section = workflow.split('        id: baseline\n', 1)[1].split('      - name: 生成规则集', 1)[0]
         script = '\n'.join(line[10:] for line in section.split('        run: |\n', 1)[1].splitlines())
-        for status in (0, 1):
+        for cached, status in ((True, 0), (False, 0), (False, 1)):
             with tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 binary = root / 'bin'
                 binary.mkdir()
                 python = binary / 'python'
-                python.write_text('#!/bin/sh\necho simulated-fetch\nexit ' + str(status) + '\n')
+                python.write_text(
+                    '#!/bin/sh\nif [ "$1" = tools/published_ai.py ]; then exit '
+                    + str(int(not cached)) + '\nfi\necho simulated-fetch\nexit ' + str(status) + '\n',
+                    newline='\n')
                 python.chmod(0o755)
                 output, summary = root / 'output', root / 'summary'
                 output.touch(); summary.touch()
                 env = dict(os.environ, PATH=str(binary) + ':' + os.environ['PATH'], RUNNER_TEMP=tmp,
                            GITHUB_OUTPUT=str(output), GITHUB_STEP_SUMMARY=str(summary))
                 subprocess.run(['bash', '-c', script], env=env, check=True, capture_output=True)
-                self.assertEqual('path=' in output.read_text(), status == 0)
+                log = (root / 'previous-publication.log').read_text()
+                self.assertEqual('simulated-fetch' in log, not cached)
+                self.assertEqual('path=' in output.read_text(), not cached and status == 0)
                 if status:
                     self.assertIn('已禁用整组 AI 基线回退', summary.read_text())
 

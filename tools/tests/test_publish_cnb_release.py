@@ -23,9 +23,9 @@ class StaleAssetCleanupTests(unittest.TestCase):
             def fake_delete(endpoint, slug, release_id, asset_id, name, token):
                 deleted.append((name, asset_id))
 
-            with patch.object(cnb, "release_assets", return_value=existing), \
-                    patch.object(cnb, "get_release_by_tag",
-                                 return_value={"id": "77", "assets": []}), \
+            assets = [dict(asset, name=name) for name, asset in existing.items()]
+            with patch.object(cnb, "get_release_by_tag",
+                              return_value={"id": "77", "assets": assets}), \
                     patch.object(cnb, "upload_asset"), \
                     patch.object(cnb, "verify_published", return_value=[]), \
                     patch.object(cnb, "delete_asset", side_effect=fake_delete):
@@ -63,6 +63,23 @@ class ReleaseDescriptionTests(unittest.TestCase):
               "所以下面的地址永远指向最新一版。\n\n固定下载地址：\n\n"
               f"- `{BASE}/Removed.sgmodule`\n")
 
+    def test_unchanged_attachments_still_verify_the_public_bytes(self):
+        import hashlib
+        import io
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'AI.list'
+            path.write_bytes(b'expected')
+            asset = {'name': path.name, 'hash_value': hashlib.sha256(b'expected').hexdigest()}
+            release = {'id': '77', 'assets': [asset], 'body': 'human note'}
+            with patch.object(cnb, 'get_release_by_tag', return_value=release) as lookup, \
+                    patch.object(cnb, 'upload_asset') as upload, \
+                    patch.object(cnb.urllib.request, 'urlopen', return_value=io.BytesIO(b'stale')), \
+                    patch.object(sys, 'argv', ['publish', '--files', str(path), '--slug',
+                                               'laincat/Rules', '--token', 'test-token']):
+                self.assertEqual(cnb.main(), 1)
+            upload.assert_not_called()
+            lookup.assert_called_once()
+
     def test_legacy_description_only(self):
         self.assertTrue(cnb.is_legacy_generated_body(self.LEGACY, "latest", self.BASE))
         self.assertFalse(cnb.is_legacy_generated_body(self.LEGACY + "\nMaintainer note.",
@@ -82,12 +99,11 @@ class ReleaseDescriptionTests(unittest.TestCase):
             for name in ("source-status.json", cnb.MANIFEST):
                 (stage / name).write_text(name, encoding="utf-8")
             wanted = {"source-status.json", cnb.MANIFEST}
-            current = {"id": "77", "body": self.LEGACY}
+            current = {"id": "77", "body": self.LEGACY,
+                       "assets": [{"name": "Removed.sgmodule", "id": "2"}]}
             after = {"id": "77", "body": cnb.default_release_body("latest", self.BASE, wanted)}
             actions = []
-            with patch.object(cnb, "release_assets",
-                              return_value={"Removed.sgmodule": {"id": "2"}}), \
-                    patch.object(cnb, "get_release_by_tag", side_effect=[current, current, after]), \
+            with patch.object(cnb, "get_release_by_tag", side_effect=[current, current, after]), \
                     patch.object(cnb, "upload_asset", side_effect=lambda *a: actions.append(a[3])), \
                     patch.object(cnb, "delete_asset", side_effect=lambda *a: actions.append("delete")), \
                     patch.object(cnb, "verify_published", side_effect=lambda *a: actions.append("verify") or []), \

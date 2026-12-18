@@ -54,6 +54,27 @@ class PublishedAITests(unittest.TestCase):
         with patch.object(published_ai.subprocess, 'run', side_effect=self.convert):
             return published_ai.load_published_ai(self.snapshot, self.mihomo)
 
+    def test_preflight_requires_all_ai_inputs_and_rechecks_semantics(self):
+        import gen_rulesets as rules
+        from source_cache import SourceCache, SourceValidationError
+
+        cache = SourceCache(self.root / 'cache')
+        data = ''.join(f'DOMAIN,a{i}.example.org\n' for i in range(101)).encode()
+        cache.get(rules.SRC_METACUBEX_AI, lambda: data)
+        cache.commit()
+        with self.assertRaises(FileNotFoundError):
+            published_ai.check_ai_cache(cache.directory)
+        with patch.object(rules, 'AI_SOURCE_URLS', (rules.SRC_METACUBEX_AI,)):
+            published_ai.check_ai_cache(cache.directory)
+            bad = SourceCache(cache.directory)
+            bad.get(rules.SRC_METACUBEX_AI, lambda: b'DOMAIN,truncated.example.org\n')
+            bad.commit()
+            with self.assertRaises(SourceValidationError):
+                published_ai.check_ai_cache(cache.directory)
+            bad.path(rules.SRC_METACUBEX_AI).write_bytes(b'{}')
+            with self.assertRaises((ValueError, KeyError)):
+                published_ai.check_ai_cache(cache.directory)
+
     def test_complete_snapshot_returns_original_bytes_and_provenance(self):
         files, metadata = self.load()
         self.assertEqual(files, {name: self.assets[name] for name in published_ai.AI_FILES})

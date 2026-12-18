@@ -1,7 +1,7 @@
 # Surge · Ruleset 目录
 
 > `Advertising` / `AI` / `Ozon` 三套由 `tools/gen_rulesets.py` 自动生成
->（GitHub Actions `gen-rulesets.yml` 每日运行），**请勿手改**；
+>（GitHub Actions `gen-rulesets.yml` 每小时检查），请勿手改。
 > `Special` / `Custom` / `Comics` / `Japan` 为手工维护。
 >
 > 自动生成的 `AI` / `Ozon` 为**双文件**：`<Name>.list`（纯域名，走 `DOMAIN-SET`）
@@ -14,12 +14,14 @@
 |---|---|---|
 | `Special.list` | 手动置顶的特殊条目（游戏下载加速、Cindy 端点、国内白名单等，24 条） | `nProxy` |
 | `Custom.list` | 手动自定义（Mastodon、Steam 下载分流等，4 条） | `Proxy` |
-| `Ozon.list` | Ozon 电商域名（46 条：静态基线 + russia portal 动态解析） | `nProxy` |
-| `Ozon.Extra.list` | Ozon 补充（DOMAIN-KEYWORD + 自有 ASN 网段，14 条） | `nProxy` |
-| `AI.list` | AI 服务域名（OpenAI / Claude / Gemini / Copilot…，698 条） | `Speed-US` |
-| `AI.Extra.list` | AI 补充（DOMAIN-KEYWORD + 出口 IP，429 条） | `Speed-US` |
+| `Ozon.list` | Ozon 电商域名，含静态基线和 iplist 域名 | `nProxy` |
+| `Ozon.Extra.list` | 关键词和 RIPEstat 宣告前缀 | `nProxy` |
+| `AI.list` | AI 服务域名，含 OpenAI、Claude、Gemini 和 Copilot | `Speed-US` |
+| `AI.Extra.list` | 关键词、通配、出口 IP 与组合条件 | `Speed-US` |
 | `Comics.list` | 漫画站（22 条） | `Proxy` |
 | `Japan.list` | 日本站点的 DLSite / DMM 等（34 条） | `Speed-JP` |
+
+当前条目数见 [Release 下载表](https://github.com/laincat/Rules/releases/latest)，来源见[过滤说明](../../docs/maintenance/sources.md)。
 
 ## Cindy 端点
 

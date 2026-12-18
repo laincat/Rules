@@ -25,7 +25,13 @@
 
 > 仓库的 `config.yaml` 是 LAN 示例，不建议原样运行。它会在所有 IPv4 接口监听管理端口和 DNS，且控制接口口令默认没有启用。只在本机使用管理接口时，设置 `external-controller: 127.0.0.1:9090`；需要远程管理时，先设置强 `secret` 并限制防火墙来源。LAN DNS 和代理的监听范围按需独立配置。
 
-本目录混合两种格式：Advertising.Reject / RejectExtra、AI / Ozon 主文件 `.mrs` 使用 **`behavior: domain`、`format: mrs`**；其余完整规则行 `.yaml` 使用 **`behavior: classical`、`format: yaml`**。不可混用。下面以 Special 的 classical 文件为例：
+本仓库提供的 Advertising.Reject、RejectExtra、AI 和 Ozon 域名主文件使用 `behavior: domain` 和 `format: mrs`。其他规则文件使用 `behavior: classical` 和 `format: yaml`。
+
+[示例配置](config.yaml)还引用 SKK 的 `.txt` 文件。它们每行一条规则，没有 YAML 的 `payload` 键，须使用 `format: text`。其中 `domainset` 目录使用 `behavior: domain`，`non_ip` 和 `ip` 目录使用 `behavior: classical`。检查配置后还要确认每个 provider 的 `ruleCount` 大于零。
+
+示例的阿里公共 DNS 使用 `quic://dns.alidns.com:853`。[阿里云](https://help.aliyun.com/zh/dns/httpdns-what-is-mobile-resolution-httpdns)支持 DoQ，[RFC 9250](https://www.rfc-editor.org/rfc/rfc9250.html#section-4.1.1)规定默认端口为 UDP 853。检查时可在隔离配置中单独测试 DoQ。两条 DoH 也能应答，整组查询成功无法证明每一条上游可用。
+
+以下是 Special 的引用示例。
 
 ```yaml
 rule-providers:
@@ -59,16 +65,7 @@ Ozon 与 AI 是自动生成的双文件规则集（.mrs 主 + .yaml 补充），
 新：https://raw.githubusercontent.com/laincat/Rules/main/Mihomo/Ruleset/Special.yaml
 ```
 
-> ⚠️ **注意不是立刻 404。** 改名后实测：仓库里 `Clash/` 已不存在，
-> 但 `raw.githubusercontent.com` 仍返回 **200 + 旧的完整内容** ——
-> 那是它 CDN 的缓存（缓存在该服务上通常持续数分钟到数天）。
->
-> 这意味着**旧地址会静默冻结在改名前的快照**：配置看起来一切正常，
-> 规则却不再更新。比直接报 404 更难察觉 —— 请主动改地址，
-> 不要等它报错。
-
-改名的原因：项目本身早已叫 mihomo，`Clash` 是历史遗留叫法，
-继续用容易和原版 Clash（已停止维护、配置语法不同）混淆。
+改名后旧路径曾短暂返回 CDN 缓存，2026-12-18 复查示例中的旧路径返回 404。请直接更新到 `Mihomo/` 路径。
 
 
 ## Docker / 本机部署边界
