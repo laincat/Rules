@@ -29,6 +29,8 @@
 
 [示例配置](config.yaml)还引用 SKK 的 `.txt` 文件。它们每行一条规则，没有 YAML 的 `payload` 键，须使用 `format: text`。其中 `domainset` 目录使用 `behavior: domain`，`non_ip` 和 `ip` 目录使用 `behavior: classical`。检查配置后还要确认每个 provider 的 `ruleCount` 大于零。
 
+示例的阿里公共 DNS 使用 `quic://dns.alidns.com:853`。[阿里云](https://help.aliyun.com/zh/dns/httpdns-what-is-mobile-resolution-httpdns)支持 DoQ，[RFC 9250](https://www.rfc-editor.org/rfc/rfc9250.html#section-4.1.1)规定默认端口为 UDP 853。检查时可在隔离配置中单独测试 DoQ。两条 DoH 也能应答，整组查询成功无法证明每一条上游可用。
+
 以下是 Special 的引用示例。
 
 ```yaml

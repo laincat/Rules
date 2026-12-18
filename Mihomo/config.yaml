@@ -57,7 +57,7 @@ dns:
   fake-ip-range: "198.18.0.1/16"
   respect-rules: true
   default-nameserver: [system, "223.5.5.5", "223.6.6.6", "119.29.29.29"]
-  nameserver: ["https://doh.pub/dns-query", "https://dns.alidns.com/dns-query", "quic://dns.alidns.com:784"]
+  nameserver: ["https://doh.pub/dns-query", "https://dns.alidns.com/dns-query", "quic://dns.alidns.com:853"]
   nameserver-policy:
     "*.node.daacc.org": "https://ddhjiadji6959dadaa.daacc.org/dns-query"
     "*.484845845.xyz": "https://ddhjiadji6959dadaa.daacc.org/dns-query"
