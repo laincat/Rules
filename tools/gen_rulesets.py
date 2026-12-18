@@ -19,7 +19,7 @@
        + Kelee Clash AI 域名 + Loon AI 中已核验的共享云域名 AND 规则
        + viewer12/OverseasAI.list（聚合上游，覆盖新服务、AI IDE、GPU 云与云厂商 AI 基础设施）
   Ozon = 本文件维护的静态域名基线（含中国卖家新域名 ozonru.cn）
-       + russia.iplist.opencck.org 的 ozon.ru 动态解析（域名取交叉根域，CIDR 全取）
+       + russia.iplist.opencck.org 的 ozon.ru 域名和 RIPEstat 宣告前缀
 
 已弃用的源:
   blackmatrix7 OpenAI.list —— 该文件停在 2025-06-06 不再更新，条目被上述四源完全覆盖
@@ -37,6 +37,8 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
+from functools import lru_cache
 import hashlib
 import ipaddress
 import json
@@ -191,8 +193,6 @@ SKK_ADS_SHARDS = [
 
 ADS_SURGE_TAGS = ["skk-shards"] + ["cats-surge-conf", "awa-surge"]
 ADS_MIHOMO_TAGS = ["skk-shards"] + ["cats-mihomo", "awa-surge"]
-# Cats 官方白名单用于回剔误杀，单独记录（它不贡献规则，只做过滤）
-ADS_ALLOWLIST = SRC_CATS_ALLOW
 
 # 白名单完全采用 SukkaW/Surge 的 PREDEFINED_WHITELIST。
 # 本仓库不再维护自己的 ALWAYS_ALLOW 表，避免双源腐化。
@@ -264,7 +264,8 @@ def _fetch_bytes(url: str, tries: int = 3, timeout: int = 90) -> bytes:
             return data
         except Exception as exc:  # noqa: BLE001
             last = exc
-            time.sleep(2 * (i + 1))
+            if i + 1 < tries:
+                time.sleep(2 * (i + 1))
     raise RuntimeError(f"fetch bytes failed: {url} ({last})")
 
 
@@ -363,8 +364,8 @@ class RuleSet:
                 self.ips.add((name, str(net)))
             elif rtype == "IP-ASN" and len(parts) >= 2 and parts[1].isdigit():
                 self.ips.add(("IP-ASN", parts[1]))
-            elif metacubex_style and is_domain(line.rstrip(".").lower()):
-                self.exact.add(normalize_domain(line))
+            elif metacubex_style and (value := normalize_domain(line)):
+                self.exact.add(value)
             # URL-REGEX / PROCESS-* / 逻辑规则等: 兼容性差或价值低，丢弃
 
     def add_plist_domains(self, data: dict) -> None:
@@ -630,7 +631,7 @@ def build_ai(mihomo: str | None = None) -> RuleSet:
     rs.exact.add("browser-intake-us5-datadoghq.com")
 
     rs.finalize()
-    guard("AI 总条目", len(rs.body_lines()), 120)
+    guard("AI 总条目", rs.unique_count(), 120)
     return rs
 
 
@@ -661,7 +662,7 @@ def build_ozon() -> RuleSet:
             raise RuntimeError(f"iplist 返回异常 CIDR {net!r}: {exc}") from exc
 
     rs.finalize()
-    guard("Ozon 总条目", len(rs.body_lines()), 50)
+    guard("Ozon 总条目", rs.unique_count(), 50)
     return rs
 
 
@@ -758,20 +759,14 @@ def parse_sukka_domainset(text: str, rs: RuleSet) -> int:
             if value:
                 rs.suffix.add(value)
                 n += 1
-        elif normalize_domain(line):
-            rs.exact.add(normalize_domain(line))
+        elif value := normalize_domain(line):
+            rs.exact.add(value)
             n += 1
     return n
 
 
 def parse_skk_shard(text: str, rs: RuleSet) -> int:
-    """解析一个 SKK 分片成品。
-
-    成品是 **RULE-SET 语法**（非 domainset/reject.conf 那种裸域名）——不对：
-    domainset/* 分片才是裸域名（前导 `.` 表后缀），non_ip/* 与 ip/* 是完整
-    规则行。两种语法都要能吃，所以这里统一走 add_classical：它对裸域名行
-    会按 metacubex 语义落进 exact，而前导 `.` 已在下面单独处理。
-    """
+    """SKK 的裸域名和前导点分别表示精确与后缀，其余分片采用完整规则行。"""
     # 返回**唯一条目数**而不是行数：RuleSet 是去重集合，若按行计数，
     # 上游重复刷同一行就能骗过 guard() 的健康下限（真实条目远少于行数）。
     before = rs.unique_count()
@@ -784,7 +779,7 @@ def parse_skk_shard(text: str, rs: RuleSet) -> int:
             if value:
                 rs.suffix.add(value)
             continue
-        if line.startswith(("#", ";", "!")) or "=" in line.split(",")[0]:
+        if line.startswith("!") or "=" in line.partition(",")[0]:
             # 元数据行（`# $ meta_title`）与 [Section] 风格的行不属于规则
             continue
         rs.add_classical(line, metacubex_style=True)
@@ -877,203 +872,135 @@ def parse_skk_whitelist(text: str) -> set[str]:
 LOCAL_ADS_WHITELIST = {"p3-tt.byteimg.com"}
 
 
-def build_ads(platform: str = "surge", mihomo: str | None = None,
-              report: dict | None = None) -> dict[str, RuleSet]:
-    """按 SKK 的分片方案构建去广告规则。
+def build_ads(mihomo: str | None = None, surge_report: dict | None = None,
+              mihomo_report: dict | None = None) -> tuple[dict[str, RuleSet], dict[str, RuleSet]]:
+    """只分开合并两个平台的 Cats 域名增量，其余五个分片共用清洗结果。"""
+    surge = surge_report if surge_report is not None else {}
+    meta = mihomo_report if mihomo_report is not None else {}
+    reports = (surge, meta)
+    for report in reports:
+        report['sources'] = []
 
-    返回 {shard_key: RuleSet}。分层规则：
-      1. 六个 SKK 分片是**骨架**，决定每个分片装什么、怎么处置；
-      2. Cats-Team / AWAvenue 只把 SKK 未覆盖的条目**补进对应分片**，
-         严格沿用 SKK 的分类（域名进 domainset、关键词/通配进 non_ip 等）；
-      3. 所有分片都过一遍同一套保护表与公共后缀清洗。
-    """
-    if platform not in ("surge", "mihomo"):
-        raise ValueError("platform 必须是 surge 或 mihomo")
-    report = report if report is not None else {}
-    report["sources"] = []
+    def source(name, url, targets=reports):
+        payload = fetch_bytes(url) if url == SRC_CATS_MIHOMO_MRS else fetch(url)
+        if SOURCE_CACHE is not None and url in SOURCE_CACHE.parsed:
+            parsed, count = SOURCE_CACHE.parsed.pop(url)
+            digest = SOURCE_CACHE.sources[url]['sha256']
+        else:
+            data = payload if isinstance(payload, bytes) else payload.encode('utf-8')
+            parsed, count = _validate_source_payload(url, data, mihomo)
+            digest = hashlib.sha256(data).hexdigest()
+        for report in targets:
+            report['sources'].append({'name': name, 'url': url, 'sha256': digest, 'accepted': count})
+        return parsed, count
 
-    def source_info(name: str, url: str, payload, accepted: int) -> None:
-        if isinstance(payload, str):
-            payload = payload.encode("utf-8")
-        report["sources"].append({
-            "name": name, "url": url,
-            "sha256": hashlib.sha256(payload).hexdigest(),
-            "accepted": accepted,
-        })
-
-    shards = {shard.key: RuleSet() for shard in SKK_ADS_SHARDS}
-    n_sukka = 0
+    shards = {}
+    skk_domains = set()
     for shard in SKK_ADS_SHARDS:
-        text = fetch(shard.url)
-        n = parse_skk_shard(text, shards[shard.key])
-        source_info("skk-" + shard.key, shard.url, text, n)
-        n_sukka += n
-        guard("skk " + shard.key, n, shard.minimum)
-    guard("sukka reject shards", n_sukka, 100000)
+        rs, _ = source('skk-' + shard.key, shard.url)
+        shards[shard.key] = rs
+        if shard.key != 'ip':
+            skk_domains.update(rs.exact, rs.suffix)
 
-    # 骨架建立后记下 SKK 已覆盖的域名集：Cats / AWA 只补 SKK **没有**的条目。
-    skk_domains: set[str] = set()
-    for shard in SKK_ADS_SHARDS:
-        if shard.key == "ip":
-            continue
-        skk_domains |= shards[shard.key].exact | shards[shard.key].suffix
+    def supplement(target, rules, count):
+        suffix = rules.suffix - skk_domains
+        exact = rules.exact - skk_domains
+        target.suffix.update(suffix)
+        target.exact.update(exact)
+        return {'suffix': len(suffix), 'exact': len(exact),
+                'skk_covered_skipped': count - len(suffix) - len(exact)}
 
-    # ── Cats-Team：只补增量，按 SKK 的分类归位 ──────────────────────────────
-    cats_shard = shards["domainset_extra"]
-    cats_nonip = shards["non_ip"]
+    # 两端共用 Surge 文件里的关键词和通配。域名在白名单过滤及后缀收敛前分流。
+    (cats, keywords, counts), n = source('cats-surge-conf', SRC_CATS_SURGE_CONF, (surge,))
+    shards['non_ip'].keyword.update(keywords.keyword)
+    shards['non_ip'].wildcards.update(cats.wildcards)
+    extra = shards['domainset_extra']
+    other = deepcopy(extra)
+    surge['cats_surge'] = meta['cats_surge'] = counts
+    surge['cats_increment'] = supplement(extra, cats, n)
+    awa, awa_count = source('awa-surge', SRC_AWA_SURGE, (surge,))
+    shards['non_ip'].keyword.update(awa.keyword)
+    surge['awa_increment'] = supplement(extra, awa, awa_count)
+    (allow, special), _ = source('cats-allowlist', SRC_CATS_ALLOW, (surge,))
+    if special:
+        print(f"Cats 白名单含 {len(special)} 条未转换的正则/通配行，详见校验报告", file=sys.stderr)
+    surge['unhandled_allowlist_patterns'] = sorted(special)
+    psl, _ = source('public-suffix-list', SRC_PUBLIC_SUFFIX, (surge,))
+    skk, _ = source('skk-reject-data-source', SRC_SUKKA_REJECT_DATA_SOURCE, (surge,))
 
-    # Cats 的「关键词 / 通配」这类非域名规则只出现在 adrules-surge.conf 里；
-    # mihomo 侧的 domainset / .mrs 是纯域名产物。这两类规则两个平台都支持，
-    # 所以都从 Surge conf 收这一份 —— 否则会出现 Surge 有 414 条通配、
-    # mihomo 只有 15 条的取源不对称缺口，与「同一套分片」的意图相悖。
-    cats_surge = fetch(SRC_CATS_SURGE_CONF)
-    cats_surge_dom, cats_surge_kw = RuleSet(), RuleSet()
-    cats_surge_counts = parse_cats_surge(
-        cats_surge, cats_surge_dom, cats_surge_kw, report)
-    if cats_surge_counts["unsupported"]:
-        raise RuntimeError("Cats Surge 文件含 %d 条未支持规则"
-                           % cats_surge_counts["unsupported"])
-    guard("cats rule types",
-          len(cats_surge_kw.keyword) + len(cats_surge_kw.wildcards)
-          + len(cats_surge_dom.wildcards), 100)
-    cats_nonip.keyword.update(cats_surge_kw.keyword)
-    cats_nonip.wildcards.update(cats_surge_kw.wildcards)
-    cats_nonip.wildcards.update(cats_surge_dom.wildcards)
-
-    if platform == "surge":
-        cats_tmp_dom = cats_surge_dom
-        cats_n = (cats_surge_counts["suffix"] + cats_surge_counts["keyword"]
-                  + cats_surge_counts["wildcard"])
-        guard("cats surge conf", cats_n, 10000)
-        source_info("cats-surge-conf", SRC_CATS_SURGE_CONF, cats_surge, cats_n)
+    if mihomo:
+        domains, n = source('cats-mihomo-mrs', SRC_CATS_MIHOMO_MRS, (meta,))
     else:
-        if mihomo:
-            cats_source = SRC_CATS_MIHOMO_MRS
-            cats_mrs = fetch_bytes(cats_source)
-            cats_mihomo = decode_mrs_domains(mihomo, cats_source, cats_mrs)
-            cats_digest = hashlib.sha256(cats_mrs).hexdigest()
+        domains, n = source('cats-mihomo-domainset', SRC_CATS_MIHOMO_DOMAINSET, (meta,))
+    # 两份报告先列 SKK 和各自的 Cats，再列共用的 AWA 与保护表。
+    meta['sources'].extend(surge['sources'][len(SKK_ADS_SHARDS) + 1:])
+    meta['cats_mihomo'] = {'suffix': len(domains.suffix), 'exact': len(domains.exact)}
+    meta['cats_increment'] = supplement(other, domains, n)
+    meta['awa_increment'] = supplement(other, awa, awa_count)
+    meta['unhandled_allowlist_patterns'] = sorted(special)
+
+    def clean(key, rs, targets):
+        stats = {}
+        if key == 'non_ip_drop':
+            rs.finalize()
         else:
-            # 未提供 mihomo 时仍支持 dry-run：官方 domainset 与 .mrs 主域名同源。
-            cats_source = SRC_CATS_MIHOMO_DOMAINSET
-            cats_mihomo = fetch(cats_source)
-            cats_digest = hashlib.sha256(cats_mihomo.encode("utf-8")).hexdigest()
-        cats_rules = RuleSet()
-        parse_cats_domainset(cats_mihomo, cats_rules)
-        cats_n = len(cats_rules.suffix) + len(cats_rules.exact)
-        guard("cats mihomo", cats_n, 10000)
-        report["sources"].append({
-            "name": "cats-mihomo-mrs" if mihomo else "cats-mihomo-domainset",
-            "url": cats_source, "sha256": cats_digest, "accepted": cats_n,
-        })
-        cats_tmp_dom = cats_rules
-        report["cats_mihomo"] = {"suffix": len(cats_rules.suffix),
-                                 "exact": len(cats_rules.exact)}
+            whitelist = skk | LOCAL_ADS_WHITELIST if key.startswith('domainset') else set()
+            filter_ads_domains(rs, allow, psl, stats, whitelist)
+            filter_ads_keywords(rs, allow, stats, whitelist)
+            filter_ads_wildcards(rs, allow, stats, whitelist)
+        guard(f'ads shard {key}', rs.unique_count(), 2)
+        for report in targets:
+            if stats.get('samples'):
+                report.setdefault('samples', {})[key] = stats['samples']
+            report.setdefault('shard_counts', {})[key] = {
+                'suffix': len(rs.suffix), 'exact': len(rs.exact), 'keyword': len(rs.keyword),
+                'wildcard': len(rs.wildcards), 'ip': len(rs.ips),
+            }
+            for bucket, value in stats.get('removed', {}).items():
+                removed = report.setdefault('removed', {})
+                removed[bucket] = removed.get(bucket, 0) + value
 
-    # 域名增量：SKK 未覆盖的才进补充分片
-    inc_suffix = {s for s in cats_tmp_dom.suffix if s not in skk_domains}
-    inc_exact = {d for d in cats_tmp_dom.exact if d not in skk_domains}
-    cats_shard.suffix.update(inc_suffix)
-    cats_shard.exact.update(inc_exact)
-    report["cats_increment"] = {"suffix": len(inc_suffix), "exact": len(inc_exact),
-                                "skk_covered_skipped": cats_n - len(inc_suffix) - len(inc_exact)}
-
-    # ── AWAvenue：同样只补 SKK 缺失 ───────────────────────────────────────
-    awa = fetch(SRC_AWA_SURGE)
-    awa_rules = RuleSet()
-    awa_rules.add_classical(awa)
-    awa_n = len(awa_rules.exact) + len(awa_rules.suffix) + len(awa_rules.keyword)
-    guard("awavenue parsed rules", awa_n, 500)
-    source_info("awa-surge", SRC_AWA_SURGE, awa, awa_n)
-    awa_inc_suffix = {s for s in awa_rules.suffix if s not in skk_domains}
-    awa_inc_exact = {d for d in awa_rules.exact if d not in skk_domains}
-    cats_shard.suffix.update(awa_inc_suffix)
-    cats_shard.exact.update(awa_inc_exact)
-    cats_nonip.keyword.update(
-        {k for k in awa_rules.keyword if k not in cats_nonip.keyword})
-    report["awa_increment"] = {
-        "suffix": len(awa_inc_suffix), "exact": len(awa_inc_exact),
-        "skk_covered_skipped": awa_n - len(awa_inc_suffix) - len(awa_inc_exact),
-    }
-
-    allow_text = fetch(SRC_CATS_ALLOW)
-    allow, allow_special = parse_cats_allowlist(allow_text)
-    guard("cats allowlist", len(allow), 100)
-    if allow_special:
-        print(f"Cats 白名单含 {len(allow_special)} 条未转换的正则/通配行，详见校验报告", file=sys.stderr)
-
-    source_info("cats-allowlist", SRC_CATS_ALLOW, allow_text, len(allow))
-    report["unhandled_allowlist_patterns"] = sorted(allow_special)
-    psl_text = fetch(SRC_PUBLIC_SUFFIX)
-    public_suffixes = PublicSuffixList.from_text(psl_text)
-    guard("public suffix list", len(public_suffixes.exact), 5000)
-    source_info("public-suffix-list", SRC_PUBLIC_SUFFIX, psl_text, len(public_suffixes.exact))
-    # SKK only applies PREDEFINED_WHITELIST to domainset shards.
-    rds_text = fetch(SRC_SUKKA_REJECT_DATA_SOURCE)
-    skk_whitelist = parse_skk_whitelist(rds_text)
-    guard("skk whitelist", len(skk_whitelist), 50)
-    source_info("skk-reject-data-source", SRC_SUKKA_REJECT_DATA_SOURCE, rds_text, len(skk_whitelist))
-
-    removed_acc: dict[str, int] = {}
     for key, rs in shards.items():
-        shard_report: dict = {}
-        # drop 层的语义与其他层相反：其它层是「拦下来保护用户」，drop 层是
-        # 「高频遥测洪流，静默丢包」。这里整域被拦也不会让 App 立刻报错
-        # （丢包 ≠ RST，客户端会重试），且 SKK 逐条挑选过。
-        # 推送 SDK（jpush/getui/umeng）与遥测（data.microsoft 等）正是这一层的
-        # 主体，若套用保护表会把这一层清空 —— 与 SKK 的意图相反。
-        if key == "non_ip_drop":
-            rs.finalize()
+        if key == 'domainset_extra':
+            clean(key, rs, (surge,))
+            clean(key, other, (meta,))
         else:
-            whitelist = (skk_whitelist | LOCAL_ADS_WHITELIST) if key.startswith("domainset") else set()
-            filter_ads_domains(rs, allow, public_suffixes, shard_report, whitelist)
-            filter_ads_keywords(rs, allow, shard_report, whitelist)
-            filter_ads_wildcards(rs, allow, shard_report, whitelist)
-            rs.finalize()
-        for bucket, value in shard_report.get("removed", {}).items():
-            removed_acc[bucket] = removed_acc.get(bucket, 0) + value
-        samples = shard_report.get("samples")
-        if samples:
-            report.setdefault("samples", {}).setdefault(key, samples)
-        guard(f"ads shard {key}", 
-              len(rs.exact) + len(rs.suffix) + len(rs.keyword) + len(rs.wildcards) + len(rs.ips), 2)
-        report.setdefault("shard_counts", {})[key] = {
-            "suffix": len(rs.suffix), "exact": len(rs.exact),
-            "keyword": len(rs.keyword), "wildcard": len(rs.wildcards),
-            "ip": len(rs.ips),
-        }
-    if removed_acc:
-        report["removed"] = removed_acc
-    print("Ads validation: " + json.dumps(report.get("removed", {}), ensure_ascii=False), file=sys.stderr)
-    return shards
+            clean(key, rs, reports)
+    for report in reports:
+        print('Ads validation: ' + json.dumps(report['removed'], ensure_ascii=False), file=sys.stderr)
+    return shards, {**shards, 'domainset_extra': other}
 
 
-def validate_source_payload(url: str, data: bytes) -> None:
-    """Select a source only after its parser/guards pass; unexpected bugs propagate."""
+def validate_source_payload(url: str, data: bytes):
+    """Return parsed ad inputs only after all source guards pass."""
     try:
-        _validate_source_payload(url, data)
+        return _validate_source_payload(url, data, SOURCE_MIHOMO)
     except (ValueError, RuntimeError) as error:
         raise SourceValidationError(str(error)) from error
 
 
-def _validate_source_payload(url: str, data: bytes) -> None:
+def _validate_source_payload(url: str, data: bytes, mihomo: str | None = None):
     if url == SRC_CATS_MIHOMO_MRS:
-        if not SOURCE_MIHOMO:
+        if not mihomo:
             raise OSError("MRS source validation requires the mihomo executable")
-        text = decode_mrs_domains(SOURCE_MIHOMO, url, data)
-        rs = RuleSet()
-        parse_cats_domainset(text, rs)
-        guard("cats mihomo", len(rs.suffix) + len(rs.exact), 10000)
-        return
-    text = data.decode("utf-8-sig")
-    validate_source_text(url, text)
+        text = decode_mrs_domains(mihomo, url, data)
+    else:
+        text = data.decode("utf-8-sig")
+        validate_source_text(url, text)
     classical_minimum = {
         SRC_METACUBEX_AI: 100, SRC_SUKKA_AI: 20, SRC_SUKKA_VOICE_IP: 15,
-        SRC_RABBIT_AIGC: 80, SRC_ACL_AI: 30, SRC_AWA_SURGE: 500,
+        SRC_RABBIT_AIGC: 80, SRC_ACL_AI: 30,
     }
     if url in classical_minimum:
         rs = RuleSet()
         rs.add_classical(text, metacubex_style=url == SRC_METACUBEX_AI)
-        guard(url, len(rs.body_lines()), classical_minimum[url])
+        guard(url, rs.unique_count(), classical_minimum[url])
+    elif url == SRC_AWA_SURGE:
+        rs = RuleSet()
+        rs.add_classical(text)
+        count = len(rs.exact) + len(rs.suffix) + len(rs.keyword)
+        guard('awavenue parsed rules', count, 500)
+        return rs, count
     elif url in (SRC_KELEE_AI, SRC_KELEE_LOON_AI):
         parse_kelee_ai(text, text)
     elif url in (SRC_PLIST_AI, OZON_PLIST_DOMAINS):
@@ -1103,25 +1030,35 @@ def _validate_source_payload(url: str, data: bytes) -> None:
     elif url in {shard.url for shard in SKK_ADS_SHARDS}:
         shard = next(shard for shard in SKK_ADS_SHARDS if shard.url == url)
         rs = RuleSet()
-        guard("skk " + shard.key, parse_skk_shard(text, rs), shard.minimum)
+        count = parse_skk_shard(text, rs)
+        guard("skk " + shard.key, count, shard.minimum)
+        return rs, count
     elif url == SRC_CATS_SURGE_CONF:
         domains, keywords = RuleSet(), RuleSet()
         counts = parse_cats_surge(text, domains, keywords)
         if counts["unsupported"]:
             raise ValueError("Cats Surge contains unsupported rules")
         guard("cats rule types", len(keywords.keyword) + len(keywords.wildcards) + len(domains.wildcards), 100)
-        guard("cats surge conf", counts["suffix"] + counts["keyword"] + counts["wildcard"], 10000)
-    elif url == SRC_CATS_MIHOMO_DOMAINSET:
+        count = counts["suffix"] + counts["keyword"] + counts["wildcard"]
+        guard("cats surge conf", count, 10000)
+        return (domains, keywords, counts), count
+    elif url in (SRC_CATS_MIHOMO_DOMAINSET, SRC_CATS_MIHOMO_MRS):
         rs = RuleSet()
         parse_cats_domainset(text, rs)
-        guard("cats mihomo", len(rs.suffix) + len(rs.exact), 10000)
+        guard("cats mihomo", rs.unique_count(), 10000)
+        return rs, rs.unique_count()
     elif url == SRC_CATS_ALLOW:
-        allow, _ = parse_cats_allowlist(text)
+        allow, special = parse_cats_allowlist(text)
         guard("cats allowlist", len(allow), 100)
+        return (allow, special), len(allow)
     elif url == SRC_PUBLIC_SUFFIX:
-        guard("public suffix list", len(PublicSuffixList.from_text(text).exact), 5000)
+        psl = PublicSuffixList.from_text(text)
+        guard("public suffix list", len(psl.exact), 5000)
+        return psl, len(psl.exact)
     elif url == SRC_SUKKA_REJECT_DATA_SOURCE:
-        guard("skk whitelist", len(parse_skk_whitelist(text)), 50)
+        whitelist = parse_skk_whitelist(text)
+        guard("skk whitelist", len(whitelist), 50)
+        return whitelist, len(whitelist)
 
 
 def filter_ads_domains(domains: RuleSet, allow: set[str],
@@ -1134,36 +1071,33 @@ def filter_ads_domains(domains: RuleSet, allow: set[str],
     wl_exact = {v for v in whitelist if not v.startswith(".")}
 
     # 双向保护：排除受保护域的后代，也排除会覆盖保护域的祖先后缀。
-    def is_allowed(dom: str) -> bool:
-        labels = dom.split(".")
-        return any(
-            ".".join(labels[i:]) in allow or ".".join(labels[i:]) in wl_suffix
-            for i in range(len(labels))
-        )
+    allowed_suffixes = allow | wl_suffix
 
-    protected = allow | wl_suffix | wl_exact
+    def is_allowed(dom: str) -> bool:
+        while dom:
+            if dom in allowed_suffixes:
+                return True
+            dom = dom.partition('.')[2]
+        return False
+
+    protected = allowed_suffixes | wl_exact
     unsafe_ancestors = {
         ".".join(labels[i:])
         for dom in protected for labels in [dom.split(".")]
         for i in range(len(labels))
     }
-    old_suffix, old_exact = set(domains.suffix), set(domains.exact)
-    public = {
-        d for d in old_suffix | old_exact
-        if public_suffixes and public_suffixes.is_public_suffix(d)
-    }
-    domains.suffix = {
-        s for s in domains.suffix
-        if normalize_domain(s) and s not in public
-        and s not in unsafe_ancestors and not is_allowed(s)
-    }
-    domains.exact = {
-        d for d in domains.exact
-        if normalize_domain(d) and d not in public
-        and d not in wl_exact and not is_allowed(d)
-    }
-    removed = (old_suffix - domains.suffix) | (old_exact - domains.exact)
-    invalid = {d for d in old_suffix | old_exact if normalize_domain(d) is None}
+    public, invalid, removed = set(), set(), set()
+    for entries, blocked in ((domains.suffix, unsafe_ancestors), (domains.exact, wl_exact)):
+        discard = set()
+        for domain in entries:
+            if public_suffixes and public_suffixes.is_public_suffix(domain):
+                public.add(domain)
+            if not normalize_domain(domain):
+                invalid.add(domain)
+            if domain in invalid or domain in public or domain in blocked or is_allowed(domain):
+                discard.add(domain)
+        entries.difference_update(discard)
+        removed.update(discard)
     if report is not None:
         report["removed"] = {
             "invalid_domain": len(invalid),
@@ -1181,25 +1115,25 @@ def filter_ads_domains(domains: RuleSet, allow: set[str],
 def filter_ads_keywords(keywords: RuleSet, allow: set[str], report: dict | None = None,
                         whitelist: set[str] | None = None) -> None:
     whitelist = whitelist or set()
-    protected = allow | {v.lstrip(".") for v in whitelist} | {
-        v for v in whitelist if not v.startswith(".")
-    }
-    before = set(keywords.keyword)
+    protected = allow | {v.lstrip(".") for v in whitelist}
+    before = keywords.keyword
     keywords.keyword = {
         k for k in before if len(k) >= 4 and re.fullmatch(r"[a-z0-9._-]+", k)
         and not any(k in d for d in protected)
     }
-    keywords.finalize()
     if report is not None:
         report.setdefault("removed", {})["unsafe_keyword"] = len(before - keywords.keyword)
 
 
+@lru_cache(maxsize=128)
+def _wildcard_regex(pattern: str) -> re.Pattern:
+    return re.compile(''.join(
+        '.*' if c == '*' else '.' if c == '?' else re.escape(c) for c in pattern
+    ))
+
+
 def wildcard_matches(pattern: str, domain: str) -> bool:
-    """判断一条 `DOMAIN-WILDCARD` 模式是否命中某个具体域名。"""
-    rx = "^" + "".join(
-        ".*" if c == "*" else "." if c == "?" else re.escape(c) for c in pattern
-    ) + "$"
-    return re.fullmatch(rx, domain) is not None
+    return _wildcard_regex(pattern).fullmatch(domain) is not None
 
 
 def filter_ads_wildcards(wildcards: RuleSet, allow: set[str],
@@ -1217,9 +1151,7 @@ def filter_ads_wildcards(wildcards: RuleSet, allow: set[str],
          该受保护域之下（`*-ad-sign.byteimg.com` 的尾部就是 `byteimg.com`）。
     """
     whitelist = whitelist or set()
-    protected = allow | {v.lstrip(".") for v in whitelist} | {
-        v for v in whitelist if not v.startswith(".")
-    }
+    protected = allow | {v.lstrip(".") for v in whitelist}
 
     def under_protected(dom: str) -> bool:
         return any(dom == p or dom.endswith("." + p) for p in protected)
@@ -1234,7 +1166,7 @@ def filter_ads_wildcards(wildcards: RuleSet, allow: set[str],
                 return True
         return False
 
-    before = set(wildcards.wildcards)
+    before = wildcards.wildcards
     wildcards.wildcards = {
         w for w in before
         if not any(wildcard_matches(w, d) for d in protected)
@@ -1293,14 +1225,6 @@ def render_mihomo_classical(title: str, rs: RuleSet, sources: list[str]) -> str:
     return head + NL + "payload:" + NL + payload + NL
 
 
-def render_mihomo_domain(title: str, rs: RuleSet, sources: list[str]) -> str:
-    """mihomo domain provider 的文本版 (与 .mrs 同源，供不便用二进制时替换)."""
-    body = rs.mrs_domain_lines()
-    payload = NL.join(f"  - {line}" for line in body)
-    head = _header(title + "（域名）", sources, len(body), mihomo_note("domain"))
-    return head + NL + "payload:" + NL + payload + NL
-
-
 def extra_of(rs: RuleSet) -> RuleSet:
     extra = RuleSet()
     extra.keyword = set(rs.keyword)
@@ -1312,10 +1236,9 @@ def extra_of(rs: RuleSet) -> RuleSet:
 
 def render_domainset(title: str, rs: RuleSet, sources: list[str]) -> str:
     """Surge DOMAIN-SET: 裸域名=精确, 前导 .=后缀(含自身)。
-    注意不是 +. —— 那是 mihomo/Clash 的语法, Surge 不认。""";
+    mihomo/Clash 使用 +.，Surge 使用前导点。"""
     lines = ["." + s for s in sorted(rs.suffix)] + sorted(rs.exact)
-    extra = [line for line in DOMAINSET_NOTE]
-    return _header(title, sources, len(lines), extra) + NL + NL.join(lines) + NL
+    return _header(title, sources, len(lines), DOMAINSET_NOTE) + NL + NL.join(lines) + NL
 
 
 def render_surge_domainset_shard(shard: SkkShard, rs: RuleSet,
@@ -1357,15 +1280,8 @@ def write_if_changed(path: Path, data: str | bytes) -> bool:
     return True
 
 
-def _existing_time(path: Path) -> str | None:
-    """从现有产物头部取出「构建时间」，用于时间戳幂等。"""
-    if not path.exists():
-        return None
-    try:
-        head = path.read_bytes()[:512].decode("utf-8", "replace")
-    except OSError:
-        return None
-    for line in head.splitlines():
+def _existing_time(text: str) -> str | None:
+    for line in text[:512].splitlines():
         if line.startswith("# 构建时间:"):
             value = line.split(":", 1)[1].strip()
             # 去掉 " (UTC+8)" 后缀，只留时间本体，否则比对永远不相等
@@ -1378,16 +1294,12 @@ def _existing_time(path: Path) -> str | None:
 
 def write_with_stamp(path: Path, data: str, stamp: str) -> bool:
     """写入产物；正文未变则沿用旧时间戳（幂等）。data 里含占位时间戳。"""
-    now = data.replace(BUILD_TIME, stamp, 1)
-    prev = _existing_time(path)
-    existing = path.read_text(encoding="utf-8") if path.exists() else None
-    if prev and path.exists():
-        same = data.replace(BUILD_TIME, prev, 1)
-        if existing == same:
+    if path.exists():
+        existing = path.read_text(encoding="utf-8")
+        prev = _existing_time(existing)
+        if existing == data.replace(BUILD_TIME, prev or stamp, 1):
             return False
-    if existing == now:
-        return False
-    path.write_bytes(now.encode("utf-8"))
+    path.write_bytes(data.replace(BUILD_TIME, stamp, 1).encode("utf-8"))
     return True
 
 
@@ -1460,26 +1372,30 @@ def generate(args) -> int:
     ozon = build_ozon()
     print(f"Ozon: {ozon.counts()}", file=sys.stderr)
     ads_surge_report: dict = {}
-    ads_surge = build_ads("surge", report=ads_surge_report)
+    ads_mihomo_report: dict = {}
+    ads_surge, ads_mihomo = build_ads(args.mihomo, ads_surge_report, ads_mihomo_report)
     for key, rs in ads_surge.items():
         print(f"Ads Surge[{key}]: {rs.counts()}", file=sys.stderr)
-    ads_mihomo_report: dict = {}
-    ads_mihomo = build_ads("mihomo", mihomo=args.mihomo, report=ads_mihomo_report)
     for key, rs in ads_mihomo.items():
         print(f"Ads Mihomo[{key}]: {rs.counts()}", file=sys.stderr)
 
-    # ── 三类目统一结构：「纯域名主文件 + 非域名补充 (Extra)」 ────────────────
-    #   Surge  : <Name>.list (DOMAIN-SET)          + <Name>.Extra.list (RULE-SET)
-    #   Mihomo : <Name>.mrs  (behavior: domain)   + <Name>.Extra.yaml (classical)
-    # Extra 为空则不生成（当前三类目都有非域名条目，故都会生成）。
     ai_extra = extra_of(ai)
     ozon_extra = extra_of(ozon)
 
-    # 去广告分片文件名：沿用 SKK 的语义键，平台前缀区分。
-    #   Surge : Advertising.<key>.list   domainset 分片用 DOMAIN-SET
-    #           Advertising.<key>.list   non_ip / ip 分片用 RULE-SET
-    #   Mihomo: Advertising.<key>.yaml   classical provider
-    #           Advertising.<key>.mrs    domain provider（二进制）
+    if not args.write:
+        if args.report:
+            report = {"surge": ads_surge_report, "mihomo": ads_mihomo_report}
+            write_if_changed(Path(args.report),
+                             json.dumps(report, ensure_ascii=False, indent=2) + NL)
+        for name, rs, extra in (("AI", ai, ai_extra), ("Ozon", ozon, ozon_extra)):
+            if name == "AI" and previous_ai is not None:
+                print("[dry-run] AI: verified previous component, unchanged")
+                continue
+            print(f"[dry-run] {name}: 域名 {len(rs.suffix) + len(rs.exact)} 条 + Extra {extra.unique_count()} 条")
+        for key, rs in ads_mihomo.items():
+            print(f"[dry-run] Ads[{key}]: {rs.counts()}")
+        return 0
+
     shard_file = {
         "domainset_reject": "Reject",
         "domainset_extra": "RejectExtra",
@@ -1514,7 +1430,7 @@ def generate(args) -> int:
         (SURGE_OUT / "AI.Extra.list", render_surge_ruleset("AI 服务（国外）", ai_extra, AI_TAGS)),
         (SURGE_OUT / "Ozon.list", render_domainset("Ozon 电商", ozon, OZON_TAGS)),
         (SURGE_OUT / "Ozon.Extra.list", render_surge_ruleset("Ozon 电商", ozon_extra, OZON_TAGS)),
-        # Mihomo（域名走 .mrs；这里的文本版本供不便用二进制时引用）
+        # Mihomo classical
         (MIHOMO_OUT / "AI.Extra.yaml", render_mihomo_classical("AI 服务（国外）", ai_extra, AI_TAGS)),
         (MIHOMO_OUT / "Ozon.Extra.yaml", render_mihomo_classical("Ozon 电商", ozon_extra, OZON_TAGS)),
     ] + ads_outputs
@@ -1544,36 +1460,25 @@ def generate(args) -> int:
         outputs = [(path, data) for path, data in outputs if path not in ai_paths]
         mrs_jobs = [(name, rs, path) for name, rs, path in mrs_jobs if name != "AI"]
 
-    if not args.write:
-        if args.report:
-            report = {"surge": ads_surge_report, "mihomo": ads_mihomo_report}
-            write_if_changed(Path(args.report),
-                             json.dumps(report, ensure_ascii=False, indent=2) + NL)
-        for name, rs, extra in (("AI", ai, ai_extra), ("Ozon", ozon, ozon_extra)):
-            if name == "AI" and previous_ai is not None:
-                print("[dry-run] AI: verified previous component, unchanged")
-                continue
-            print(f"[dry-run] {name}: 域名 {len(rs.mrs_domain_lines())} 条 + Extra {len(extra.body_lines())} 条")
-        for key, rs in ads_mihomo.items():
-            print(f"[dry-run] Ads[{key}]: {rs.counts()}")
-        return 0
-
-    # 时间戳幂等: 先把「正文不含时间戳」的版本与现有文件比对，
-    # 内容未变则沿用它已有的时间戳，避免每天产生纯时间戳 diff。
     changed = []
-    for path, data in outputs:
-        if write_with_stamp(path, data, BUILD_TIME):
-            changed.append(str(path))
-            print(f"已更新 {path}", file=sys.stderr)
+    # 四份 MRS 全部编译成功后再动旧产物，避免后一个编译错误留下半套新规则。
     if args.mihomo:
-        for name, rs, dst in mrs_jobs:
-            before = dst.read_bytes() if dst.exists() else None
-            convert_mrs(args.mihomo, name, render_mrs_src(rs), dst)
-            if dst.read_bytes() != before:
+        with tempfile.TemporaryDirectory(dir=MIHOMO_OUT) as staging:
+            for name, rs, dst in mrs_jobs:
+                convert_mrs(args.mihomo, name, render_mrs_src(rs), Path(staging) / dst.name)
+            for _, _, dst in mrs_jobs:
+                candidate = Path(staging) / dst.name
+                if dst.exists() and candidate.read_bytes() == dst.read_bytes():
+                    continue
+                candidate.replace(dst)
                 changed.append(str(dst))
                 print(f"已更新 {dst}", file=sys.stderr)
     else:
         print("未提供 --mihomo，跳过 .mrs 编译", file=sys.stderr)
+    for path, data in outputs:
+        if write_with_stamp(path, data, BUILD_TIME):
+            changed.append(str(path))
+            print(f"已更新 {path}", file=sys.stderr)
 
     if previous_ai is not None:
         for name, data in previous_ai.items():

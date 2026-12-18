@@ -9,6 +9,8 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
+import time
 from datetime import datetime, timezone
 
 MAX_BYTES = 32 * 1024 * 1024
@@ -35,6 +37,7 @@ class SourceCache:
         self.directory = Path(directory)
         self.pending = {}
         self.values = {}
+        self.parsed = {}
         self.sources = {}
         self.components = []
 
@@ -62,7 +65,7 @@ class SourceCache:
     def get(self, url, loader, validator=None):
         if url in self.values:
             return self.values[url]
-        error = None
+        error = parsed = None
         try:
             data = loader()
             if not isinstance(data, bytes) or not data or len(data) > MAX_BYTES:
@@ -71,7 +74,7 @@ class SourceCache:
             error = failure
         if error is None and validator:
             try:
-                validator(data)
+                parsed = validator(data)
             except SourceValidationError as failure:
                 error = failure
         if error is not None:
@@ -82,7 +85,7 @@ class SourceCache:
                 cache_error = failure
             if cache_error is None and validator:
                 try:
-                    validator(data)
+                    parsed = validator(data)
                 except SourceValidationError as failure:
                     cache_error = failure
             if cache_error is not None:
@@ -103,18 +106,26 @@ class SourceCache:
             self.sources[url] = {key: entry[key] for key in ('url', 'sha256', 'last_success')}
             self.sources[url]['status'] = 'fresh'
         self.values[url] = data
+        if parsed is not None:
+            self.parsed[url] = parsed
         return data
 
     def commit(self):
         self.directory.mkdir(parents=True, exist_ok=True)
-        for url, entry in self.pending.items():
-            path = self.path(url)
-            temporary = path.with_suffix('.tmp')
-            try:
+        with tempfile.TemporaryDirectory(dir=self.directory) as staging:
+            for url, entry in self.pending.items():
+                path = self.path(url)
+                temporary = Path(staging) / path.name
                 temporary.write_text(json.dumps(entry, ensure_ascii=False) + '\n', encoding='utf-8')
-                os.replace(temporary, path)
-            finally:
-                temporary.unlink(missing_ok=True)
+                # Concurrent replacements can briefly lock the destination on Windows.
+                for attempt in range(3):
+                    try:
+                        os.replace(temporary, path)
+                        break
+                    except PermissionError as error:
+                        if getattr(error, 'winerror', None) not in (5, 32) or attempt == 2:
+                            raise
+                        time.sleep(0.02 * (attempt + 1))
 
     def reuse_component(self, urls, metadata):
         for url in urls:

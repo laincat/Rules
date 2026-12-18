@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-import ipaddress
 import re
 
 LABEL_CHARS = frozenset("abcdefghijklmnopqrstuvwxyz0123456789-")
@@ -11,12 +10,11 @@ HTML_START = re.compile(r"<(?:!doctype\s+html|html|head|body)\b", re.I)
 
 def _dns_name(value: str, require_dot: bool = True) -> str | None:
     value = value.strip().removesuffix(".").lower()
-    if not value or any(c in value for c in "/\\:*^$@# \t\r\n"):
-        return None
-    try:
-        value = value.encode("idna").decode("ascii")
-    except UnicodeError:
-        return None
+    if not value.isascii():
+        try:
+            value = value.encode("idna").decode("ascii")
+        except UnicodeError:
+            return None
     if len(value) > 253 or (require_dot and "." not in value):
         return None
     labels = value.split(".")
@@ -33,11 +31,8 @@ def _dns_name(value: str, require_dot: bool = True) -> str | None:
                 label[4:].encode("ascii").decode("punycode")
             except UnicodeError:
                 return None
-    try:
-        ipaddress.ip_address(value)
-    except ValueError:
-        return value
-    return None
+    # The numeric final label check excludes IPv4, and ':' is not a label character.
+    return value
 
 
 def normalize_domain(value: str) -> str | None:

@@ -1,0 +1,4 @@
+# These bytes are also stored in Bilibili.Compatibility.Source.tar.gz and covered by SHA256SUMS.
+Surge/Advertising/BilibiliPlus/*.js text eol=lf
+Surge/Advertising/BilibiliPlus/*.sgmodule text eol=lf
+Surge/Advertising/BilibiliPlus/*.boxjs.json text eol=lf

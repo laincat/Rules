@@ -1,7 +1,7 @@
 # 来源失效与最后成功数据
 
 `gen_rulesets.py --source-cache .source-cache --source-report source-status.json`
-按完整 URL（含数据集查询参数）保留一份最后验证成功的原始输入。
+按完整 URL（含数据集查询参数）保留一份最后验证成功的原始输入。[来源与过滤说明](../docs/maintenance/sources.md)列出选择规则。
 覆盖文本 HTTP、二进制 MRS 和 Kelee 原生 mihomo HTTP provider。
 同一轮两个平台使用同一份来源快照；Kelee Clash/Loon 分别判断。
 
@@ -21,8 +21,10 @@
 旧版本只保留合并后的产物，无法反推出每个来源原文。AI 来源失效且没有有效
 原文缓存时，可以通过 `--published-baseline` 使用 **完整且已验证的旧 AI 组件**：
 
-1. workflow 通过现有 `release_snapshot.py` 下载完整旧发布，验证资产哈希及最后上传的清单。
-   下载/验证失败时不提供基线，正常新来源生成仍可继续。
+1. `python tools/published_ai.py .source-cache` 离线复核所有 AI 原文的身份、摘要和解析门槛。
+   只有这组缓存完整才跳过应急下载，实际生成仍重新请求每个来源。
+   任一缓存缺失或无效，工作流就用 `release_snapshot.py` 下载完整旧发布，验证资产哈希和清单。
+   下载或验证失败时不提供基线，正常新来源生成仍可继续。
 2. 生成器再次检查完整快照哈希、文件安全性、AI 域名主集与 MRS 一致性及两个 Extra 格式一致性。
 3. 原样沿用 `AI.list`、`AI.Extra.list`、`AI.mrs`、`AI.Extra.yaml` 四个文件；
    不混入部分新数据，不刷新时间戳。Ozon/去广告仍使用本轮有效来源生成。

@@ -20,6 +20,17 @@ AI_FILES = ('AI.list', 'AI.Extra.list', 'AI.mrs', 'AI.Extra.yaml')
 MANIFEST = 'snapshot-manifest.json'
 
 
+def check_ai_cache(directory):
+    """A complete validated per-source fallback makes the release download redundant."""
+    from gen_rulesets import AI_SOURCE_URLS, validate_source_payload
+    from source_cache import SourceCache
+
+    cache = SourceCache(directory)
+    for url in AI_SOURCE_URLS:
+        data, _ = cache._read(url)
+        validate_source_payload(url, data)
+
+
 def _body(data, name):
     text = data.decode('utf-8-sig')
     validate_source_text(name, text)
@@ -140,3 +151,15 @@ def load_published_ai(directory, mihomo):
             raise ValueError('published AI domain formats disagree')
     return assets, {'source_sha': manifest['source_sha'],
                     'files': {name: files[name] for name in AI_FILES}}
+
+
+if __name__ == '__main__':
+    import sys
+    from source_cache import public_error
+
+    try:
+        check_ai_cache(sys.argv[1])
+    except Exception as error:
+        print('AI 缓存未通过检查，准备完整发布快照。', public_error(error))
+        raise SystemExit(1)
+    print('AI 逐源缓存均通过检查，跳过应急快照下载。')

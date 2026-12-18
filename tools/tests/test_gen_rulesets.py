@@ -621,9 +621,9 @@ class WhitelistBuildTests(unittest.TestCase):
             if url in {rules.SRC_CATS_SURGE_CONF, rules.SRC_AWA_SURGE, rules.SRC_CATS_MIHOMO_DOMAINSET}:
                 return '# empty optional increment in this fixture\n'
             return 'DOMAIN,safe.example.com\nDOMAIN,allowed.example.com\nDOMAIN,blocked.example.com\n'
-        for platform in ('surge', 'mihomo'):
-            with self.subTest(platform=platform), patch.object(rules, 'fetch', side_effect=fetch), patch.object(rules, 'guard'), redirect_stderr(io.StringIO()):
-                result = rules.build_ads(platform)
+        with patch.object(rules, 'fetch', side_effect=fetch), patch.object(rules, 'guard'), redirect_stderr(io.StringIO()):
+            results = rules.build_ads()
+        for result in results:
             for key in ('domainset_reject', 'domainset_extra'):
                 self.assertNotIn('safe.example.com', result[key].exact)
                 self.assertNotIn('allowed.example.com', result[key].exact)
@@ -631,6 +631,34 @@ class WhitelistBuildTests(unittest.TestCase):
             self.assertIn('safe.example.com', result['non_ip'].exact)
             self.assertNotIn('allowed.example.com', result['non_ip'].exact)
             self.assertIn('allowed.example.com', result['non_ip_drop'].exact)
+
+    def test_shared_downloads_keep_cats_platforms_and_filter_counts_separate(self):
+        sources = {
+            rules.SRC_PUBLIC_SUFFIX: PSL_TEXT,
+            rules.SRC_SUKKA_REJECT_DATA_SOURCE: "const PREDEFINED_WHITELIST = ['pay.example.com'];",
+            rules.SRC_CATS_ALLOW: 'safe.example.com',
+            rules.SRC_CATS_SURGE_CONF: 'DOMAIN-SUFFIX,surge.test\nDOMAIN-SUFFIX,example.com\nDOMAIN-WILDCARD,*.ad.test',
+            rules.SRC_CATS_MIHOMO_DOMAINSET: '+.mihomo.test\n+.shared.test',
+            rules.SRC_AWA_SURGE: 'DOMAIN-SUFFIX,common.test',
+        }
+        urls = []
+
+        def fetch(url):
+            urls.append(url)
+            return sources.get(url, '.shared.test\n.ads.example.com\n')
+
+        s, m = {}, {}
+        with patch.object(rules, 'fetch', side_effect=fetch), patch.object(rules, 'guard'):
+            surge, mihomo = rules.build_ads(None, s, m)
+        self.assertCountEqual(urls, list(sources) + [shard.url for shard in rules.SKK_ADS_SHARDS])
+        common = {'shared.test', 'ads.example.com', 'common.test'}
+        self.assertEqual(surge['domainset_extra'].suffix, common | {'surge.test'})
+        self.assertEqual(mihomo['domainset_extra'].suffix, common | {'mihomo.test'})
+        for result in (surge, mihomo):
+            self.assertEqual(result['non_ip'].wildcards, {'*.ad.test'})
+        self.assertEqual(s['removed']['protected_domain'], 1)
+        self.assertEqual(m['removed']['protected_domain'], 0)
+        self.assertEqual(m['cats_increment']['skk_covered_skipped'], 1)
 
     def test_build_ozon_preserves_ipv6_prefix_type(self):
         def fetch(url):
@@ -687,12 +715,11 @@ class BuildGuardTests(unittest.TestCase):
     def test_unchanged_crlf_artifact_preserves_original_timestamp_and_bytes(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "Advertising.list"
-            original = b"# stamp: 2026-01-01\r\n.ads.example.com\r\n"
+            original = "# 构建时间: 2026-01-01 (UTC+8)\r\n.ads.example.com\r\n".encode()
             target.write_bytes(original)
-            rendered = "# stamp: NEW_STAMP\n.ads.example.com\n"
+            rendered = "# 构建时间: NEW_STAMP (UTC+8)\n.ads.example.com\n"
             with patch.object(rules, "BUILD_TIME", "NEW_STAMP"):
-                with patch.object(rules, "_existing_time", return_value="2026-01-01"):
-                    self.assertFalse(rules.write_with_stamp(target, rendered, "2026-01-02"))
+                self.assertFalse(rules.write_with_stamp(target, rendered, "2026-01-02"))
             self.assertEqual(target.read_bytes(), original)
 
 
