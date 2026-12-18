@@ -7,7 +7,7 @@
 ## 本周概览
 
 - 新功能：3 条
-- 修复：6 条
+- 修复：3 条
 - 维护：7 条
 
 ## 新功能
@@ -21,9 +21,6 @@
 - [89c812b](https://github.com/MetaCubeX/mihomo/commit/89c812ba31462574a34c9a7e6d1cfdf9ca9c9e1f) · 2026-12-15 · 在 macOS 上回退使用 KERN_PROCARGS2 获取进程路径 (#3630)
 - [af0c8cd](https://github.com/MetaCubeX/mihomo/commit/af0c8cd6fe314e01cad8bb6bfbe3df717262a1a0) · 2026-12-11 · 避免源端口冲突时出现 DIRECT UDP 自循环 (#3616)
 - [4b229ff](https://github.com/MetaCubeX/mihomo/commit/4b229ff6e97a180873d79e0116fd33fca49a71a1) · 2026-12-11 · 转换器保留了带端口跳变的 IPv6 Hysteria2 链接 (#3610)
-- [8fd7667](https://github.com/MetaCubeX/mihomo/commit/8fd76679dd21d0261999f1b9d27e82558fbd0591) · 2026-12-10 · 在转换器中解码 Hysteria2 URI 的用户信息 (#3575)
-- [ffe2bda](https://github.com/MetaCubeX/mihomo/commit/ffe2bda3ee81977be56b629954460467aad96512) · 2026-12-10 · tun 中的一些 IPv6 问题
-- [cb80739](https://github.com/MetaCubeX/mihomo/commit/cb8073921dacf1d94f0e545cc7bfd2d2ef8e49a3) · 2026-12-10 · 在读取截止时间内保持 snell 入站记录的同步 (#3597)
 
 ## 维护
 
