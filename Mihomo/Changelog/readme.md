@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：3 条
-- 修复：3 条
-- 维护：7 条
+- 修复：1 条
+- 维护：5 条
 
 ## 新功能
 
@@ -19,8 +19,6 @@
 ## 修复
 
 - [89c812b](https://github.com/MetaCubeX/mihomo/commit/89c812ba31462574a34c9a7e6d1cfdf9ca9c9e1f) · 2026-12-15 · 在 macOS 上回退使用 KERN_PROCARGS2 获取进程路径 (#3630)
-- [af0c8cd](https://github.com/MetaCubeX/mihomo/commit/af0c8cd6fe314e01cad8bb6bfbe3df717262a1a0) · 2026-12-11 · 避免源端口冲突时出现 DIRECT UDP 自循环 (#3616)
-- [4b229ff](https://github.com/MetaCubeX/mihomo/commit/4b229ff6e97a180873d79e0116fd33fca49a71a1) · 2026-12-11 · 转换器保留了带端口跳变的 IPv6 Hysteria2 链接 (#3610)
 
 ## 维护
 
@@ -29,8 +27,6 @@
 - [92395ca](https://github.com/MetaCubeX/mihomo/commit/92395ca6da4ead7f133416479b3dd70b232698b7) · 2026-12-15 · 更新 lz4
 - [57233cc](https://github.com/MetaCubeX/mihomo/commit/57233cc1fcbe27d0ac0f06c3c57fc9c454818fc2) · 2026-12-14 · 为 RESTful API 的组延迟测试添加支持，以保留固定选择 (#3626)
 - [1ca3a68](https://github.com/MetaCubeX/mihomo/commit/1ca3a6883318af3d95b34a1ef2c1b63970a56bac) · 2026-12-14 · 更新 mieru 版本 (#3638)
-- [39a03b8](https://github.com/MetaCubeX/mihomo/commit/39a03b84f98efb5e3ea22698eb0226ac391b5866) · 2026-12-11 · 如果 WSS 使用了 ECH，则不要修改外层的 ALPN
-- [a2a717c](https://github.com/MetaCubeX/mihomo/commit/a2a717c49a0dc1961fad26b444633ba07b7ba094) · 2026-12-11 · 在 Android 上启用 wasm 编译器引擎
 
 ---
 
