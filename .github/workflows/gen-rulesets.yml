@@ -58,9 +58,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: 清除上轮状态（禁止把旧报告当作本轮结果）
-        run: rm -f source-status.json source-status.md
-
       - name: 准备 Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -68,6 +65,10 @@ jobs:
 
       - name: 校验清洗与误拦截保护
         run: python -m unittest discover -s tools/tests -v
+
+      # 文档链接测试需要检出时的状态报告。测试后再清除，避免把旧报告当作本轮结果。
+      - name: 清除上轮状态
+        run: rm -f source-status.json source-status.md
 
       - name: 下载 mihomo
         id: download
