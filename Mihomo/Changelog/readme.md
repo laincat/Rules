@@ -8,7 +8,7 @@
 
 - 新功能：6 条
 - 修复：3 条
-- 维护：7 条
+- 维护：9 条
 
 ## 新功能
 
@@ -27,6 +27,8 @@
 
 ## 维护
 
+- [ea83ce8](https://github.com/MetaCubeX/mihomo/commit/ea83ce8b6381cb92ae2fa88e80e9538aa8feb8ed) · 2026-12-20 · 在 Naive 出站中减少客户端网络序列上的 QUIC 数据报传递
+- [c329182](https://github.com/MetaCubeX/mihomo/commit/c3291827e511325c935424280f58760eed6182a1) · 2026-12-20 · 在 Naive 出站中按每个客户端的网络序列运行代理会话
 - [0c5ac6c](https://github.com/MetaCubeX/mihomo/commit/0c5ac6c4811ace4f000442b7552aece99151dd47) · 2026-12-20 · 将一些影响 wazero 性能的提交向后移植
 - [4a88f57](https://github.com/MetaCubeX/mihomo/commit/4a88f572fd34b3df9dab6a13e978cfd4899d6e5d) · 2026-12-16 · 移除未使用的代码
 - [3b5380e](https://github.com/MetaCubeX/mihomo/commit/3b5380eaed1d5dd4d34fc1fdac0fe2b7b6d9842f) · 2026-12-16 · 支持在不为 sevenzip 分配每个文件头的情况下打开单个路径

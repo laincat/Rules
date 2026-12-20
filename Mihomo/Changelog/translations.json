@@ -731,6 +731,18 @@
       "zh": "修复：解析无符号范围溢出问题",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: reduce QUIC datagram handoffs on the client network sequence in Naive outbound",
+      "zh": "chore: 在 Naive 出站中减少客户端网络序列上的 QUIC 数据报传递",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: run proxy sessions on a per-client network sequence in Naive outbound",
+      "zh": "chore: 在 Naive 出站中按每个客户端的网络序列运行代理会话",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
