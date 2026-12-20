@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：6 条
-- 修复：1 条
-- 维护：6 条
+- 修复：3 条
+- 维护：7 条
 
 ## 新功能
 
@@ -21,10 +21,13 @@
 
 ## 修复
 
+- [eaaec36](https://github.com/MetaCubeX/mihomo/commit/eaaec36e203f48ef55d004fe34ddfcbac33363f9) · 2026-12-20 · Naive 出站时发生数据丢失的问题
+- [525d060](https://github.com/MetaCubeX/mihomo/commit/525d060ae9a13efe8f6c99ba9f6fd5100e259915) · 2026-12-20 · 解析无符号范围溢出问题
 - [89c812b](https://github.com/MetaCubeX/mihomo/commit/89c812ba31462574a34c9a7e6d1cfdf9ca9c9e1f) · 2026-12-15 · 在 macOS 上回退使用 KERN_PROCARGS2 获取进程路径 (#3630)
 
 ## 维护
 
+- [0c5ac6c](https://github.com/MetaCubeX/mihomo/commit/0c5ac6c4811ace4f000442b7552aece99151dd47) · 2026-12-20 · 将一些影响 wazero 性能的提交向后移植
 - [4a88f57](https://github.com/MetaCubeX/mihomo/commit/4a88f572fd34b3df9dab6a13e978cfd4899d6e5d) · 2026-12-16 · 移除未使用的代码
 - [3b5380e](https://github.com/MetaCubeX/mihomo/commit/3b5380eaed1d5dd4d34fc1fdac0fe2b7b6d9842f) · 2026-12-16 · 支持在不为 sevenzip 分配每个文件头的情况下打开单个路径
 - [d14c0b3](https://github.com/MetaCubeX/mihomo/commit/d14c0b3d67a8a42c044af1a86b0911ec4b910d5f) · 2026-12-16 · 避免构建和排序 7-Zip 的整个文件系统索引

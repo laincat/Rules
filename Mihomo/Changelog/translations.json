@@ -713,6 +713,24 @@
       "zh": "特性：添加对朴素出站的支持",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: backport some commits that affect wazero performance",
+      "zh": "chore：将一些影响 wazero 性能的提交向后移植",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: data losing in Naive outbound",
+      "zh": "修复：Naive 出站时发生数据丢失的问题",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: parse unsigned ranges overflow",
+      "zh": "修复：解析无符号范围溢出问题",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
