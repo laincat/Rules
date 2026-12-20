@@ -689,6 +689,30 @@
       "zh": "特性：添加对 sudoku v2 (tsudoku) 的支持 (#3643)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: remove unused code",
+      "zh": "chore: 移除未使用的代码",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "feat: add Naive UoT support",
+      "zh": "特性：添加对朴素 UoT 的支持",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "feat: add Naive inbound support",
+      "zh": "特性：添加对 Naive 入站的支持",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "feat: add Naive outbound support",
+      "zh": "特性：添加对朴素出站的支持",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
