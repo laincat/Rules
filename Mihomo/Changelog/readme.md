@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：6 条
-- 修复：3 条
-- 维护：9 条
+- 修复：4 条
+- 维护：10 条
 
 ## 新功能
 
@@ -21,12 +21,14 @@
 
 ## 修复
 
+- [9417623](https://github.com/MetaCubeX/mihomo/commit/9417623fbb0dde508c0edaacc2a982a6adde8ea0) · 2026-12-21 · 在数独测试中重试监听尝试
 - [eaaec36](https://github.com/MetaCubeX/mihomo/commit/eaaec36e203f48ef55d004fe34ddfcbac33363f9) · 2026-12-20 · Naive 出站时发生数据丢失的问题
 - [525d060](https://github.com/MetaCubeX/mihomo/commit/525d060ae9a13efe8f6c99ba9f6fd5100e259915) · 2026-12-20 · 解析无符号范围溢出问题
 - [89c812b](https://github.com/MetaCubeX/mihomo/commit/89c812ba31462574a34c9a7e6d1cfdf9ca9c9e1f) · 2026-12-15 · 在 macOS 上回退使用 KERN_PROCARGS2 获取进程路径 (#3630)
 
 ## 维护
 
+- [81c2c5a](https://github.com/MetaCubeX/mihomo/commit/81c2c5a771c26fcfa57e81e0e29fec027a8ddb84) · 2026-12-21 · 在 Naive 出站中使代理套接字回调与 Chromium 网络序列保持一致
 - [ea83ce8](https://github.com/MetaCubeX/mihomo/commit/ea83ce8b6381cb92ae2fa88e80e9538aa8feb8ed) · 2026-12-20 · 在 Naive 出站中减少客户端网络序列上的 QUIC 数据报传递
 - [c329182](https://github.com/MetaCubeX/mihomo/commit/c3291827e511325c935424280f58760eed6182a1) · 2026-12-20 · 在 Naive 出站中按每个客户端的网络序列运行代理会话
 - [0c5ac6c](https://github.com/MetaCubeX/mihomo/commit/0c5ac6c4811ace4f000442b7552aece99151dd47) · 2026-12-20 · 将一些影响 wazero 性能的提交向后移植
