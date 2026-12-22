@@ -7,7 +7,7 @@
 ## 本周概览
 
 - 新功能：5 条
-- 修复：4 条
+- 修复：5 条
 - 维护：8 条
 
 ## 新功能
@@ -20,6 +20,7 @@
 
 ## 修复
 
+- [d46a8e8](https://github.com/MetaCubeX/mihomo/commit/d46a8e8b64a55df47bcf6a6d79f19f6402656031) · 2026-12-22 · 在整数范围解析时拒绝超出范围的值 (#3567)
 - [9417623](https://github.com/MetaCubeX/mihomo/commit/9417623fbb0dde508c0edaacc2a982a6adde8ea0) · 2026-12-21 · 在数独测试中重试监听尝试
 - [eaaec36](https://github.com/MetaCubeX/mihomo/commit/eaaec36e203f48ef55d004fe34ddfcbac33363f9) · 2026-12-20 · Naive 出站时发生数据丢失的问题
 - [525d060](https://github.com/MetaCubeX/mihomo/commit/525d060ae9a13efe8f6c99ba9f6fd5100e259915) · 2026-12-20 · 解析无符号范围溢出问题

@@ -755,6 +755,12 @@
       "zh": "修复：在数独测试中重试监听尝试",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: reject out-of-range values in integer range parsing (#3567)",
+      "zh": "修复：在整数范围解析时拒绝超出范围的值 (#3567)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
