@@ -1,10 +1,11 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-21 09:31:33 (UTC+8)
+# 构建时间: 2026-12-22 09:56:26 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 761
+# 规则条数: 774
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
+.302.ai
 .abacus.ai
 .abtestvm-sg.bytedance.com
 .agentclientprotocol.com
@@ -20,6 +21,7 @@
 .aicode.googleapis.com
 .aida.googleapis.com
 .aidemos.meta.com
+.aihubmix.com
 .aiplatform.googleapis.com
 .aisandbox-pa.googleapis.com
 .aistudio.google.com
@@ -540,7 +542,6 @@ antigravity.static.usercontent.goog
 api-gateway.merge.dev
 api-gw.klok.ipaas.se
 api-sherlock.cloudferro.com
-api.302.ai
 api.abliteration.ai
 api.above.dev
 api.ai-router.dev
@@ -571,6 +572,7 @@ api.inceptionlabs.ai
 api.inceptron.io
 api.inco.ai
 api.inference.crusoecloud.com
+api.inferera.com
 api.intelligence.io.solutions
 api.iteracompute.com
 api.jalapeno-cloud.ai
@@ -654,6 +656,7 @@ coding-intl.dashscope.aliyuncs.com
 cognito-identity.us-east-1.amazonaws.com
 content-firebaseappcheck.googleapis.com
 copilot-proxy.githubusercontent.com
+copilot-reports.github.com
 copilot-telemetry-service.githubusercontent.com
 copilot-telemetry.githubusercontent.com
 copilot-workspace.githubnext.com
@@ -664,6 +667,7 @@ daily-cloudcode-pa.googleapis.com
 daily-cloudcode-pa.sandbox.googleapis.com
 daoxe.com
 dashscope-intl.aliyuncs.com
+default.exp-tas.com
 desktop-release.codewhisperer.us-east-1.amazonaws.com
 developer.meta.com
 download.todesktop.com
@@ -688,6 +692,7 @@ hyper.charm.land
 identitytoolkit.googleapis.com
 idetoolkits-hostedfiles.amazonaws.com
 idetoolkits.amazonwebservices.com
+images.workoscdn.com
 imagine.meta.com
 in.appcenter.ms
 infer.flow7.org
@@ -727,12 +732,19 @@ openai.qualtrics.com
 openaiassets.blob.core.windows.net
 openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 openaicomproductionae4b.blob.core.windows.net
+origin-tracker.githubusercontent.com
 pass.wafer.ai
 pay.google.com
 perplexity-ai.cloudflareaccess.com
 ppl-ai-file-upload.s3.amazonaws.com
 pplx-res.cloudinary.com
+production-copilot-host-austriaeast.webpubsub.azure.com
+production-copilot-host-centralus-02.webpubsub.azure.com
+production-copilot-host-centralus.webpubsub.azure.com
+production-copilot-host-eastasia.webpubsub.azure.com
 production-copilot-host-westus.webpubsub.azure.com
+production-copilot-host-westus3.webpubsub.azure.com
+production-copilot-host.webpubsub.azure.com
 production-openaicom-storage.azureedge.net
 q-developer-integration.us-east-1.api.aws
 r.bing.com
@@ -761,6 +773,7 @@ token-plan.ap-southeast-1.maas.aliyuncs.com
 us-central1-xi-labs.cloudfunctions.net
 vancine.com
 webchannel-alkalimakersuite-pa.clients.google.com
+workos.imgix.net
 www.bing.com
 www.facebook.com
 xpersona.co
