@@ -761,6 +761,18 @@
       "zh": "修复：在整数范围解析时拒绝超出范围的值 (#3567)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: align client lifecycles and packet handling with the Chromium network sequence in Naive outbound",
+      "zh": "chore: 在 Naive 出站中使客户端生命周期和包处理与 Chromium 网络序列保持一致",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: decode padded base64 in legacy ss share links (#3649)",
+      "zh": "修复：在旧版 ss 分享链接中解码填充的 base64 (#3649)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
