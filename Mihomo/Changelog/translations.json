@@ -797,6 +797,18 @@
       "zh": "修复：UID/PROCESS-NAME 规则在 Linux 上遗漏了来自双栈套接字的 IPv4 流量 (#3497)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: silently truncated when UoT provided byte slice is smaller than the actual size",
+      "zh": "chore：当 UoT 提供的字节切片小于实际大小时，会静默截断",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: uninitialized padding in requests and frames in h2mux",
+      "zh": "修复：h2mux 中请求和帧的未初始化填充",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
