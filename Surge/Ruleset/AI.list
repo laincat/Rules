@@ -1,8 +1,8 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-22 09:56:26 (UTC+8)
+# 构建时间: 2026-12-23 08:01:37 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 774
+# 规则条数: 852
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
 .302.ai
@@ -85,6 +85,7 @@
 .canva.com
 .captions.ai
 .cartesia.ai
+.cdn-luma.com
 .cerebras.ai
 .challenges.cloudflare.com
 .character.ai
@@ -157,6 +158,7 @@
 .cursor.sh
 .cursorapi.com
 .cursorvm.com
+.customvoice.api.speech.microsoft.com
 .d-id.com
 .deepgram.com
 .deepinfra.com
@@ -173,9 +175,14 @@
 .diffbot.com
 .dify.ai
 .dola.com
+.domoai.app
+.domoai.com
 .dreamgen.com
+.dreamina.capcut.com
 .dreamstudio.ai
+.dubverse.ai
 .duck.ai
+.dupdub.com
 .dust.tt
 .edgeservices.bing.com
 .eigent.ai
@@ -188,6 +195,9 @@
 .exa.ai
 .factory.ai
 .fal.ai
+.fal.media
+.fal.run
+.falrun.com
 .fastspring.com
 .fathom.video
 .featureassets.org
@@ -198,7 +208,9 @@
 .firefly.adobe.com
 .firefly.adobe.io
 .fireworks.ai
+.fish.audio
 .fliki.ai
+.flova.ai
 .flow.google
 .flow.google.com
 .frompersona.com
@@ -237,6 +249,7 @@
 .gspe1-ssl.ls.apple.com
 .guzzoni.apple.com
 .h2o.ai
+.hailuoai.video
 .hcaptcha.com
 .hebbia.ai
 .hebbia.com
@@ -266,6 +279,7 @@
 .jules.google
 .jules.google.com
 .kaiber.ai
+.kie.ai
 .kilo.ai
 .kilo.codes
 .kilocode.ai
@@ -303,6 +317,8 @@
 .lovableproject.com
 .lovart.ai
 .lpsnmedia.net
+.ltx.io
+.ltx.studio
 .luma.ai
 .lumalabs.ai
 .magnific.com
@@ -337,6 +353,7 @@
 .muthos.com
 .myclaw.ai
 .nebius.com
+.noiz.ai
 .nomic.ai
 .notebook.google
 .notebook.google.com
@@ -350,6 +367,9 @@
 .oaistatsig.com
 .oaiusercontent.com
 .observeit.net
+.oiioii.ai
+.oiioii.art
+.oiioii.tv
 .ollama.ai
 .ollama.com
 .one.google.com
@@ -387,6 +407,7 @@
 .pieces.app
 .pika.art
 .pinecone.io
+.pixverse.ai
 .plannotator.ai
 .play.ht
 .playgroundai.com
@@ -410,6 +431,7 @@
 .qwen.ai
 .qwen.com
 .qwenlm.ai
+.rask.ai
 .read.ai
 .recaptcha.net
 .recraft.ai
@@ -421,6 +443,7 @@
 .repl.it
 .replicate.com
 .replicate.delivery
+.replicateassets.com
 .replit.app
 .replit.com
 .replit.dev
@@ -434,6 +457,8 @@
 .rytr.me
 .sambanova.ai
 .scrapingbee.com
+.seaart.ai
+.seaart.me
 .searchgpt.com
 .segment.io
 .sentry.io
@@ -445,6 +470,7 @@
 .sierra.ai
 .sillylittleguy.org
 .simular.ai
+.skyreels.ai
 .slashy.com
 .smallcloud.ai
 .smoot.apple.com
@@ -453,6 +479,7 @@
 .sourcegraph.com
 .sourcery.ai
 .spacexsi.com
+.speechify.ai
 .speechify.com
 .spicywriter.com
 .sso.amazonaws.com
@@ -474,6 +501,7 @@
 .tabnine.com
 .talkai.info
 .tapnow.ai
+.tapnow.plus
 .tavily.com
 .themeforest.net
 .thinkingmachines.ai
@@ -482,12 +510,17 @@
 .together.xyz
 .tokenflux.ai
 .topazlabs.com
+.topview.ai
+.topviewai.app
 .trae-api-sg.mchost.guru
 .trae.ai
 .tripo3d.ai
 .tron-sg.bytelemon.com
 .trychroma.com
+.tts.speech.azure.us
+.tts.speech.microsoft.com
 .turbopuffer.com
+.typecast.ai
 .typesafe.ai
 .udio.com
 .undetectable.ai
@@ -497,13 +530,19 @@
 .vellum.ai
 .venmo.com
 .vibes.ai
+.vidnoz.com
+.vidu.com
+.vidu.studio
 .viggle.ai
 .voice.ai
+.voice.speech.microsoft.com
 .voyageai.com
+.wan.video
 .wandb.ai
 .wandb.com
 .warp.dev
 .watsonx.ai
+.wavespeed.ai
 .weaviate.io
 .wellsaid.io
 .wellsaidlabs.com
@@ -530,6 +569,7 @@ ai-gateway.vercel.sh
 ai.developer.meta.com
 ai.zenifra.com
 aicode.clients.google.com
+aigc.s3.amazonaws.com
 aki.io
 alkali.google.com
 alkalicore-pa.clients.google.com
@@ -633,6 +673,12 @@ appsgenaiserver-pa.clients.google.com
 appsgenaiserver-pa.googleapis.com
 ar-genai.graph.meta.com
 ar.graph.meta.com
+ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com
+ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com
+ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com
+ark.ap-southeast.bytepluses.com
+asia-northeast1-texttospeech.googleapis.com
+asia-southeast1-texttospeech.googleapis.com
 assets.msn.com
 assistant.femetrics.grammarly.io
 auth.meta.com
@@ -648,13 +694,17 @@ cdn.delta.dev
 cdn.growthbook.io
 cdn.sapphire.microsoftapp.net
 cdn.usefathom.com
+cdn.wanxai.com
 client-telemetry.us-east-1.amazonaws.com
 cloud-api.near.ai
 cloudaicompanion.googleapis.com
 codewhisperer.us-east-1.amazonaws.com
 coding-intl.dashscope.aliyuncs.com
 cognito-identity.us-east-1.amazonaws.com
+commerce-api-sg.capcut.com
 content-firebaseappcheck.googleapis.com
+content-texttospeech.googleapis.com
+content-texttospeech.mtls.googleapis.com
 copilot-proxy.githubusercontent.com
 copilot-reports.github.com
 copilot-telemetry-service.githubusercontent.com
@@ -670,16 +720,21 @@ dashscope-intl.aliyuncs.com
 default.exp-tas.com
 desktop-release.codewhisperer.us-east-1.amazonaws.com
 developer.meta.com
+dnznrvs05pmza.cloudfront.net
 download.todesktop.com
 dual-a-0001.a-msedge.net
 eagle.sapphire.microsoftapp.net
 echo.tracerml.ai
 edge.microsoft.com
+edit-api-sg.capcut.com
 editor.femetrics.grammarly.io
+eu-texttospeech.googleapis.com
+europe-west2-texttospeech.googleapis.com
 f-log-editor.grammarly.io
 feedcdn.sapphire.microsoftapp.net
 firebaseappcheck.googleapis.com
 fpt2.microsoft.com
+frontier-sg.capcut.com
 gateway.bingviz.microsoft.net
 gateway.bingviz.microsoftapp.net
 gateway.facebook.com
@@ -692,8 +747,10 @@ hyper.charm.land
 identitytoolkit.googleapis.com
 idetoolkits-hostedfiles.amazonaws.com
 idetoolkits.amazonwebservices.com
+images.higgs.ai
 images.workoscdn.com
 imagine.meta.com
+img-1336283408.cos.accelerate.myqcloud.com
 in.appcenter.ms
 infer.flow7.org
 inference.coralbricks.ai
@@ -705,6 +762,7 @@ inference.poolside.ai
 inference.tinfoil.sh
 inference.us-west.modal.direct
 kenari.id
+kieai.redpandaai.co
 lgincdnmsftuswe2.azureedge.net
 lgincdnvzeuno.azureedge.net
 llama.developer.meta.com
@@ -720,6 +778,7 @@ modelishub.com
 models.mixlayer.ai
 models.think.evroc.com
 nano-gpt.com
+northamerica-northeast1-texttospeech.googleapis.com
 notebooklm-pa.googleapis.com
 notebooklm.googleapis.com
 oai.endpoints.kepler.ai.cloud.ovh.net
@@ -733,6 +792,9 @@ openaiassets.blob.core.windows.net
 openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 openaicomproductionae4b.blob.core.windows.net
 origin-tracker.githubusercontent.com
+p16-dreamina-sign-sg.ibyteimg.com
+p16-seeyou-sg.ibyteimg.com
+p19-dreamina-sign-sg.ibyteimg.com
 pass.wafer.ai
 pay.google.com
 perplexity-ai.cloudflareaccess.com
@@ -750,6 +812,8 @@ q-developer-integration.us-east-1.api.aws
 r.bing.com
 router.neosmith.ai
 router.requesty.ai
+rum.browser-intake-datadoghq.com
+runway-static-assets.s3.amazonaws.com
 scontent.frix7-1.fna.fbcdn.net
 scontent.fsof11-1.fna.fbcdn.net
 scontent.xx.fbcdn.net
@@ -757,6 +821,12 @@ securetoken.googleapis.com
 self.events.data.microsoft.com
 servd-anthropic-website.b-cdn.net
 services.bingapis.com
+sf16-web-login-neutral.capcutstatic.com
+sf16-web-tos-buz.capcutstatic.com
+speech.azure.us
+speech.microsoft.com
+static-oiioii-sg.hogiai.cn
+static.aiquickdraw.com
 static.cloudflareinsights.com
 static.fsof11-1.fna.fbcdn.net
 static.intercomassets.com
@@ -764,13 +834,21 @@ static.xx.fbcdn.net
 storage.googleapis.com
 sydney.bing.com
 telemetry.aws-language-servers.us-east-1.amazonaws.com
+tempfile.aiquickdraw.com
+tempfile.redpandaai.co
+texttospeech.googleapis.com
+texttospeech.mtls.googleapis.com
 thirdparty-public-apps-media.canva-apps.com
 tinker.thinkingmachines.dev
 titles.prod.mos.microsoft.com
 token-plan-ams.xiaomimimo.com
 token-plan-sgp.xiaomimimo.com
 token-plan.ap-southeast-1.maas.aliyuncs.com
+us-central1-speechifymobile.cloudfunctions.net
+us-central1-texttospeech.googleapis.com
 us-central1-xi-labs.cloudfunctions.net
+us-texttospeech.googleapis.com
+v16-cc.capcut.com
 vancine.com
 webchannel-alkalimakersuite-pa.clients.google.com
 workos.imgix.net
