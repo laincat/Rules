@@ -779,6 +779,24 @@
       "zh": "chore: 更新 tfo-go 以适配 go1.28",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: adjust test for ci",
+      "zh": "chore: 调整用于 CI 的测试",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: follow release paths in Naive outbound",
+      "zh": "chore: 在 Naive 出站中遵循发布路径",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: UID/PROCESS-NAME rules miss IPv4 traffic from dual-stack sockets on Linux (#3497)",
+      "zh": "修复：UID/PROCESS-NAME 规则在 Linux 上遗漏了来自双栈套接字的 IPv4 流量 (#3497)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

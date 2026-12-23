@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：4 条
-- 修复：5 条
-- 维护：9 条
+- 修复：6 条
+- 维护：11 条
 
 ## 新功能
 
@@ -19,6 +19,7 @@
 
 ## 修复
 
+- [6a1b869](https://github.com/MetaCubeX/mihomo/commit/6a1b869edf27880daa367b3070c79b38dd636fff) · 2026-12-23 · UID/PROCESS-NAME 规则在 Linux 上遗漏了来自双栈套接字的 IPv4 流量 (#3497)
 - [90a5d27](https://github.com/MetaCubeX/mihomo/commit/90a5d27ba8bba97c3d06f97dd5b9c46402abd5f6) · 2026-12-22 · 在旧版 ss 分享链接中解码填充的 base64 (#3649)
 - [d46a8e8](https://github.com/MetaCubeX/mihomo/commit/d46a8e8b64a55df47bcf6a6d79f19f6402656031) · 2026-12-22 · 在整数范围解析时拒绝超出范围的值 (#3567)
 - [9417623](https://github.com/MetaCubeX/mihomo/commit/9417623fbb0dde508c0edaacc2a982a6adde8ea0) · 2026-12-21 · 在数独测试中重试监听尝试
@@ -27,6 +28,8 @@
 
 ## 维护
 
+- [44c4b9e](https://github.com/MetaCubeX/mihomo/commit/44c4b9e35d02501538ed7a8b29f9499829fc96eb) · 2026-12-23 · 调整用于 CI 的测试
+- [929620b](https://github.com/MetaCubeX/mihomo/commit/929620bf42f3b29b3b281c0a218e0cc30ee5abdd) · 2026-12-23 · 在 Naive 出站中遵循发布路径
 - [62ccbcf](https://github.com/MetaCubeX/mihomo/commit/62ccbcfdeb1bf3fb73129ddc62b9ada4c8781603) · 2026-12-23 · 更新 tfo-go 以适配 go1.28
 - [1e82044](https://github.com/MetaCubeX/mihomo/commit/1e8204494fd9d32100c44924284b1976230dc730) · 2026-12-22 · 在 Naive 出站中使客户端生命周期和包处理与 Chromium 网络序列保持一致
 - [81c2c5a](https://github.com/MetaCubeX/mihomo/commit/81c2c5a771c26fcfa57e81e0e29fec027a8ddb84) · 2026-12-21 · 在 Naive 出站中使代理套接字回调与 Chromium 网络序列保持一致
