@@ -773,6 +773,12 @@
       "zh": "修复：在旧版 ss 分享链接中解码填充的 base64 (#3649)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: update tfo-go ready for go1.28",
+      "zh": "chore: 更新 tfo-go 以适配 go1.28",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
