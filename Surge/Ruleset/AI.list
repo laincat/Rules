@@ -1,8 +1,8 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-23 08:01:37 (UTC+8)
+# 构建时间: 2026-12-24 07:56:34 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 852
+# 规则条数: 874
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
 .302.ai
@@ -25,6 +25,7 @@
 .aiplatform.googleapis.com
 .aisandbox-pa.googleapis.com
 .aistudio.google.com
+.aiva.ai
 .aleph-alpha.com
 .algolia.net
 .allenai.org
@@ -68,6 +69,7 @@
 .base44.app
 .base44.com
 .baseten.co
+.beatoven.ai
 .beautiful.ai
 .bfl.ai
 .bing-shopping.microsoft-falcon.io
@@ -189,6 +191,7 @@
 .elevenlabs.com
 .elevenlabs.io
 .elevenlabsusercontent.com
+.elevenmusic.io
 .envato-static.com
 .envato.com
 .envatousercontent.com
@@ -213,6 +216,7 @@
 .flova.ai
 .flow.google
 .flow.google.com
+.flowmusic.app
 .frompersona.com
 .g.ai
 .gamma.app
@@ -250,6 +254,8 @@
 .guzzoni.apple.com
 .h2o.ai
 .hailuoai.video
+.happyhorse.com
+.happywan.com
 .hcaptcha.com
 .hebbia.ai
 .hebbia.com
@@ -312,6 +318,8 @@
 .lmarena.ai
 .lmnt.com
 .lmstudio.ai
+.loudly.com
+.loudme.ai
 .lovable.app
 .lovable.dev
 .lovableproject.com
@@ -321,6 +329,7 @@
 .ltx.studio
 .luma.ai
 .lumalabs.ai
+.magnific.ai
 .magnific.com
 .makersuite.google.com
 .manus.ai
@@ -348,8 +357,10 @@
 .models.dev
 .moonshot.ai
 .mozilla.ai
+.mureka.ai
 .murf.ai
 .muse.ai
+.musicgpt.com
 .muthos.com
 .myclaw.ai
 .nebius.com
@@ -360,6 +371,7 @@
 .notebooklm.google
 .notebooklm.google.com
 .notegpt.io
+.notegpt.jp
 .nousresearch.com
 .novelai.net
 .novita.ai
@@ -420,6 +432,7 @@
 .pplx.ai
 .prelude.dev
 .proactivebackend-pa.googleapis.com
+.producer.ai
 .px-cloud.net
 .q.eu-central-1.amazonaws.com
 .q.us-east-1.amazonaws.com
@@ -449,6 +462,7 @@
 .replit.dev
 .resemble.ai
 .respeecher.com
+.riffusion.com
 .robinfrontend-pa.googleapis.com
 .roocode.com
 .runpod.io
@@ -475,7 +489,9 @@
 .smallcloud.ai
 .smoot.apple.com
 .snowflakecomputing.com
+.sonauto.ai
 .sora.com
+.soundraw.io
 .sourcegraph.com
 .sourcery.ai
 .spacexsi.com
@@ -484,6 +500,7 @@
 .spicywriter.com
 .sso.amazonaws.com
 .stability.ai
+.stableaudio.com
 .starling.zijieapi.com
 .statsigapi.net
 .stitch.withgoogle.com
@@ -514,11 +531,14 @@
 .topviewai.app
 .trae-api-sg.mchost.guru
 .trae.ai
+.treblo.com
 .tripo3d.ai
 .tron-sg.bytelemon.com
 .trychroma.com
 .tts.speech.azure.us
 .tts.speech.microsoft.com
+.tunee.ai
+.tunee.net
 .turbopuffer.com
 .typecast.ai
 .typesafe.ai
@@ -695,6 +715,7 @@ cdn.growthbook.io
 cdn.sapphire.microsoftapp.net
 cdn.usefathom.com
 cdn.wanxai.com
+clawhub.com
 client-telemetry.us-east-1.amazonaws.com
 cloud-api.near.ai
 cloudaicompanion.googleapis.com
@@ -853,6 +874,7 @@ vancine.com
 webchannel-alkalimakersuite-pa.clients.google.com
 workos.imgix.net
 www.bing.com
+www.clawhub.com
 www.facebook.com
 xpersona.co
 zed-us-east-1-zed-production.c15t.dev
