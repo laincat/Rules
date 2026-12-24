@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：3 条
-- 修复：7 条
-- 维护：9 条
+- 修复：9 条
+- 维护：12 条
 
 ## 新功能
 
@@ -18,6 +18,8 @@
 
 ## 修复
 
+- [d3dadab](https://github.com/MetaCubeX/mihomo/commit/d3dadabf36a8bc9b957f3b023e2b41d47cc17cd0) · 2026-12-24 · keep the host parameter of trojan ws share links in converter (#3674)
+- [6de5b6e](https://github.com/MetaCubeX/mihomo/commit/6de5b6e50cf927844568f713a3d229437b844e6e) · 2026-12-24 · avoid mekya busy loop when polling-interval-initial is omitted (#3679)
 - [9bc867b](https://github.com/MetaCubeX/mihomo/commit/9bc867be9b8f3b13cd2b9ed31a2f9fe1a5b8834c) · 2026-12-23 · h2mux 中请求和帧的未初始化填充
 - [6a1b869](https://github.com/MetaCubeX/mihomo/commit/6a1b869edf27880daa367b3070c79b38dd636fff) · 2026-12-23 · UID/PROCESS-NAME 规则在 Linux 上遗漏了来自双栈套接字的 IPv4 流量 (#3497)
 - [90a5d27](https://github.com/MetaCubeX/mihomo/commit/90a5d27ba8bba97c3d06f97dd5b9c46402abd5f6) · 2026-12-22 · 在旧版 ss 分享链接中解码填充的 base64 (#3649)
@@ -28,6 +30,9 @@
 
 ## 维护
 
+- [1271cb3](https://github.com/MetaCubeX/mihomo/commit/1271cb3275ff046adc160eff714bc05f92fd807d) · 2026-12-24 · add ssh-mldsa44-ed25519 composite algorithm to ssh outbound
+- [13e28f0](https://github.com/MetaCubeX/mihomo/commit/13e28f0813511428a5660f58b1e15a90e12565b4) · 2026-12-24 · adapt new api in common httputils.CloseTransport function
+- [2dd95af](https://github.com/MetaCubeX/mihomo/commit/2dd95af57cb729eda868f49bd519dff049011c93) · 2026-12-24 · sharing common httputils.CloseTransport function for doh
 - [6256b43](https://github.com/MetaCubeX/mihomo/commit/6256b432152f755f39b1dbecc2f7d79c14f7fa2d) · 2026-12-23 · 当 UoT 提供的字节切片小于实际大小时，会静默截断
 - [44c4b9e](https://github.com/MetaCubeX/mihomo/commit/44c4b9e35d02501538ed7a8b29f9499829fc96eb) · 2026-12-23 · 调整用于 CI 的测试
 - [929620b](https://github.com/MetaCubeX/mihomo/commit/929620bf42f3b29b3b281c0a218e0cc30ee5abdd) · 2026-12-23 · 在 Naive 出站中遵循发布路径
@@ -46,4 +51,10 @@
 
 代码、版本号和链接会先换为占位符；配置键、命令名等标识符由提示规则要求原样保留。译文通过格式与占位符校验后才使用。
 
-当前窗口内没有待译条目。
+本轮仍有 **5** 条等待翻译；下方暂时保留英文，后续运行会自动重试。
+
+- `chore: adapt new api in common httputils.CloseTransport function`
+- `chore: add ssh-mldsa44-ed25519 composite algorithm to ssh outbound`
+- `chore: sharing common httputils.CloseTransport function for doh`
+- `fix: avoid mekya busy loop when polling-interval-initial is omitted (#3679)`
+- `fix: keep the host parameter of trojan ws share links in converter (#3674)`
