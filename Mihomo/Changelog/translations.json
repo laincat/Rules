@@ -809,6 +809,12 @@
       "zh": "修复：h2mux 中请求和帧的未初始化填充",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: adapt new api in common httputils.CloseTransport function",
+      "zh": "chore: 在 common httputils.CloseTransport 函数中适配新 API",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

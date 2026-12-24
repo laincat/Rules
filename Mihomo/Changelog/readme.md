@@ -31,7 +31,7 @@
 ## 维护
 
 - [1271cb3](https://github.com/MetaCubeX/mihomo/commit/1271cb3275ff046adc160eff714bc05f92fd807d) · 2026-12-24 · add ssh-mldsa44-ed25519 composite algorithm to ssh outbound
-- [13e28f0](https://github.com/MetaCubeX/mihomo/commit/13e28f0813511428a5660f58b1e15a90e12565b4) · 2026-12-24 · adapt new api in common httputils.CloseTransport function
+- [13e28f0](https://github.com/MetaCubeX/mihomo/commit/13e28f0813511428a5660f58b1e15a90e12565b4) · 2026-12-24 · 在 common httputils.CloseTransport 函数中适配新 API
 - [2dd95af](https://github.com/MetaCubeX/mihomo/commit/2dd95af57cb729eda868f49bd519dff049011c93) · 2026-12-24 · sharing common httputils.CloseTransport function for doh
 - [6256b43](https://github.com/MetaCubeX/mihomo/commit/6256b432152f755f39b1dbecc2f7d79c14f7fa2d) · 2026-12-23 · 当 UoT 提供的字节切片小于实际大小时，会静默截断
 - [44c4b9e](https://github.com/MetaCubeX/mihomo/commit/44c4b9e35d02501538ed7a8b29f9499829fc96eb) · 2026-12-23 · 调整用于 CI 的测试
@@ -51,9 +51,8 @@
 
 代码、版本号和链接会先换为占位符；配置键、命令名等标识符由提示规则要求原样保留。译文通过格式与占位符校验后才使用。
 
-本轮仍有 **5** 条等待翻译；下方暂时保留英文，后续运行会自动重试。
+本轮仍有 **4** 条等待翻译；下方暂时保留英文，后续运行会自动重试。
 
-- `chore: adapt new api in common httputils.CloseTransport function`
 - `chore: add ssh-mldsa44-ed25519 composite algorithm to ssh outbound`
 - `chore: sharing common httputils.CloseTransport function for doh`
 - `fix: avoid mekya busy loop when polling-interval-initial is omitted (#3679)`
