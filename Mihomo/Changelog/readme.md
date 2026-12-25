@@ -7,7 +7,7 @@
 ## 本周概览
 
 - 新功能：3 条
-- 修复：9 条
+- 修复：10 条
 - 维护：12 条
 
 ## 新功能
@@ -18,6 +18,7 @@
 
 ## 修复
 
+- [500a0d7](https://github.com/MetaCubeX/mihomo/commit/500a0d72d068ecd7ded5a67f3c663dcefe4b35b9) · 2026-12-25 · format floats as plain decimals in weak string decoding (#3682)
 - [d3dadab](https://github.com/MetaCubeX/mihomo/commit/d3dadabf36a8bc9b957f3b023e2b41d47cc17cd0) · 2026-12-24 · keep the host parameter of trojan ws share links in converter (#3674)
 - [6de5b6e](https://github.com/MetaCubeX/mihomo/commit/6de5b6e50cf927844568f713a3d229437b844e6e) · 2026-12-24 · avoid mekya busy loop when polling-interval-initial is omitted (#3679)
 - [9bc867b](https://github.com/MetaCubeX/mihomo/commit/9bc867be9b8f3b13cd2b9ed31a2f9fe1a5b8834c) · 2026-12-23 · h2mux 中请求和帧的未初始化填充
@@ -51,9 +52,10 @@
 
 代码、版本号和链接会先换为占位符；配置键、命令名等标识符由提示规则要求原样保留。译文通过格式与占位符校验后才使用。
 
-本轮仍有 **4** 条等待翻译；下方暂时保留英文，后续运行会自动重试。
+本轮仍有 **5** 条等待翻译；下方暂时保留英文，后续运行会自动重试。
 
 - `chore: add ssh-mldsa44-ed25519 composite algorithm to ssh outbound`
 - `chore: sharing common httputils.CloseTransport function for doh`
 - `fix: avoid mekya busy loop when polling-interval-initial is omitted (#3679)`
+- `fix: format floats as plain decimals in weak string decoding (#3682)`
 - `fix: keep the host parameter of trojan ws share links in converter (#3674)`
