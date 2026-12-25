@@ -1,8 +1,8 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-24 07:56:34 (UTC+8)
+# 构建时间: 2026-12-25 10:51:28 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 874
+# 规则条数: 876
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
 .302.ai
@@ -13,6 +13,7 @@
 .ai.azure.com
 .ai.cloudflare.com
 .ai.com
+.ai.dev
 .ai.google.dev
 .ai.meta.com
 .ai.studio
@@ -594,6 +595,7 @@ aki.io
 alkali.google.com
 alkalicore-pa.clients.google.com
 alkalimakersuite-pa.clients.google.com
+alkalimakersuiteapplets.pa.clients.google.com
 anthropic-com.ghost.io
 anthropic.com.cdn.cloudflare.net
 antigravity-pa.googleapis.com
