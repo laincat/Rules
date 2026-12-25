@@ -815,6 +815,54 @@
       "zh": "chore: 在 common httputils.CloseTransport 函数中适配新 API",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: add ssh-mldsa44-ed25519 composite algorithm to ssh outbound",
+      "zh": "chore: 将 ssh-mldsa44-ed25519 复合算法添加到 ssh 出站",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: reduce data loss in HTTP/2 caused by closing immediately after writing data",
+      "zh": "chore: 减少因在写入数据后立即关闭而在 HTTP/2 中造成的数据丢失",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: sharing common httputils.CloseTransport function for doh",
+      "zh": "chore：为 doh 共享通用的 httputils.CloseTransport 函数",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: update http library to go1.28-based",
+      "zh": "chore: 将 http 库更新为基于 go1.28 的版本",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: avoid leaking TUN reader goroutines across masque reconnects",
+      "zh": "修复：避免在 masque 重新连接时泄露 TUN 读取器协程",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: avoid mekya busy loop when polling-interval-initial is omitted (#3679)",
+      "zh": "修复：当省略 polling-interval-initial 时，避免 mekya 进入忙循环 (#3679)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: format floats as plain decimals in weak string decoding (#3682)",
+      "zh": "修复：在弱字符串解码中将浮点数格式化为纯小数 (#3682)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: keep the host parameter of trojan ws share links in converter (#3674)",
+      "zh": "修复：在转换器中保留木马 ws 共享链接的主机参数 (#3674)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
