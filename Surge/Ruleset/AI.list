@@ -1,6 +1,6 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-25 10:51:28 (UTC+8)
+# 构建时间: 2026-12-27 07:16:25 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
 # 规则条数: 876
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
@@ -20,7 +20,6 @@
 .ai21.com
 .ai21labs.com
 .aicode.googleapis.com
-.aida.googleapis.com
 .aidemos.meta.com
 .aihubmix.com
 .aiplatform.googleapis.com
@@ -296,7 +295,6 @@
 .krea.ai
 .labs.google
 .labs.google.com
-.labstailwind.pa.googleapis.com
 .lambda.ai
 .langchain.com
 .langfuse.com
@@ -464,7 +462,6 @@
 .resemble.ai
 .respeecher.com
 .riffusion.com
-.robinfrontend-pa.googleapis.com
 .roocode.com
 .runpod.io
 .runway.com
@@ -590,6 +587,7 @@ ai-gateway.vercel.sh
 ai.developer.meta.com
 ai.zenifra.com
 aicode.clients.google.com
+aida.googleapis.com
 aigc.s3.amazonaws.com
 aki.io
 alkali.google.com
@@ -786,6 +784,7 @@ inference.tinfoil.sh
 inference.us-west.modal.direct
 kenari.id
 kieai.redpandaai.co
+labstailwind.pa.googleapis.com
 lgincdnmsftuswe2.azureedge.net
 lgincdnvzeuno.azureedge.net
 llama.developer.meta.com
@@ -833,6 +832,7 @@ production-copilot-host.webpubsub.azure.com
 production-openaicom-storage.azureedge.net
 q-developer-integration.us-east-1.api.aws
 r.bing.com
+robinfrontend-pa.googleapis.com
 router.neosmith.ai
 router.requesty.ai
 rum.browser-intake-datadoghq.com
