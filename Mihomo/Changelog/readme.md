@@ -8,7 +8,7 @@
 
 - 新功能：3 条
 - 修复：11 条
-- 维护：16 条
+- 维护：17 条
 
 ## 新功能
 
@@ -32,7 +32,8 @@
 
 ## 维护
 
-- [a7491bf](https://github.com/MetaCubeX/mihomo/commit/a7491bf17341540d83022c534184ff0a090a11a1) · 2026-12-26 · reduce data loss in HTTP/3 caused by closing immediately after writing data
+- [1014944](https://github.com/MetaCubeX/mihomo/commit/1014944feda7d78a1fb37bac6ace5e79a443cfb2) · 2026-12-26 · 将 cpu/mlkem/hkdf/hpke/sha3 库更新为基于 go1.28 的版本
+- [a7491bf](https://github.com/MetaCubeX/mihomo/commit/a7491bf17341540d83022c534184ff0a090a11a1) · 2026-12-26 · 减少因在写入数据后立即关闭而在 HTTP/3 中造成的数据丢失
 - [5129748](https://github.com/MetaCubeX/mihomo/commit/5129748eb1acae736f0e8402e1d26eb557a47e0d) · 2026-12-26 · improve compatibility between backgroundRead in the http package and our deadline.Conn
 - [9549255](https://github.com/MetaCubeX/mihomo/commit/95492550edb230dbaf3dc4bfe1ca87b51ede4f7a) · 2026-12-25 · 减少因在写入数据后立即关闭而在 HTTP/2 中造成的数据丢失
 - [00d4ef6](https://github.com/MetaCubeX/mihomo/commit/00d4ef6daa1f13649d70388a64a327176383db17) · 2026-12-25 · 将 http 库更新为基于 go1.28 的版本
@@ -57,7 +58,6 @@
 
 代码、版本号和链接会先换为占位符；配置键、命令名等标识符由提示规则要求原样保留。译文通过格式与占位符校验后才使用。
 
-本轮仍有 **2** 条等待翻译；下方暂时保留英文，后续运行会自动重试。
+本轮仍有 **1** 条等待翻译；下方暂时保留英文，后续运行会自动重试。
 
 - `chore: improve compatibility between backgroundRead in the http package and our deadline.Conn`
-- `chore: reduce data loss in HTTP/3 caused by closing immediately after writing data`

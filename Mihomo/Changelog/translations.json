@@ -863,6 +863,18 @@
       "zh": "修复：在转换器中保留木马 ws 共享链接的主机参数 (#3674)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: reduce data loss in HTTP/3 caused by closing immediately after writing data",
+      "zh": "chore：减少因在写入数据后立即关闭而在 HTTP/3 中造成的数据丢失",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: update cpu/mlkem/hkdf/hpke/sha3 library to go1.28-based",
+      "zh": "chore: 将 cpu/mlkem/hkdf/hpke/sha3 库更新为基于 go1.28 的版本",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
