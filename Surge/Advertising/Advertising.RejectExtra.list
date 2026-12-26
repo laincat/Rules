@@ -1,8 +1,8 @@
 # 去广告 · domainset_extra
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-26 12:31:35 (UTC+8)
+# 构建时间: 2026-12-26 15:41:40 (UTC+8)
 # 上游来源: skk-shards + cats-surge-conf + awa-surge
-# 规则条数: 387557
+# 规则条数: 387571
 # 处置策略: REJECT
 # 纯域名补充库，需与主库同时启用
 .0-0-0-0-0-0-0-0-0-0-0-0-0-1-0-0-0-0-0-0-0-0-0-0-0-0-0.info
@@ -387230,6 +387230,7 @@ ad-download.hismarttv.com
 ad-files.4pyun.com
 ad.duoduo.link
 ad.life.360.cn
+ad.nbxskeji.com
 ad.richmob.cn
 ad.shenshiads.com
 ad.shunchangzhixing.com
@@ -387299,7 +387300,9 @@ boost-cmp.hismarttv.com
 bowserlab.ddns.net
 brandadsstatic.vivo.com.cn
 c.bidtoolads.com
+c.gdt.qq.com
 c2.gdt.qq.com
+c3.gdt.qq.com
 canvas-cdn.gdt.qq.com
 catalog.fjwhcbsh.com
 cdn-f.adsmoloco.com
@@ -387448,6 +387451,7 @@ qcwx.medproad.com
 qmlog.baertt.com
 recmd-cmp.hismarttv.com
 report.dxunion.cn
+report.shunchangzhixing.com
 res.hubcloud.com.cn
 res1.applovin.com
 res1.hubcloud.com.cn
@@ -387466,6 +387470,7 @@ safebrowsing.urlsec.qq.com
 samsung-com.112.2o7.net
 scs.openspeech.cn
 sdk-ab-config.qquanquan.com
+sdk-adx.shanghailingye.cn
 sdk-track.66mobi.com
 sdk.1rtb.net
 sdk.ad.smaato.net
@@ -387479,18 +387484,21 @@ sdk.mobads.adwangmai.com
 sdkapi.cloooud.com
 sdkconfig.ad.intl.xiaomi.com
 sdkconfig.ad.xiaomi.com
+sdkg.fancyapi.com
 sdkreport.e.qq.com
 sdktmp.hubcloud.com.cn
 sdownload.stargame.com
 service.changhong.upgrade2.huan.tv
 service.vmos.cn
 sf3-fe-tos.pglstatp-toutiao.com
+sf6-fe-tos.pglstatp-toutiao.com
 shihuo-new.log.shihuocdn.cn
 shihuo.log.shihuocdn.cn
 sms.ads.oppomobile.com
 ssapi.anythinktech.com
 ssp.cloooud.com
 static.ads-twitter.com
+static.fancyapi.com
 statichf.shihuocdn.cn
 stg-data.ads.heytapmobi.com
 success.ctobsnssdk.com
@@ -387515,6 +387523,7 @@ test.ad.xiaomi.com
 test.e.ad.xiaomi.com
 tk.anythinktech.com
 tk.statisticslinks.com
+tm.sigmob.cn
 tobapplog.ctobsnssdk.com
 toblog.ctobsnssdk.com
 tpc.googlesyndication.com
@@ -387525,11 +387534,14 @@ tracelog-debug.qquanquan.com
 tracelog-debug.yunxish.com
 tracker-prd.aldi.com.cn
 tracking-adnet.vivo.com.cn
+tstatic.66mobi.com
 tvuser-ch.cedock.com
 tytx.m.cn.miaozhen.com
 uapi.ads.heytapmobi.com
+ulog-sdk.ksapisrv.com
 union-mlog.bigda.com
 union-record.oss-cn-zhangjiakou.aliyuncs.com
+union.eff.qq.com
 update.lejiao.tv
 update0.aiclk.com
 upgrade-update.hismarttv.com
@@ -387537,11 +387549,13 @@ usr-api.aiclk.com
 v.110route.cn
 v.adintl.cn
 v.adx.hubcloud.com.cn
+v.gdt.qq.com
 v2-api-channel-launcher.hismarttv.com
 v2.gdt.qq.com
 v2.reachmax.cn
 v2mi.gdt.qq.com
 v3.gdt.qq.com
+v3mi.gdt.qq.com
 vbk-reb0rn.ddns.net
 vietpool.vddns.vn
 volc.bj.ad.track.66mobi.com
