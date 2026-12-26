@@ -875,6 +875,12 @@
       "zh": "chore: 将 cpu/mlkem/hkdf/hpke/sha3 库更新为基于 go1.28 的版本",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: improve compatibility between backgroundRead in the http package and our deadline.Conn",
+      "zh": "chore：提升 http 包中的 backgroundRead 与我们的 deadline.Conn 的兼容性。",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
