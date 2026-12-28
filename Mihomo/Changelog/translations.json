@@ -881,6 +881,18 @@
       "zh": "chore：提升 http 包中的 backgroundRead 与我们的 deadline.Conn 的兼容性。",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: make users who are concerned about memory usage happy for wireguard outbound with mips stack (#3701)",
+      "zh": "chore: 让关心内存使用的用户在使用 MIPS 栈的 WireGuard 出站时感到满意 (#3701)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: uninitialized padding in vision (#3700)",
+      "zh": "修复：视觉模块中未初始化的填充 (#3700)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

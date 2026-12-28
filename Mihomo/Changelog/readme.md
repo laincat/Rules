@@ -6,11 +6,12 @@
 
 ## 本周概览
 
-- 修复：9 条
-- 维护：14 条
+- 修复：10 条
+- 维护：15 条
 
 ## 修复
 
+- [cb2c183](https://github.com/MetaCubeX/mihomo/commit/cb2c183b20bfbae2e38d8cec46d79a7a48aa5a2e) · 2026-12-28 · 视觉模块中未初始化的填充 (#3700)
 - [943c31f](https://github.com/MetaCubeX/mihomo/commit/943c31faeeba187981629e93458338c8c36ad4d4) · 2026-12-25 · 避免在 masque 重新连接时泄露 TUN 读取器协程
 - [500a0d7](https://github.com/MetaCubeX/mihomo/commit/500a0d72d068ecd7ded5a67f3c663dcefe4b35b9) · 2026-12-25 · 在弱字符串解码中将浮点数格式化为纯小数 (#3682)
 - [d3dadab](https://github.com/MetaCubeX/mihomo/commit/d3dadabf36a8bc9b957f3b023e2b41d47cc17cd0) · 2026-12-24 · 在转换器中保留木马 ws 共享链接的主机参数 (#3674)
@@ -23,6 +24,7 @@
 
 ## 维护
 
+- [13b484b](https://github.com/MetaCubeX/mihomo/commit/13b484b7afd74687bef75bd71caa6b384d6f90e8) · 2026-12-28 · 让关心内存使用的用户在使用 MIPS 栈的 WireGuard 出站时感到满意 (#3701)
 - [1014944](https://github.com/MetaCubeX/mihomo/commit/1014944feda7d78a1fb37bac6ace5e79a443cfb2) · 2026-12-26 · 将 cpu/mlkem/hkdf/hpke/sha3 库更新为基于 go1.28 的版本
 - [a7491bf](https://github.com/MetaCubeX/mihomo/commit/a7491bf17341540d83022c534184ff0a090a11a1) · 2026-12-26 · 减少因在写入数据后立即关闭而在 HTTP/3 中造成的数据丢失
 - [5129748](https://github.com/MetaCubeX/mihomo/commit/5129748eb1acae736f0e8402e1d26eb557a47e0d) · 2026-12-26 · 提升 http 包中的 backgroundRead 与我们的 deadline.Conn 的兼容性。
