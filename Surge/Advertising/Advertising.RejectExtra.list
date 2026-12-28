@@ -1,8 +1,8 @@
 # 去广告 · domainset_extra
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-28 23:21:36 (UTC+8)
+# 构建时间: 2026-12-29 03:21:39 (UTC+8)
 # 上游来源: skk-shards + cats-surge-conf + awa-surge
-# 规则条数: 389446
+# 规则条数: 389450
 # 处置策略: REJECT
 # 纯域名补充库，需与主库同时启用
 .0-0-0-0-0-0-0-0-0-0-0-0-0-1-0-0-0-0-0-0-0-0-0-0-0-0-0.info
@@ -389221,6 +389221,7 @@ eu-nilupool.ddns.net
 eu-ubqpool.ddns.net
 event.tradplusad.com
 eventv1.leidong.rayenergytech.com
+ex.m.jd.com
 g-staic.ganjingworld.com
 g.cn.miaozhen.com
 g.dtv.cn.miaozhen.com
@@ -389363,10 +389364,12 @@ sdkg.fancyapi.com
 sdkreport.e.qq.com
 sdktmp.hubcloud.com.cn
 sdownload.stargame.com
+seeds-sina.xycdn.com
 service.changhong.upgrade2.huan.tv
 service.vmos.cn
 sf3-fe-tos.pglstatp-toutiao.com
 sf6-fe-tos.pglstatp-toutiao.com
+sh.jd.com
 shihuo-new.log.shihuocdn.cn
 shihuo.log.shihuocdn.cn
 sms.ads.oppomobile.com
@@ -389401,6 +389404,7 @@ tk.statisticslinks.com
 tm.sigmob.cn
 tobapplog.ctobsnssdk.com
 toblog.ctobsnssdk.com
+toblog.volceapplog.com
 tpc.googlesyndication.com
 tr-asia.adsmoloco.com
 trace.aqyad.com
