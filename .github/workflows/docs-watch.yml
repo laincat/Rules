@@ -39,7 +39,7 @@ jobs:
       - name: 准备 Python
         uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d # main
         with:
-          python-version: "3.13"
+          python-version: "3.15"
 
       - name: 验证更新日志生成器
         run: python -m unittest discover -s tools/tests -p 'test_docs_*.py'

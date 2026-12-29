@@ -1,6 +1,6 @@
 # Test setup
 
-Use Python 3.13, matching CI. From the repository root:
+Use Python 3.15, matching CI. From the repository root:
 
 ```sh
 python -m venv .venv

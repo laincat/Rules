@@ -2,7 +2,7 @@
 
 ## 本地构建
 
-Python 3.13 与 CI 一致。先在独立工作树运行预览。下载脚本固定 Linux amd64 版本和 SHA-256，其他平台需要提供对应的 mihomo 可执行文件。
+Python 3.15 与 CI 一致。先在独立工作树运行预览。下载脚本固定 Linux amd64 版本和 SHA-256，其他平台需要提供对应的 mihomo 可执行文件。
 
 ```bash
 python tools/gen_rulesets.py --report validation.json
