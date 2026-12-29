@@ -893,6 +893,30 @@
       "zh": "修复：视觉模块中未初始化的填充 (#3700)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: optimize the implementation of send and receive buffers in Tsubasa",
+      "zh": "chore: 优化 Tsubasa 中发送和接收缓冲区的实现",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "feat: add Tsubasa v2 Streams outbound and listener support",
+      "zh": "特性：添加对 Tsubasa v2 Streams 出站和监听的支持",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: floating-point precision discrepancies caused by fused multiply-subtract instructions on ARM64",
+      "zh": "修复：ARM64 平台上由融合乘减指令引起的浮点精度差异问题",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: identical timestamps on paths cause the server to consistently reject stream migration",
+      "zh": "修复：路径上的相同时间戳会导致服务器持续拒绝流迁移",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
