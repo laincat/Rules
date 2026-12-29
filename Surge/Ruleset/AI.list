@@ -1,8 +1,8 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-27 07:16:25 (UTC+8)
+# 构建时间: 2026-12-29 12:26:45 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 876
+# 规则条数: 878
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
 .302.ai
@@ -501,6 +501,7 @@
 .stableaudio.com
 .starling.zijieapi.com
 .statsigapi.net
+.stitch.google.com
 .stitch.withgoogle.com
 .stripe.com
 .stytch.com
@@ -854,6 +855,7 @@ static.cloudflareinsights.com
 static.fsof11-1.fna.fbcdn.net
 static.intercomassets.com
 static.xx.fbcdn.net
+stitch.googleapis.com
 storage.googleapis.com
 sydney.bing.com
 telemetry.aws-language-servers.us-east-1.amazonaws.com
