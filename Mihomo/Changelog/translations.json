@@ -959,6 +959,12 @@
       "zh": "chore: 从我们的分叉中移除未使用的 dit",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: tuicv4 panic in ReadFrom (#3719)",
+      "zh": "修复：ReadFrom 中的 tuicv4 崩溃问题 (#3719)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

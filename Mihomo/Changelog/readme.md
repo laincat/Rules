@@ -7,7 +7,7 @@
 ## 本周概览
 
 - 新功能：2 条
-- 修复：9 条
+- 修复：10 条
 - 维护：21 条
 
 ## 新功能
@@ -17,6 +17,7 @@
 
 ## 修复
 
+- [c37e1a3](https://github.com/MetaCubeX/mihomo/commit/c37e1a33471fcdb5b59bf23dad17e30edb610e79) · 2026-12-30 · ReadFrom 中的 tuicv4 崩溃问题 (#3719)
 - [399800c](https://github.com/MetaCubeX/mihomo/commit/399800c71b7a99a3f2888ea0a8a135662c03e0de) · 2026-12-29 · 路径上的相同时间戳会导致服务器持续拒绝流迁移
 - [e0859c4](https://github.com/MetaCubeX/mihomo/commit/e0859c46c2463816e39ebeed83a15f5d776e0244) · 2026-12-29 · ARM64 平台上由融合乘减指令引起的浮点精度差异问题
 - [cb2c183](https://github.com/MetaCubeX/mihomo/commit/cb2c183b20bfbae2e38d8cec46d79a7a48aa5a2e) · 2026-12-28 · 视觉模块中未初始化的填充 (#3700)
