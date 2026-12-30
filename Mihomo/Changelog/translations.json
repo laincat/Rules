@@ -923,6 +923,36 @@
       "zh": "特性：为 hysteria2 出站和监听器添加 webrtc obfs (#3704)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: adapt some upstream protocol updates in Tsubasa",
+      "zh": "chore: 在 Tsubasa 中适配部分上游协议更新",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: optimize the implementation of receive queues in Tsubasa",
+      "zh": "chore: 优化 Tsubasa 中接收队列的实现",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: optimize the implementation of send queues in Tsubasa",
+      "zh": "chore: 优化 Tsubasa 中发送队列的实现",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: rewrite some internal functions in Tsubasa",
+      "zh": "chore: 重写 Tsubasa 中的部分内部函数",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: use net.PacketConn consistently throughout in Tsubasa",
+      "zh": "chore: 在 Tsubasa 中始终统一使用 net.PacketConn",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

@@ -8,7 +8,7 @@
 
 - 新功能：2 条
 - 修复：9 条
-- 维护：14 条
+- 维护：20 条
 
 ## 新功能
 
@@ -29,6 +29,12 @@
 
 ## 维护
 
+- [a3ef353](https://github.com/MetaCubeX/mihomo/commit/a3ef353b262dec22d107afe96b8849845e693b20) · 2026-12-30 · 重写 Tsubasa 中的部分内部函数
+- [518a9b5](https://github.com/MetaCubeX/mihomo/commit/518a9b516e052b5d177cfc22c6e63fd639efd7ff) · 2026-12-30 · 在 Tsubasa 中适配部分上游协议更新
+- [5b58931](https://github.com/MetaCubeX/mihomo/commit/5b58931155155927364b7a7f8ec25bb4e042ad7b) · 2026-12-30 · 在 Tsubasa 中始终统一使用 net.PacketConn
+- [5ba4ac3](https://github.com/MetaCubeX/mihomo/commit/5ba4ac3567feda1bee475c156cb8ba00d9614a22) · 2026-12-30 · 重写 Tsubasa 中的部分内部函数
+- [8d4af17](https://github.com/MetaCubeX/mihomo/commit/8d4af17585318e681f336c770ec0c32b83d3c12a) · 2026-12-30 · 优化 Tsubasa 中发送队列的实现
+- [f96bde7](https://github.com/MetaCubeX/mihomo/commit/f96bde7c1386a00f415ae5d0422dbed51c24ad52) · 2026-12-30 · 优化 Tsubasa 中接收队列的实现
 - [6d6c306](https://github.com/MetaCubeX/mihomo/commit/6d6c306d0447b7ea9bea30bb59fd8a327a8e7e34) · 2026-12-29 · 优化 Tsubasa 中发送和接收缓冲区的实现
 - [13b484b](https://github.com/MetaCubeX/mihomo/commit/13b484b7afd74687bef75bd71caa6b384d6f90e8) · 2026-12-28 · 让关心内存使用的用户在使用 MIPS 栈的 WireGuard 出站时感到满意 (#3701)
 - [1014944](https://github.com/MetaCubeX/mihomo/commit/1014944feda7d78a1fb37bac6ace5e79a443cfb2) · 2026-12-26 · 将 cpu/mlkem/hkdf/hpke/sha3 库更新为基于 go1.28 的版本
