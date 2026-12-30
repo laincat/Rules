@@ -8,7 +8,7 @@
 
 - 新功能：2 条
 - 修复：9 条
-- 维护：20 条
+- 维护：21 条
 
 ## 新功能
 
@@ -29,6 +29,7 @@
 
 ## 维护
 
+- [0395b9c](https://github.com/MetaCubeX/mihomo/commit/0395b9cf8e828dcbaf2481cc6bb27a820783dd60) · 2026-12-30 · 从我们的分叉中移除未使用的 dit
 - [a3ef353](https://github.com/MetaCubeX/mihomo/commit/a3ef353b262dec22d107afe96b8849845e693b20) · 2026-12-30 · 重写 Tsubasa 中的部分内部函数
 - [518a9b5](https://github.com/MetaCubeX/mihomo/commit/518a9b516e052b5d177cfc22c6e63fd639efd7ff) · 2026-12-30 · 在 Tsubasa 中适配部分上游协议更新
 - [5b58931](https://github.com/MetaCubeX/mihomo/commit/5b58931155155927364b7a7f8ec25bb4e042ad7b) · 2026-12-30 · 在 Tsubasa 中始终统一使用 net.PacketConn

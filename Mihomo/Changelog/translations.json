@@ -953,6 +953,12 @@
       "zh": "chore: 在 Tsubasa 中始终统一使用 net.PacketConn",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: remove unused dit in our forks",
+      "zh": "chore: 从我们的分叉中移除未使用的 dit",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
