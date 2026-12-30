@@ -917,6 +917,12 @@
       "zh": "修复：路径上的相同时间戳会导致服务器持续拒绝流迁移",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "feat: add webrtc obfs for hysteria2 outbound and listener (#3704)",
+      "zh": "特性：为 hysteria2 出站和监听器添加 webrtc obfs (#3704)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

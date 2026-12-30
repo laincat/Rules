@@ -6,12 +6,13 @@
 
 ## 本周概览
 
-- 新功能：1 条
-- 修复：11 条
-- 维护：15 条
+- 新功能：2 条
+- 修复：9 条
+- 维护：14 条
 
 ## 新功能
 
+- [75eb788](https://github.com/MetaCubeX/mihomo/commit/75eb78894ef3dd851b39f262baaa28985f32e864) · 2026-12-29 · 为 hysteria2 出站和监听器添加 webrtc obfs (#3704)
 - [3f82d2b](https://github.com/MetaCubeX/mihomo/commit/3f82d2bf75c61a68b107849b74b1393fa91ddfab) · 2026-12-29 · 添加对 Tsubasa v2 Streams 出站和监听的支持
 
 ## 修复
@@ -25,8 +26,6 @@
 - [6de5b6e](https://github.com/MetaCubeX/mihomo/commit/6de5b6e50cf927844568f713a3d229437b844e6e) · 2026-12-24 · 当省略 polling-interval-initial 时，避免 mekya 进入忙循环 (#3679)
 - [9bc867b](https://github.com/MetaCubeX/mihomo/commit/9bc867be9b8f3b13cd2b9ed31a2f9fe1a5b8834c) · 2026-12-23 · h2mux 中请求和帧的未初始化填充
 - [6a1b869](https://github.com/MetaCubeX/mihomo/commit/6a1b869edf27880daa367b3070c79b38dd636fff) · 2026-12-23 · UID/PROCESS-NAME 规则在 Linux 上遗漏了来自双栈套接字的 IPv4 流量 (#3497)
-- [90a5d27](https://github.com/MetaCubeX/mihomo/commit/90a5d27ba8bba97c3d06f97dd5b9c46402abd5f6) · 2026-12-22 · 在旧版 ss 分享链接中解码填充的 base64 (#3649)
-- [d46a8e8](https://github.com/MetaCubeX/mihomo/commit/d46a8e8b64a55df47bcf6a6d79f19f6402656031) · 2026-12-22 · 在整数范围解析时拒绝超出范围的值 (#3567)
 
 ## 维护
 
@@ -44,7 +43,6 @@
 - [44c4b9e](https://github.com/MetaCubeX/mihomo/commit/44c4b9e35d02501538ed7a8b29f9499829fc96eb) · 2026-12-23 · 调整用于 CI 的测试
 - [929620b](https://github.com/MetaCubeX/mihomo/commit/929620bf42f3b29b3b281c0a218e0cc30ee5abdd) · 2026-12-23 · 在 Naive 出站中遵循发布路径
 - [62ccbcf](https://github.com/MetaCubeX/mihomo/commit/62ccbcfdeb1bf3fb73129ddc62b9ada4c8781603) · 2026-12-23 · 更新 tfo-go 以适配 go1.28
-- [1e82044](https://github.com/MetaCubeX/mihomo/commit/1e8204494fd9d32100c44924284b1976230dc730) · 2026-12-22 · 在 Naive 出站中使客户端生命周期和包处理与 Chromium 网络序列保持一致
 
 ---
 
