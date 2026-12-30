@@ -1,8 +1,8 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-29 12:26:45 (UTC+8)
+# 构建时间: 2026-12-30 09:01:28 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 878
+# 规则条数: 882
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
 .302.ai
@@ -233,6 +233,7 @@
 .getbraintree.com
 .githubcopilot.com
 .glean.com
+.google.ai
 .gpustack.ai
 .grammarly.com
 .granola.ai
@@ -597,6 +598,7 @@ alkalimakersuite-pa.clients.google.com
 alkalimakersuiteapplets.pa.clients.google.com
 anthropic-com.ghost.io
 anthropic.com.cdn.cloudflare.net
+antigravity-cli-auto-updater-974169037036.us-central1.run.app
 antigravity-pa.googleapis.com
 antigravity.googleapis.com
 antigravity.static.usercontent.goog
@@ -783,11 +785,13 @@ inference.net
 inference.poolside.ai
 inference.tinfoil.sh
 inference.us-west.modal.direct
+jetski-webchannel.googleapis.com
 kenari.id
 kieai.redpandaai.co
 labstailwind.pa.googleapis.com
 lgincdnmsftuswe2.azureedge.net
 lgincdnvzeuno.azureedge.net
+lh3.googleusercontent.com
 llama.developer.meta.com
 llm.submodel.ai
 llmtr.com
