@@ -965,6 +965,24 @@
       "zh": "修复：ReadFrom 中的 tuicv4 崩溃问题 (#3719)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: don't send ALPS in a websocket ClientHello without h2 (#3724)",
+      "zh": "修复：在没有 h2 的情况下，不要通过 WebSocket 的 ClientHello 发送 ALPS (#3724)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: follow the two-week releases of Chrome and Firefox in xhttp headers (#3725)",
+      "zh": "修复：在 xhttp 标头中遵循 Chrome 和 Firefox 的两周发布周期 (#3725)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: keep the 0-RTT ticket expiry of vless encryption on the wall clock (#3722)",
+      "zh": "修复：使 vless 加密的 0-RTT 票据过期时间保持为墙钟时间 (#3722)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

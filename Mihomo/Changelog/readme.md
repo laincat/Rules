@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：2 条
-- 修复：10 条
-- 维护：21 条
+- 修复：11 条
+- 维护：17 条
 
 ## 新功能
 
@@ -17,6 +17,9 @@
 
 ## 修复
 
+- [80aa908](https://github.com/MetaCubeX/mihomo/commit/80aa9083e29289ec06f1d074ef3bf471b5c7cb47) · 2026-12-30 · 在没有 h2 的情况下，不要通过 WebSocket 的 ClientHello 发送 ALPS (#3724)
+- [6e1522f](https://github.com/MetaCubeX/mihomo/commit/6e1522f8dfe346fb1fb43766d35283ce424406ab) · 2026-12-30 · 使 vless 加密的 0-RTT 票据过期时间保持为墙钟时间 (#3722)
+- [fb6f531](https://github.com/MetaCubeX/mihomo/commit/fb6f531e2874dc0d7c85985a2bf950b36cefadf9) · 2026-12-30 · 在 xhttp 标头中遵循 Chrome 和 Firefox 的两周发布周期 (#3725)
 - [c37e1a3](https://github.com/MetaCubeX/mihomo/commit/c37e1a33471fcdb5b59bf23dad17e30edb610e79) · 2026-12-30 · ReadFrom 中的 tuicv4 崩溃问题 (#3719)
 - [399800c](https://github.com/MetaCubeX/mihomo/commit/399800c71b7a99a3f2888ea0a8a135662c03e0de) · 2026-12-29 · 路径上的相同时间戳会导致服务器持续拒绝流迁移
 - [e0859c4](https://github.com/MetaCubeX/mihomo/commit/e0859c46c2463816e39ebeed83a15f5d776e0244) · 2026-12-29 · ARM64 平台上由融合乘减指令引起的浮点精度差异问题
@@ -25,8 +28,6 @@
 - [500a0d7](https://github.com/MetaCubeX/mihomo/commit/500a0d72d068ecd7ded5a67f3c663dcefe4b35b9) · 2026-12-25 · 在弱字符串解码中将浮点数格式化为纯小数 (#3682)
 - [d3dadab](https://github.com/MetaCubeX/mihomo/commit/d3dadabf36a8bc9b957f3b023e2b41d47cc17cd0) · 2026-12-24 · 在转换器中保留木马 ws 共享链接的主机参数 (#3674)
 - [6de5b6e](https://github.com/MetaCubeX/mihomo/commit/6de5b6e50cf927844568f713a3d229437b844e6e) · 2026-12-24 · 当省略 polling-interval-initial 时，避免 mekya 进入忙循环 (#3679)
-- [9bc867b](https://github.com/MetaCubeX/mihomo/commit/9bc867be9b8f3b13cd2b9ed31a2f9fe1a5b8834c) · 2026-12-23 · h2mux 中请求和帧的未初始化填充
-- [6a1b869](https://github.com/MetaCubeX/mihomo/commit/6a1b869edf27880daa367b3070c79b38dd636fff) · 2026-12-23 · UID/PROCESS-NAME 规则在 Linux 上遗漏了来自双栈套接字的 IPv4 流量 (#3497)
 
 ## 维护
 
@@ -47,10 +48,6 @@
 - [1271cb3](https://github.com/MetaCubeX/mihomo/commit/1271cb3275ff046adc160eff714bc05f92fd807d) · 2026-12-24 · 将 ssh-mldsa44-ed25519 复合算法添加到 ssh 出站
 - [13e28f0](https://github.com/MetaCubeX/mihomo/commit/13e28f0813511428a5660f58b1e15a90e12565b4) · 2026-12-24 · 在 common httputils.CloseTransport 函数中适配新 API
 - [2dd95af](https://github.com/MetaCubeX/mihomo/commit/2dd95af57cb729eda868f49bd519dff049011c93) · 2026-12-24 · 为 doh 共享通用的 httputils.CloseTransport 函数
-- [6256b43](https://github.com/MetaCubeX/mihomo/commit/6256b432152f755f39b1dbecc2f7d79c14f7fa2d) · 2026-12-23 · 当 UoT 提供的字节切片小于实际大小时，会静默截断
-- [44c4b9e](https://github.com/MetaCubeX/mihomo/commit/44c4b9e35d02501538ed7a8b29f9499829fc96eb) · 2026-12-23 · 调整用于 CI 的测试
-- [929620b](https://github.com/MetaCubeX/mihomo/commit/929620bf42f3b29b3b281c0a218e0cc30ee5abdd) · 2026-12-23 · 在 Naive 出站中遵循发布路径
-- [62ccbcf](https://github.com/MetaCubeX/mihomo/commit/62ccbcfdeb1bf3fb73129ddc62b9ada4c8781603) · 2026-12-23 · 更新 tfo-go 以适配 go1.28
 
 ---
 
