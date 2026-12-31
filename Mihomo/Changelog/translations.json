@@ -995,6 +995,24 @@
       "zh": "修复：当多个过滤器匹配时，策略组中出现重复代理 (#3729)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: perform fec calculations using batch matrix computation in Tsubasa",
+      "zh": "chore: 在 Tsubasa 中使用批量矩阵计算执行 fec 计算",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: perform fec calculations using custom matrix merging in Tsubasa",
+      "zh": "chore: 在 Tsubasa 中使用自定义矩阵合并执行 FEC 计算",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: perform fec calculations using existing coefficient table in Tsubasa",
+      "zh": "chore: 在 Tsubasa 中使用现有的系数表执行 fec 计算",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

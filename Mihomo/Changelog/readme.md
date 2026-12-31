@@ -8,7 +8,7 @@
 
 - 新功能：2 条
 - 修复：12 条
-- 维护：19 条
+- 维护：22 条
 
 ## 新功能
 
@@ -32,6 +32,9 @@
 
 ## 维护
 
+- [1a4ea55](https://github.com/MetaCubeX/mihomo/commit/1a4ea55f2da072a55753c0bcd81e6b0a333b6562) · 2026-12-31 · 在 Tsubasa 中使用现有的系数表执行 fec 计算
+- [4cb8514](https://github.com/MetaCubeX/mihomo/commit/4cb85144ac6a58518806046f4caf80ea079bab9f) · 2026-12-31 · 在 Tsubasa 中使用批量矩阵计算执行 fec 计算
+- [341c0dd](https://github.com/MetaCubeX/mihomo/commit/341c0ddb0d98fb8364b3d56bcb5c81ffa5308af2) · 2026-12-31 · 在 Tsubasa 中使用自定义矩阵合并执行 FEC 计算
 - [b7eabbe](https://github.com/MetaCubeX/mihomo/commit/b7eabbebe9a45c84b70f8a60b76b19f262d3a28f) · 2026-12-31 · 在 Tsubasa 中通过 Reed-Solomon 提升 FEC 速度
 - [cbfc624](https://github.com/MetaCubeX/mihomo/commit/cbfc624409722e88c214deed0baeadd9d04c5f76) · 2026-12-31 · 在 Tsubasa 中适配部分上游协议更新
 - [0395b9c](https://github.com/MetaCubeX/mihomo/commit/0395b9cf8e828dcbaf2481cc6bb27a820783dd60) · 2026-12-30 · 从我们的分叉中移除未使用的 dit
