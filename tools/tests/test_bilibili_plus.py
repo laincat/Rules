@@ -56,8 +56,12 @@ class BilibiliPlusTests(unittest.TestCase):
             self.assertEqual(old[name],new[name],name)
         for prefix in ('#!arguments=','#!arguments-desc='):
             self.assertEqual(next(x for x in original.splitlines() if x.startswith(prefix)),next(x for x in current.splitlines() if x.startswith(prefix)))
-        self.assertEqual(len(old['[Script]']),7)
-        self.assertEqual(len(new['[Script]']),10)
+        self.assertEqual(len(old['[Script]']),8)
+        self.assertEqual(len(new['[Script]']),11)
+        self.assertNotIn('DOMAIN,dns.google,REJECT',current)
+        self.assertIn('优化CDN:#',current)
+        self.assertIn('屏蔽热搜:#',current)
+        self.assertIn('Sparkle/357f38185c12739e041e7bffb6b95afb8bfeb0e9/dist/',current)
         self.assertEqual(new['[MITM]'][0].replace('data.bilibili.com, ',''),old['[MITM]'][0])
         self.assertIn('BilibiliPlus',current)
         self.assertIn('原 B站 Surge 模块',current)
@@ -66,7 +70,7 @@ class BilibiliPlusTests(unittest.TestCase):
     def test_source_complete_and_matches_published_artifacts(self):
         with tarfile.open(FILES/'Bilibili.Compatibility.Source.tar.gz','r:gz') as archive:
             names=set(archive.getnames())
-            for name in ('build.mjs','package.py','tests/adapter.test.ts','sparkle/package-lock.json','sparkle/src/script/bilibili/protobuf/pcdn-adapter.ts','sparkle/src/script/bilibili/plus/telemetry.ts','sparkle/src/script/bilibili/plus/json-playback.ts','licenses/Sparkle-GPL-3.0.txt','licenses/Sukka-MIT.txt','licenses/BV-MIT.txt','THIRD_PARTY_LICENSES.txt'):
+            for name in ('build.mjs','package.py','tests/adapter.test.ts','sparkle/package-lock.json','sparkle/patches/@protobuf-ts+runtime+2.11.1.patch','sparkle/src/script/bilibili/protobuf/pcdn-adapter.ts','sparkle/src/script/bilibili/plus/telemetry.ts','sparkle/src/script/bilibili/plus/json-playback.ts','licenses/Sparkle-GPL-3.0.txt','licenses/Sukka-MIT.txt','licenses/BV-MIT.txt','THIRD_PARTY_LICENSES.txt'):
                 self.assertIn(name,names)
             self.assertFalse(any(name.startswith('/') or '..' in Path(name).parts or 'node_modules' in Path(name).parts for name in names))
             for name in ('Bilibili.Compatibility.js','Bilibili.Compatibility.sgmodule','Bilibili.Compatibility.boxjs.json','Bilibili.Telemetry.js','Bilibili.JsonPlayback.js'):
