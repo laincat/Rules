@@ -983,6 +983,18 @@
       "zh": "修复：使 vless 加密的 0-RTT 票据过期时间保持为墙钟时间 (#3722)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: speedup fec by reedsolomon in Tsubasa",
+      "zh": "chore: 在 Tsubasa 中通过 Reed-Solomon 提升 FEC 速度",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: duplicate proxies in group when multiple filters match (#3729)",
+      "zh": "修复：当多个过滤器匹配时，策略组中出现重复代理 (#3729)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

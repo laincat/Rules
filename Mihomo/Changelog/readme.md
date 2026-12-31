@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：2 条
-- 修复：11 条
-- 维护：17 条
+- 修复：12 条
+- 维护：19 条
 
 ## 新功能
 
@@ -17,6 +17,7 @@
 
 ## 修复
 
+- [4629332](https://github.com/MetaCubeX/mihomo/commit/4629332adae24aa39b5d6668364e76c4978a1da7) · 2026-12-31 · 当多个过滤器匹配时，策略组中出现重复代理 (#3729)
 - [80aa908](https://github.com/MetaCubeX/mihomo/commit/80aa9083e29289ec06f1d074ef3bf471b5c7cb47) · 2026-12-30 · 在没有 h2 的情况下，不要通过 WebSocket 的 ClientHello 发送 ALPS (#3724)
 - [6e1522f](https://github.com/MetaCubeX/mihomo/commit/6e1522f8dfe346fb1fb43766d35283ce424406ab) · 2026-12-30 · 使 vless 加密的 0-RTT 票据过期时间保持为墙钟时间 (#3722)
 - [fb6f531](https://github.com/MetaCubeX/mihomo/commit/fb6f531e2874dc0d7c85985a2bf950b36cefadf9) · 2026-12-30 · 在 xhttp 标头中遵循 Chrome 和 Firefox 的两周发布周期 (#3725)
@@ -31,6 +32,8 @@
 
 ## 维护
 
+- [b7eabbe](https://github.com/MetaCubeX/mihomo/commit/b7eabbebe9a45c84b70f8a60b76b19f262d3a28f) · 2026-12-31 · 在 Tsubasa 中通过 Reed-Solomon 提升 FEC 速度
+- [cbfc624](https://github.com/MetaCubeX/mihomo/commit/cbfc624409722e88c214deed0baeadd9d04c5f76) · 2026-12-31 · 在 Tsubasa 中适配部分上游协议更新
 - [0395b9c](https://github.com/MetaCubeX/mihomo/commit/0395b9cf8e828dcbaf2481cc6bb27a820783dd60) · 2026-12-30 · 从我们的分叉中移除未使用的 dit
 - [a3ef353](https://github.com/MetaCubeX/mihomo/commit/a3ef353b262dec22d107afe96b8849845e693b20) · 2026-12-30 · 重写 Tsubasa 中的部分内部函数
 - [518a9b5](https://github.com/MetaCubeX/mihomo/commit/518a9b516e052b5d177cfc22c6e63fd639efd7ff) · 2026-12-30 · 在 Tsubasa 中适配部分上游协议更新
