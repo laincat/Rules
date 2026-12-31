@@ -82,15 +82,14 @@ class AuditTests(unittest.TestCase):
                     self.assertRegex(line, r'@[0-9a-f]{40}')
 
     def test_release_digest_function_unchanged_and_missing(self):
+        import publish_release
         workflow = (ROOT / '.github/workflows/gen-rulesets.yml').read_text()
-        start = workflow.index('          digest() {')
-        end = workflow.index('\n          uploads=()', start)
-        function = '\n'.join(line[10:] for line in workflow[start:end].splitlines())
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / 'release.json'
-            path.write_text(json.dumps({'assets': [{'name': 'x.list', 'digest': 'sha256:' + 'a' * 64}]}))
-            script = 'set -euo pipefail\nrelease_json="$1"\n' + function + '\n[ "$(digest x.list)" = "' + 'a' * 64 + '" ]\n[ -z "$(digest missing.list)" ]\n'
-            subprocess.run(['bash', '-c', script, 'test', str(path)], check=True)
+        self.assertIn('python tools/publish_release.py release-assets', workflow)
+        self.assertNotIn('--clobber', workflow)
+        assets = {'x.list': {'state': 'uploaded', 'digest': 'sha256:' + 'a' * 64}}
+        self.assertTrue(publish_release.matches(assets.get('x.list'), 'a' * 64))
+        self.assertFalse(publish_release.matches(assets.get('missing.list'), 'a' * 64))
+        self.assertFalse(publish_release.matches(assets.get('x.list'), 'b' * 64))
 
     def test_artifact_tar_preserves_paths_and_dotfiles(self):
         with tempfile.TemporaryDirectory() as tmp:

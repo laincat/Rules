@@ -21,6 +21,7 @@ on:
       - "tools/restore_generated.py"
       - "tools/download_mihomo.sh"
       - "tools/publish_rulesets.py"
+      - "tools/publish_release.py"
       - "tools/rule_validation.py"
       - "tools/tests/**"
       - "tools/gen_diff.py"
@@ -259,8 +260,6 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          TAG="latest"
-
           # 附件 = 单个文件本身（扁平文件名，可直接用 latest/download/<文件名> 引用）；
           # 保留两个 tar.gz 仅供习惯整包下载的人，不再作为主要引用方式。
           mkdir -p release-assets
@@ -294,78 +293,8 @@ jobs:
           cp source-status.json source-status.md release-assets/
           python tools/release_snapshot.py build release-assets --source "$(git rev-parse HEAD)"
 
-          # Re-check after packaging, before any mutable release/tag operation.
-          SHA=$(git rev-parse HEAD)
-          remote_sha=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
-          if [ "$SHA" != "$remote_sha" ]; then
-            echo "::error::main 在打包期间已前进；拒绝覆盖滚动发布。"
-            exit 1
-          fi
-
-          exists=false
-          if gh release view "$TAG" >/dev/null 2>&1; then exists=true; fi
-
-          release_json="$RUNNER_TEMP/release-before.json"
-          if [ "$exists" = "true" ]; then
-            gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > "$release_json"
-          else
-            echo '{"assets":[]}' > "$release_json"
-          fi
-          jq -e '(.assets | type) == "array"' "$release_json" >/dev/null
-
-          # 清理当前产物清单之外的所有旧附件：分片重构、改名或删除后，
-          # latest/download/<旧名> 不允许再返回已过期内容。
-          if [ "$exists" = "true" ]; then
-            mapfile -t CURRENT < <(printf '%s\n' "${FILES[@]##*/}" modules.tar.gz rulesets.tar.gz source-status.json source-status.md snapshot-manifest.json | sort -u)
-            while IFS= read -r stale; do
-              [ -n "$stale" ] || continue
-              if ! printf '%s\n' "${CURRENT[@]}" | grep -Fxq -- "$stale"; then
-                gh release delete-asset "$TAG" "$stale" --yes
-                echo "已删除过期附件 $stale"
-              fi
-            done < <(jq -r '.assets[].name' "$release_json")
-          fi
-
-          # 清理旧附件和比较摘要共用同一次读取。
-          digest() {
-            jq -r --arg name "$1" '[.assets[] | select(.name==$name) | (.digest // "")] | first // ""' "$release_json" | sed 's|^sha256:||'
-          }
-
-          uploads=()
-          for f in "${FILES[@]}"; do
-            name="${f##*/}"
-            want=$(sha256sum "$f" | awk '{print $1}')
-            if [ "$exists" != "true" ] || [ "$(digest "$name")" != "$want" ]; then
-              uploads+=("release-assets/$name")
-            fi
-          done
-          for extra in modules.tar.gz rulesets.tar.gz source-status.json source-status.md snapshot-manifest.json; do
-            want=$(sha256sum "release-assets/$extra" | awk '{print $1}')
-            if [ "$exists" != "true" ] || [ "$(digest "$extra")" != "$want" ]; then
-              uploads+=("release-assets/$extra")
-            fi
-          done
-          if [ "${#uploads[@]}" -gt 0 ]; then
-            git tag -f "$TAG" "$SHA"
-            git push -f origin "refs/tags/$TAG"
-            if [ "$exists" = "true" ]; then
-              # Upload the snapshot marker last.
-              for asset in "${uploads[@]}"; do
-                [ "${asset##*/}" = snapshot-manifest.json ] && continue
-                gh release upload "$TAG" "$asset" --clobber
-              done
-              gh release upload "$TAG" release-assets/snapshot-manifest.json --clobber
-            else
-              gh release create "$TAG" release-assets/* --title "最新规则集（滚动更新）" --notes "" --latest
-            fi
-          fi
-          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > "$RUNNER_TEMP/release-after.json"
-          python tools/release_snapshot.py verify-metadata release-assets --release-json "$RUNNER_TEMP/release-after.json"
-          python tools/release_table.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/release-after.json" "${FILES[@]}" > release-notes.md
-          current_notes=$(jq -r '.body // ""' "$RUNNER_TEMP/release-after.json" | tr -d '\r')
-          if [ "$current_notes" != "$(<release-notes.md)" ]; then
-            gh release edit "$TAG" --notes-file release-notes.md
-          fi
+          # 回读每次写入的实际结果，所有附件验证通过后再更新封印。
+          python tools/publish_release.py release-assets "${FILES[@]}"
 
       - name: 小结
         if: always()
