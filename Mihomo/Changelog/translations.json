@@ -1019,6 +1019,30 @@
       "zh": "chore: 在 Tsubasa 中使用现有接收缓冲区执行 FEC 计算",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: add `LocalClient` for in-process RESTful API calls and subscriptions",
+      "zh": "chore: 为进程内 RESTful API 调用和订阅添加 `LocalClient`",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: perform fec calculations using independently input blocks in Tsubasa",
+      "zh": "chore: 在 Tsubasa 中使用独立输入的区块执行 FEC 计算",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: canceled DoQ query closes the shared connection (#3741)",
+      "zh": "修复：取消 DoQ 查询会关闭共享连接 (#3741)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "fix: webrtc-obfs client handshake race with concurrent ReadFrom (#3738)",
+      "zh": "修复：webrtc-obfs 客户端在并发 ReadFrom 时出现握手竞争问题 (#3738)",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }

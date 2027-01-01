@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：2 条
-- 修复：10 条
-- 维护：20 条
+- 修复：12 条
+- 维护：22 条
 
 ## 新功能
 
@@ -17,6 +17,8 @@
 
 ## 修复
 
+- [449589c](https://github.com/MetaCubeX/mihomo/commit/449589cfb78eefdce797460a71089fe36a149a70) · 2027-01-01 · 取消 DoQ 查询会关闭共享连接 (#3741)
+- [65f9593](https://github.com/MetaCubeX/mihomo/commit/65f95936df2c2cb2db03b03f00ec435990b71488) · 2027-01-01 · webrtc-obfs 客户端在并发 ReadFrom 时出现握手竞争问题 (#3738)
 - [4629332](https://github.com/MetaCubeX/mihomo/commit/4629332adae24aa39b5d6668364e76c4978a1da7) · 2026-12-31 · 当多个过滤器匹配时，策略组中出现重复代理 (#3729)
 - [80aa908](https://github.com/MetaCubeX/mihomo/commit/80aa9083e29289ec06f1d074ef3bf471b5c7cb47) · 2026-12-30 · 在没有 h2 的情况下，不要通过 WebSocket 的 ClientHello 发送 ALPS (#3724)
 - [6e1522f](https://github.com/MetaCubeX/mihomo/commit/6e1522f8dfe346fb1fb43766d35283ce424406ab) · 2026-12-30 · 使 vless 加密的 0-RTT 票据过期时间保持为墙钟时间 (#3722)
@@ -30,6 +32,8 @@
 
 ## 维护
 
+- [1b9d959](https://github.com/MetaCubeX/mihomo/commit/1b9d959c989d17aa6aa0c33f36f0346d2f12968c) · 2027-01-01 · 为进程内 RESTful API 调用和订阅添加 `LocalClient`
+- [4f84ebf](https://github.com/MetaCubeX/mihomo/commit/4f84ebf47eb3a5b219bbc735624d4ce4b1f8b4d8) · 2027-01-01 · 在 Tsubasa 中使用独立输入的区块执行 FEC 计算
 - [b461ca1](https://github.com/MetaCubeX/mihomo/commit/b461ca187cddd6420d7a36da48a974db03155c73) · 2026-12-31 · 在 Tsubasa 中使用现有接收缓冲区执行 FEC 计算
 - [1a4ea55](https://github.com/MetaCubeX/mihomo/commit/1a4ea55f2da072a55753c0bcd81e6b0a333b6562) · 2026-12-31 · 在 Tsubasa 中使用现有的系数表执行 fec 计算
 - [4cb8514](https://github.com/MetaCubeX/mihomo/commit/4cb85144ac6a58518806046f4caf80ea079bab9f) · 2026-12-31 · 在 Tsubasa 中使用批量矩阵计算执行 fec 计算
