@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：2 条
-- 修复：12 条
-- 维护：22 条
+- 修复：10 条
+- 维护：20 条
 
 ## 新功能
 
@@ -27,11 +27,10 @@
 - [cb2c183](https://github.com/MetaCubeX/mihomo/commit/cb2c183b20bfbae2e38d8cec46d79a7a48aa5a2e) · 2026-12-28 · 视觉模块中未初始化的填充 (#3700)
 - [943c31f](https://github.com/MetaCubeX/mihomo/commit/943c31faeeba187981629e93458338c8c36ad4d4) · 2026-12-25 · 避免在 masque 重新连接时泄露 TUN 读取器协程
 - [500a0d7](https://github.com/MetaCubeX/mihomo/commit/500a0d72d068ecd7ded5a67f3c663dcefe4b35b9) · 2026-12-25 · 在弱字符串解码中将浮点数格式化为纯小数 (#3682)
-- [d3dadab](https://github.com/MetaCubeX/mihomo/commit/d3dadabf36a8bc9b957f3b023e2b41d47cc17cd0) · 2026-12-24 · 在转换器中保留木马 ws 共享链接的主机参数 (#3674)
-- [6de5b6e](https://github.com/MetaCubeX/mihomo/commit/6de5b6e50cf927844568f713a3d229437b844e6e) · 2026-12-24 · 当省略 polling-interval-initial 时，避免 mekya 进入忙循环 (#3679)
 
 ## 维护
 
+- [b461ca1](https://github.com/MetaCubeX/mihomo/commit/b461ca187cddd6420d7a36da48a974db03155c73) · 2026-12-31 · 在 Tsubasa 中使用现有接收缓冲区执行 FEC 计算
 - [1a4ea55](https://github.com/MetaCubeX/mihomo/commit/1a4ea55f2da072a55753c0bcd81e6b0a333b6562) · 2026-12-31 · 在 Tsubasa 中使用现有的系数表执行 fec 计算
 - [4cb8514](https://github.com/MetaCubeX/mihomo/commit/4cb85144ac6a58518806046f4caf80ea079bab9f) · 2026-12-31 · 在 Tsubasa 中使用批量矩阵计算执行 fec 计算
 - [341c0dd](https://github.com/MetaCubeX/mihomo/commit/341c0ddb0d98fb8364b3d56bcb5c81ffa5308af2) · 2026-12-31 · 在 Tsubasa 中使用自定义矩阵合并执行 FEC 计算
@@ -51,9 +50,6 @@
 - [5129748](https://github.com/MetaCubeX/mihomo/commit/5129748eb1acae736f0e8402e1d26eb557a47e0d) · 2026-12-26 · 提升 http 包中的 backgroundRead 与我们的 deadline.Conn 的兼容性。
 - [9549255](https://github.com/MetaCubeX/mihomo/commit/95492550edb230dbaf3dc4bfe1ca87b51ede4f7a) · 2026-12-25 · 减少因在写入数据后立即关闭而在 HTTP/2 中造成的数据丢失
 - [00d4ef6](https://github.com/MetaCubeX/mihomo/commit/00d4ef6daa1f13649d70388a64a327176383db17) · 2026-12-25 · 将 http 库更新为基于 go1.28 的版本
-- [1271cb3](https://github.com/MetaCubeX/mihomo/commit/1271cb3275ff046adc160eff714bc05f92fd807d) · 2026-12-24 · 将 ssh-mldsa44-ed25519 复合算法添加到 ssh 出站
-- [13e28f0](https://github.com/MetaCubeX/mihomo/commit/13e28f0813511428a5660f58b1e15a90e12565b4) · 2026-12-24 · 在 common httputils.CloseTransport 函数中适配新 API
-- [2dd95af](https://github.com/MetaCubeX/mihomo/commit/2dd95af57cb729eda868f49bd519dff049011c93) · 2026-12-24 · 为 doh 共享通用的 httputils.CloseTransport 函数
 
 ---
 

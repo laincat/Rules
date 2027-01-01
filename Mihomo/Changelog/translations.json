@@ -1013,6 +1013,12 @@
       "zh": "chore: 在 Tsubasa 中使用现有的系数表执行 fec 计算",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: perform fec calculations using existing receive buffers in Tsubasa",
+      "zh": "chore: 在 Tsubasa 中使用现有接收缓冲区执行 FEC 计算",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
