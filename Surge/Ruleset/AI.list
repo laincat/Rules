@@ -1,13 +1,14 @@
 # AI 服务（国外）
 # 由 laincat/Rules 自动构建，请勿手工编辑（改动请改 tools/gen_rulesets.py）
-# 构建时间: 2026-12-31 11:01:31 (UTC+8)
+# 构建时间: 2027-01-01 09:01:27 (UTC+8)
 # 上游来源: metacubex-ai + skk-ai + rabbitspec-aigc + acl4ssr-ai + iplist-ai + skk-voice-ip + kelee-ai + kelee-loon-ai + overseas-ai
-# 规则条数: 883
+# 规则条数: 909
 # 格式：普通行 = 精确域名；前导 . = 该域名及全部子域
 # 只能被 Surge 的 DOMAIN-SET 规则引用，不能当 RULE-SET 用
 .302.ai
 .abacus.ai
 .abtestvm-sg.bytedance.com
+.acestudio.ai
 .agentclientprotocol.com
 .agnes-ai.com
 .ai.azure.com
@@ -26,6 +27,7 @@
 .aisandbox-pa.googleapis.com
 .aistudio.google.com
 .aiva.ai
+.akool.com
 .aleph-alpha.com
 .algolia.net
 .allenai.org
@@ -50,8 +52,10 @@
 .apis.google.com
 .apple-relay.fastly-edge.com
 .apps.mzstatic.com
+.arcads.ai
 .arena.ai
 .arize.com
+.arpeggi.io
 .artbreeder.com
 .artificialanalysis.ai
 .assemblyai.com
@@ -75,6 +79,7 @@
 .bing-shopping.microsoft-falcon.io
 .blackforestlabs.ai
 .bolt.new
+.boomy.com
 .braintree-api.com
 .braintreegateway.com
 .braintreepayments.com
@@ -85,6 +90,7 @@
 .bytegate-sg.byteintlapi.com
 .byteoversea.com
 .canva.com
+.captions-cdn.xyz
 .captions.ai
 .cartesia.ai
 .cdn-luma.com
@@ -151,6 +157,7 @@
 .cosine.sh
 .coze.com
 .cp4.cloudflare.com
+.creatify.ai
 .crewai.com
 .crixet.com
 .crusoe.ai
@@ -213,6 +220,8 @@
 .fireworks.ai
 .fish.audio
 .fliki.ai
+.flora.ai
+.florafauna.ai
 .flova.ai
 .flow.google
 .flow.google.com
@@ -292,6 +301,8 @@
 .kilocode.ai
 .kimi.ai
 .kiro.dev
+.kits.ai
+.kitsstorage.com
 .kling.ai
 .krea.ai
 .labs.google
@@ -305,7 +316,6 @@
 .lcicollections.org
 .lemonsqueezy.com
 .leonardo.ai
-.lf3-static.bytednsdoc.com
 .lindy.ai
 .link.com
 .liquid.ai
@@ -347,6 +357,7 @@
 .mindstudio.ai
 .minimax.io
 .mintlify.com
+.mirage.app
 .mistral.ai
 .ml.cloud.ibm.com
 .modal.com
@@ -357,6 +368,7 @@
 .models.dev
 .moonshot.ai
 .mozilla.ai
+.mubert.com
 .mureka.ai
 .murf.ai
 .muse.ai
@@ -403,6 +415,7 @@
 .openrouter.ai
 .openspec.dev
 .opncd.ai
+.opus.pro
 .otter.ai
 .oystermercury.top
 .paddle.com
@@ -464,6 +477,7 @@
 .respeecher.com
 .riffusion.com
 .roocode.com
+.runninghub.ai
 .runpod.io
 .runway.com
 .runwayml.com
@@ -500,12 +514,13 @@
 .sso.amazonaws.com
 .stability.ai
 .stableaudio.com
-.starling.zijieapi.com
 .statsigapi.net
 .stitch.google.com
 .stitch.withgoogle.com
 .stripe.com
 .stytch.com
+.submagic.co
+.submagic.pro
 .sudowrite.com
 .suno.ai
 .suno.com
@@ -520,6 +535,7 @@
 .tapnow.ai
 .tapnow.plus
 .tavily.com
+.tdacestudio.com
 .themeforest.net
 .thinkingmachines.ai
 .tldv.io
@@ -531,6 +547,7 @@
 .topviewai.app
 .trae-api-sg.mchost.guru
 .trae.ai
+.traecdn.ai
 .treblo.com
 .tripo3d.ai
 .tron-sg.bytelemon.com
@@ -564,6 +581,7 @@
 .watsonx.ai
 .wavespeed.ai
 .weaviate.io
+.weavy.ai
 .wellsaid.io
 .wellsaidlabs.com
 .windsurf.ai
@@ -701,6 +719,7 @@ ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com
 ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com
 ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com
 ark.ap-southeast.bytepluses.com
+arpeggi-prod-public.s3.us-west-2.amazonaws.com
 asia-northeast1-texttospeech.googleapis.com
 asia-southeast1-texttospeech.googleapis.com
 assets.msn.com
@@ -737,6 +756,10 @@ copilot-telemetry.githubusercontent.com
 copilot-workspace.githubnext.com
 copilotprodattachments.blob.core.windows.net
 crof.ai
+d-id-animations-prod.s3.us-west-2.amazonaws.com
+d-id-clips-prod.s3.us-west-2.amazonaws.com
+d-id-public-bucket.s3.us-west-2.amazonaws.com
+d-id-talks-prod.s3.us-west-2.amazonaws.com
 d.docs.live.net
 daily-cloudcode-pa.googleapis.com
 daily-cloudcode-pa.sandbox.googleapis.com
@@ -838,6 +861,8 @@ production-copilot-host.webpubsub.azure.com
 production-openaicom-storage.azureedge.net
 q-developer-integration.us-east-1.api.aws
 r.bing.com
+rh-hk-canvas-files.xiaoyaoyou.com
+rh-hk-images.xiaoyaoyou.com
 robinfrontend-pa.googleapis.com
 router.neosmith.ai
 router.requesty.ai
@@ -880,6 +905,7 @@ us-central1-xi-labs.cloudfunctions.net
 us-texttospeech.googleapis.com
 v16-cc.capcut.com
 vancine.com
+weave.figma.com
 webchannel-alkalimakersuite-pa.clients.google.com
 workos.imgix.net
 www.bing.com
