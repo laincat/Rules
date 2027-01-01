@@ -8,7 +8,7 @@
 
 - 新功能：2 条
 - 修复：12 条
-- 维护：22 条
+- 维护：25 条
 
 ## 新功能
 
@@ -32,6 +32,9 @@
 
 ## 维护
 
+- [5b0deda](https://github.com/MetaCubeX/mihomo/commit/5b0deda6d5c839d1c15a39f45c0693895f0fbc88) · 2027-01-01 · 重写未通过的测试
+- [59d8e46](https://github.com/MetaCubeX/mihomo/commit/59d8e4685fbe7ccf10ce8b04bcbbd7a950f28623) · 2027-01-01 · 允许在进程内 RESTful API 调用中使用 doh 端点
+- [dd605e8](https://github.com/MetaCubeX/mihomo/commit/dd605e8d0618c9d89939fa6dec1e08e2282cee81) · 2027-01-01 · 重写 common/batch 中的测试
 - [1b9d959](https://github.com/MetaCubeX/mihomo/commit/1b9d959c989d17aa6aa0c33f36f0346d2f12968c) · 2027-01-01 · 为进程内 RESTful API 调用和订阅添加 `LocalClient`
 - [4f84ebf](https://github.com/MetaCubeX/mihomo/commit/4f84ebf47eb3a5b219bbc735624d4ce4b1f8b4d8) · 2027-01-01 · 在 Tsubasa 中使用独立输入的区块执行 FEC 计算
 - [b461ca1](https://github.com/MetaCubeX/mihomo/commit/b461ca187cddd6420d7a36da48a974db03155c73) · 2026-12-31 · 在 Tsubasa 中使用现有接收缓冲区执行 FEC 计算

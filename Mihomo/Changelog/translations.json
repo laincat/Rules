@@ -1043,6 +1043,24 @@
       "zh": "修复：webrtc-obfs 客户端在并发 ReadFrom 时出现握手竞争问题 (#3738)",
       "provider": "Index-Translate",
       "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: allow doh endpoint for in-process RESTful API calls",
+      "zh": "chore：允许在进程内 RESTful API 调用中使用 doh 端点",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: rewrite test in common/batch",
+      "zh": "chore: 重写 common/batch 中的测试",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
+    },
+    {
+      "en": "chore: rewrite unpassed test",
+      "zh": "chore: 重写未通过的测试",
+      "provider": "Index-Translate",
+      "model": "Index-Translate-35B-A3B"
     }
   ]
 }
