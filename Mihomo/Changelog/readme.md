@@ -7,8 +7,8 @@
 ## 本周概览
 
 - 新功能：2 条
-- 修复：12 条
-- 维护：25 条
+- 修复：10 条
+- 维护：23 条
 
 ## 新功能
 
@@ -27,8 +27,6 @@
 - [399800c](https://github.com/MetaCubeX/mihomo/commit/399800c71b7a99a3f2888ea0a8a135662c03e0de) · 2026-12-29 · 路径上的相同时间戳会导致服务器持续拒绝流迁移
 - [e0859c4](https://github.com/MetaCubeX/mihomo/commit/e0859c46c2463816e39ebeed83a15f5d776e0244) · 2026-12-29 · ARM64 平台上由融合乘减指令引起的浮点精度差异问题
 - [cb2c183](https://github.com/MetaCubeX/mihomo/commit/cb2c183b20bfbae2e38d8cec46d79a7a48aa5a2e) · 2026-12-28 · 视觉模块中未初始化的填充 (#3700)
-- [943c31f](https://github.com/MetaCubeX/mihomo/commit/943c31faeeba187981629e93458338c8c36ad4d4) · 2026-12-25 · 避免在 masque 重新连接时泄露 TUN 读取器协程
-- [500a0d7](https://github.com/MetaCubeX/mihomo/commit/500a0d72d068ecd7ded5a67f3c663dcefe4b35b9) · 2026-12-25 · 在弱字符串解码中将浮点数格式化为纯小数 (#3682)
 
 ## 维护
 
@@ -55,8 +53,6 @@
 - [1014944](https://github.com/MetaCubeX/mihomo/commit/1014944feda7d78a1fb37bac6ace5e79a443cfb2) · 2026-12-26 · 将 cpu/mlkem/hkdf/hpke/sha3 库更新为基于 go1.28 的版本
 - [a7491bf](https://github.com/MetaCubeX/mihomo/commit/a7491bf17341540d83022c534184ff0a090a11a1) · 2026-12-26 · 减少因在写入数据后立即关闭而在 HTTP/3 中造成的数据丢失
 - [5129748](https://github.com/MetaCubeX/mihomo/commit/5129748eb1acae736f0e8402e1d26eb557a47e0d) · 2026-12-26 · 提升 http 包中的 backgroundRead 与我们的 deadline.Conn 的兼容性。
-- [9549255](https://github.com/MetaCubeX/mihomo/commit/95492550edb230dbaf3dc4bfe1ca87b51ede4f7a) · 2026-12-25 · 减少因在写入数据后立即关闭而在 HTTP/2 中造成的数据丢失
-- [00d4ef6](https://github.com/MetaCubeX/mihomo/commit/00d4ef6daa1f13649d70388a64a327176383db17) · 2026-12-25 · 将 http 库更新为基于 go1.28 的版本
 
 ---
 
